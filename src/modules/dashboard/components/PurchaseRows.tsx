@@ -1,7 +1,13 @@
 import type { PurchaseDTO } from '../../purchases/types'
 import { money } from '../../../lib/utils/money'
-import { labels } from '../lib/admin'
+import { StatusPill } from './StatusPill'
 import { AdminIcon } from './AdminIcon'
+
+import { initials } from '../lib/initials'
+
+export { initials } from '../lib/initials'
+
+export { StatusPill } from './StatusPill'
 
 export function adminDate(value: string) {
   return new Intl.DateTimeFormat('es-MX', {
@@ -12,24 +18,6 @@ export function adminDate(value: string) {
   })
     .format(new Date(value))
     .replaceAll(' de ', ' ')
-}
-export function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase()
-}
-export function StatusPill({ status }: { status: string }) {
-  const color = ['reviewing', 'awaiting_proof'].includes(status)
-    ? 'pending'
-    : ['rejected', 'expired'].includes(status)
-      ? 'cancelled'
-      : status
-  return (
-    <span className={'status-pill ' + color}>{labels[status] ?? status}</span>
-  )
 }
 export function PurchaseRows({
   orders,

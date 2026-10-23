@@ -1,14 +1,7 @@
+import { raffleStatusLabels } from './raffle-status'
+
 export function statusLabel(status: string) {
-  const labels: Record<string, string> = {
-    draft: 'Borrador',
-    active: 'Activa',
-    scheduled: 'Programada',
-    paused: 'Pausada',
-    closed: 'Cerrada',
-    drawn: 'Sorteada',
-    archived: 'Archivada',
-  }
-  return labels[status] ?? status
+  return raffleStatusLabels[status] ?? status
 }
 
 export function editorSummary(

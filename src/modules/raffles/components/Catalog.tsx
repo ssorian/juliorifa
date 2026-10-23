@@ -32,7 +32,11 @@ export function Catalog({ raffles }: { raffles: PublicRaffleDTO[] }) {
                   <p>Imagen no disponible</p>
                 )}
                 <span className="product-badge">
-                  {r.completed ? 'Terminada' : r.salesOpen ? 'RIFA ACTIVA' : 'VENTA CERRADA'}
+                  {r.completed
+                    ? 'Terminada'
+                    : r.salesOpen
+                      ? 'RIFA ACTIVA'
+                      : 'VENTA CERRADA'}
                 </span>
               </a>
               <div className="product-card-body">
@@ -55,7 +59,8 @@ export function Catalog({ raffles }: { raffles: PublicRaffleDTO[] }) {
                   rifa.
                 </p>
                 <a className="button primary" href={`#rifa/${r.id}`}>
-                  {r.salesOpen ? 'COMPRAR BOLETOS' : 'Ver rifa'} <span aria-hidden="true">✦</span>
+                  {r.salesOpen ? 'COMPRAR BOLETOS' : 'Ver rifa'}{' '}
+                  <span aria-hidden="true">✦</span>
                 </a>
               </div>
             </article>
@@ -63,8 +68,8 @@ export function Catalog({ raffles }: { raffles: PublicRaffleDTO[] }) {
         </div>
         {!raffles.length && <p>No hay rifas públicas disponibles.</p>}
         <p className="catalog-note">
-          <span aria-hidden="true">✦</span> Elige el celular que va contigo. Cada
-          boleto es una oportunidad.
+          <span aria-hidden="true">✦</span> Elige el celular que va contigo.
+          Cada boleto es una oportunidad.
         </p>
       </section>
       <section className="cta-section" aria-labelledby="catalog-cta-title">
@@ -162,7 +167,7 @@ export function PublicRules() {
             ],
             [
               '¿Recibiré una notificación inmediata?',
-              'Las notificaciones se encolan para su entrega. Consulta siempre Mis apartados para conocer el estado actual.',
+              'Consulta Mis apartados para conocer el estado actualizado. No se envían notificaciones automáticas ni se garantiza una notificación inmediata.',
             ],
           ].map(([q, a]) => (
             <details key={q}>

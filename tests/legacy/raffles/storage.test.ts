@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { seed } from '../model'
+import { seed } from './model'
 import { parseStore, saveSnapshot } from './storage'
 
 const old = JSON.parse(JSON.stringify(seed))

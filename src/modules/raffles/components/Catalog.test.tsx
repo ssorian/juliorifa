@@ -1,8 +1,26 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Catalog } from './Catalog'
+import { Catalog, PublicRules } from './Catalog'
 import type { PublicRaffleDTO } from '../types/public'
+
+test('public FAQ directs customers to their current reservation status without promising notifications', () => {
+  const html = renderToStaticMarkup(<PublicRules />)
+  assert.match(html, /id="como-funciona"/)
+  assert.match(html, /id="faq"/)
+  assert.match(html, /¿Recibiré una notificación inmediata\?/)
+  assert.doesNotMatch(html, /Las notificaciones se encolan para su entrega/)
+  assert.match(
+    html,
+    /Consulta Mis apartados para conocer el estado actualizado\. No se envían notificaciones automáticas ni se garantiza una notificación inmediata\./,
+  )
+  // Mis apartados is existing plain text, not a new navigation behavior.
+  assert.doesNotMatch(html, /<a\b/)
+  const catalog = renderToStaticMarkup(<Catalog raffles={[]} />)
+  assert.match(catalog, /id="productos"/)
+  assert.match(catalog, /href="#productos"/)
+  assert.ok(catalog.includes(html))
+})
 
 test('public catalog SSR uses server cents and zero-based safe DTO without fake inventory or PII', () => {
   const r: PublicRaffleDTO = {
@@ -30,10 +48,19 @@ test('public catalog SSR uses server cents and zero-based safe DTO without fake 
   assert.doesNotMatch(html, /2026-01-03T/)
   assert.match(html, /Consulta disponibilidad actual/)
   assert.match(html, /01 \/ RIFAS DISPONIBLES/)
-  assert.match(html, /href="#rifa\/11111111-1111-4111-8111-111111111111">COMPRAR BOLETOS/)
+  assert.match(
+    html,
+    /href="#rifa\/11111111-1111-4111-8111-111111111111">COMPRAR BOLETOS/,
+  )
   assert.match(html, /href="#productos">QUIERO MIS BOLETOS/)
-  assert.match(html, /Elige el celular que va contigo\. Cada boleto es una oportunidad\./)
-  assert.match(html, /aria-hidden="true"[^>]*><span class="big-number">00<span>7/)
+  assert.match(
+    html,
+    /Elige el celular que va contigo\. Cada boleto es una oportunidad\./,
+  )
+  assert.match(
+    html,
+    /aria-hidden="true"[^>]*><span class="big-number">00<span>7/,
+  )
   assert.doesNotMatch(html, /% vendidos|boletos disponibles|class="progress"/)
   assert.doesNotMatch(html, /DEMO|SIMULAR|userId|feeBps|proofKey|ganador@/)
   const empty = renderToStaticMarkup(<Catalog raffles={[]} />)

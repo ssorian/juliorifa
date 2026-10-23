@@ -1,4 +1,4 @@
-import type { Order, Store } from '../../raffles/model'
+import type { Order, Store } from './model'
 
 export function dateKey(value: string | number) {
   return new Intl.DateTimeFormat('en-CA', {

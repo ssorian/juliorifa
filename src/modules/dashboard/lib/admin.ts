@@ -1,3 +1,5 @@
+import { raffleStatusLabels } from './raffle-status'
+
 export const adminKey = (actorId: string, kind: string, id = '') =>
   ['private-admin', actorId, kind, id] as const
 export function canRenderAdmin(
@@ -62,13 +64,7 @@ export function parseSelection(value: string, start: number, count: number) {
   return [...numbers].sort((a, b) => a - b)
 }
 export const labels: Record<string, string> = {
-  draft: 'Borrador',
-  active: 'Activa',
-  scheduled: 'Programada',
-  paused: 'Pausada',
-  closed: 'Cerrada',
-  drawn: 'Sorteada',
-  archived: 'Archivada',
+  ...raffleStatusLabels,
   awaiting_proof: 'Sin comprobante',
   reviewing: 'Por confirmar',
   paid: 'Confirmado',

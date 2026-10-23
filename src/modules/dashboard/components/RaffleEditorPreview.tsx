@@ -1,4 +1,5 @@
 import { editorSummary, statusLabel } from '../lib/raffle-editor'
+import { StatusPill } from './StatusPill'
 
 export function RaffleEditorPreview({
   fields,
@@ -39,9 +40,11 @@ export function RaffleEditorPreview({
           <div className="preview-placeholder">Sin imagen seleccionada</div>
         )}
         <div>
-          <span className={`status-pill ${fields.status}`}>
-            {statusLabel(fields.status)}
-          </span>
+          <StatusPill
+            status={fields.status}
+            color={fields.status}
+            label={statusLabel(fields.status)}
+          />
           <h3>{fields.title || 'Tu próximo premio'}</h3>
           <p>{fields.description || 'La descripción aparecerá aquí.'}</p>
           <div className="preview-price">

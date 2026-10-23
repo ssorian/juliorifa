@@ -1,5 +1,5 @@
-import { numberState } from '../model'
-import type { Raffle, Store } from '../model'
+import { numberState } from './model'
+import type { Raffle, Store } from './model'
 
 export function parseNumbers(value: string, r: Raffle) {
   const result = new Set<number>()

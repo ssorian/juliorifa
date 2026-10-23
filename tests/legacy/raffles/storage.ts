@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { seed } from '../model'
+import { seed } from './model'
 import { validImageSource } from './management'
-import type { Store } from '../model'
+import type { Store } from './model'
 
 const integer = z.number().int().nonnegative()
 const money = z

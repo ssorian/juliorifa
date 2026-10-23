@@ -25,7 +25,7 @@ test('lost POST response recovers original before reserved inventory without cre
   assert.deepEqual(result, { kind: 'owned', purchase: { id: 'original' } })
   assert.deepEqual(calls, [key])
   for (const path of [
-    'src/modules/raffles/Public.tsx',
+    'src/modules/raffles/hooks/usePublicPageController.ts',
     'src/modules/raffles/hooks/useCheckoutIntent.ts',
   ]) {
     const source = readFileSync(path, 'utf8')

@@ -11,7 +11,9 @@ import { RafflesTable } from './components/RafflesTable'
 import { OrdersTable } from './components/Purchases'
 import { Income } from './components/Income'
 import { Feedback } from './components/Feedback'
-import { AdminIcon } from './components/AdminIcon'
+import { DashboardSidebar } from './components/DashboardSidebar'
+import { DashboardTopbar } from './components/DashboardTopbar'
+import { DashboardHeading } from './components/DashboardHeading'
 import { RaffleEditor } from './components/RaffleEditor'
 import { PaymentMethods } from '../settings/PaymentMethods'
 import './design.css'
@@ -76,104 +78,20 @@ function Workspace() {
       <a className="skip-link" href="#admin-main">
         Ir al contenido
       </a>
-      <aside className="sidebar">
-        <a className="brand" href="/">
-          <span className="brand-mark">N</span>
-          <span>
-            NOVA<small>CONTROL CENTER</small>
-          </span>
-        </a>
-        <div className="workspace-label">
-          <span>ADMINISTRACIÓN</span>
-          <span className="tiny-pill">V.01</span>
-        </div>
-        <nav>
-          {tabs.map((t, i) => (
-            <a
-              key={t}
-              href={'#' + t.toLowerCase()}
-              className={tab === t ? 'active' : ''}
-              aria-current={tab === t ? 'page' : undefined}
-              onClick={() => setTab(t)}
-            >
-              <AdminIcon
-                name={(['grid', 'ticket', 'cart', 'chart', 'grid'] as const)[i]}
-              />
-              {t}
-            </a>
-          ))}
-        </nav>
-        <div className="sidebar-note">
-          <p className="small-eyebrow">// TU OPERACIÓN</p>
-          <p>
-            Cada número cuenta.
-            <br />
-            Ten el control de cada rifa.
-          </p>
-          <span className="sidebar-decoration">NOVA</span>
-        </div>
-        <a className="store-link" href="/">
-          <AdminIcon name="external" /> Ver sitio de rifas
-        </a>
-      </aside>
+      <DashboardSidebar tabs={tabs} tab={tab} onSelect={setTab} />
       <div className="admin-workspace">
-        <header className="topbar">
-          <p className="breadcrumb">
-            Administración <span>/</span>
-            <strong>{tab}</strong>
-          </p>
-          <div className="topbar-right">
-            <span id="today-label">
-              {new Intl.DateTimeFormat('es-MX', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                timeZone: 'America/Mexico_City',
-              }).format(new Date())}
-            </span>
-            <BetterAuthHeader />
-          </div>
-        </header>
+        <DashboardTopbar
+          tab={tab}
+          today={new Intl.DateTimeFormat('es-MX', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            timeZone: 'America/Mexico_City',
+          }).format(new Date())}
+          account={<BetterAuthHeader />}
+        />
         <main id="admin-main">
-          <div className="page-heading">
-            <div>
-              <p className="small-eyebrow">// NOVA ADMIN</p>
-              <h1>
-                {
-                  {
-                    Resumen: 'Resumen de operación',
-                    Rifas: 'Tus rifas',
-                    Compras: 'Compras y participantes',
-                    Ingresos: 'Ingresos y resultados',
-                    Configuración: 'Métodos de pago',
-                  }[tab]
-                }
-              </h1>
-              <p>
-                {
-                  {
-                    Resumen: 'Tus rifas, compras e ingresos en un mismo lugar.',
-                    Rifas:
-                      'Crea premios, configura boletos y controla la disponibilidad.',
-                    Compras:
-                      'Consulta los compradores, sus números y la confirmación de pago.',
-                    Ingresos:
-                      'Lo cobrado, lo pendiente y el costo de cada premio.',
-                    Configuración: 'Destinos bancarios para apartados nuevos.',
-                  }[tab]
-                }
-              </p>
-            </div>
-            {['Resumen', 'Rifas'].includes(tab) && (
-              <button
-                className="button primary"
-                onClick={() => setCreating(true)}
-              >
-                <AdminIcon name="plus" />
-                Crear rifa
-              </button>
-            )}
-          </div>
+          <DashboardHeading tab={tab} onCreate={() => setCreating(true)} />
           {tab === 'Resumen' && <Overview />}
           {tab === 'Rifas' && <RafflesTable />}
           {tab === 'Compras' && <OrdersTable />}

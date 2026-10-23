@@ -1,12 +1,5 @@
-import { useState } from 'react'
-import {
-  adminInventory,
-  blockTickets,
-  unblockTickets,
-  exportInventory,
-} from '../../raffles/services/server'
-import { useAdminQuery, useAdminAction } from '../hooks/useAdmin'
-import { labels, parseSelection } from '../lib/admin'
+import { useInventoryDialog } from '../hooks/useInventoryDialog'
+import { labels } from '../lib/admin'
 import { Feedback, ActionFeedback } from './Feedback'
 import { AdminDialog } from './AdminDialog'
 import type { AdminRaffle } from './RaffleEditor'
@@ -18,47 +11,24 @@ export function InventoryDialog({
   raffle: AdminRaffle
   onClose: () => void
 }) {
-  const [from, setFrom] = useState(raffle.startNumber),
-    [search, setSearch] = useState(String(raffle.startNumber)),
-    [selection, setSelection] = useState('')
-  const [receipt, setReceipt] = useState('')
-  const query = useAdminQuery('inventory', `${raffle.id}:${from}`, () =>
-      adminInventory({ data: { id: raffle.id, from, limit: 100 } }),
-    ),
-    action = useAdminAction()
-  const immutable = ['drawn', 'archived'].includes(raffle.status)
-  async function bulk(blocked: boolean) {
-    await action.run(async () => {
-      const tickets = parseSelection(
-        selection,
-        raffle.startNumber,
-        raffle.ticketCount,
-      )
-      const result = await (blocked ? blockTickets : unblockTickets)({
-        data: { raffleId: raffle.id, tickets },
-      })
-      setSelection('')
-      setReceipt(`${tickets.length} números actualizados por servidor`)
-      return result
-    }, 'Inventario actualizado.')
-  }
-  async function csv() {
-    await action.run(async () => {
-      const text = await exportInventory({ data: { id: raffle.id } })
-      const url = URL.createObjectURL(
-        new Blob([text], { type: 'text/csv;charset=utf-8' }),
-      )
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `inventario-${raffle.id}.csv`
-      a.click()
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
-      setReceipt(
-        `${text.trim().split('\n').length - 1} filas exportadas sin datos personales.`,
-      )
-      return true
-    }, 'CSV generado desde la base de datos.')
-  }
+  const {
+    from,
+    search,
+    setSearch,
+    selection,
+    receipt,
+    query,
+    action,
+    immutable,
+    bulk,
+    csv,
+    searchPage,
+    selectTicket,
+    previousPage,
+    nextPage,
+    changeSelection,
+    refresh,
+  } = useInventoryDialog(raffle)
   return (
     <AdminDialog label="Inventario" onClose={onClose} busy={action.busy}>
       <header>
@@ -70,19 +40,7 @@ export function InventoryDialog({
       <form
         onSubmit={(e) => {
           e.preventDefault()
-          void action.run(async () => {
-            const n = parseSelection(
-              search,
-              raffle.startNumber,
-              raffle.ticketCount,
-            )
-            if (n.length !== 1)
-              throw new Error('Busca un único número inicial.')
-            setFrom(n[0])
-            setSelection('')
-            setReceipt('')
-            return true
-          }, 'Página actualizada.')
+          void searchPage()
         }}
       >
         <label>
@@ -102,11 +60,7 @@ export function InventoryDialog({
               !['available', 'blocked'].includes(t.state)
             }
             title={labels[t.state]}
-            onClick={() =>
-              setSelection((old) =>
-                old ? `${old},${t.number}` : String(t.number),
-              )
-            }
+            onClick={() => selectTicket(t.number)}
           >
             {String(t.number).padStart(
               String(raffle.startNumber + raffle.ticketCount - 1).length,
@@ -117,23 +71,12 @@ export function InventoryDialog({
         ))}
       </div>
       <div className="pagination">
-        <button
-          disabled={from <= raffle.startNumber}
-          onClick={() => {
-            setFrom(Math.max(raffle.startNumber, from - 100))
-            setSelection('')
-            setReceipt('')
-          }}
-        >
+        <button disabled={from <= raffle.startNumber} onClick={previousPage}>
           Anterior
         </button>
         <button
           disabled={from + 100 >= raffle.startNumber + raffle.ticketCount}
-          onClick={() => {
-            setFrom(from + 100)
-            setSelection('')
-            setReceipt('')
-          }}
+          onClick={nextPage}
         >
           Siguiente
         </button>
@@ -144,10 +87,7 @@ export function InventoryDialog({
           disabled={immutable || action.busy}
           placeholder="0,2-10"
           value={selection}
-          onChange={(e) => {
-            setSelection(e.target.value)
-            setReceipt('')
-          }}
+          onChange={(e) => changeSelection(e.target.value)}
         />
       </label>
       <p>
@@ -169,14 +109,7 @@ export function InventoryDialog({
       <button disabled={action.busy} onClick={() => void csv()}>
         Descargar CSV real
       </button>
-      <button
-        disabled={action.busy}
-        onClick={() => {
-          setSelection('')
-          setReceipt('')
-          void query.refetch()
-        }}
-      >
+      <button disabled={action.busy} onClick={refresh}>
         Actualizar y limpiar selección
       </button>
       <p role="status">{receipt}</p>

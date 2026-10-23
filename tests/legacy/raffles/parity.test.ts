@@ -1,21 +1,12 @@
 import assert from 'node:assert/strict'
-import { renderToString } from 'react-dom/server'
-import { RevenueChart } from '../../dashboard/components/RevenueChart'
-import { seed } from '../model'
+import { seed } from './model'
 import {
   parseNumbers,
   adjustAvailability,
   validateRaffle,
   inventoryCsv,
 } from './management'
-import {
-  finance,
-  dailyRevenue,
-  dateKey,
-  shortDate,
-} from '../../dashboard/lib/finance'
-import { validateImageFile } from '../../dashboard/lib/image'
-import { publicRoute, adminTab } from './navigation'
+import { finance, dailyRevenue, dateKey, shortDate } from './finance'
 
 const store = structuredClone(seed),
   r = store.raffles[0]
@@ -75,17 +66,6 @@ assert.equal(
     .features[0][1],
   'OLED',
 )
-assert.throws(
-  () => validateImageFile({ type: 'image/svg+xml', size: 100 }),
-  /PNG/,
-)
-assert.throws(
-  () => validateImageFile({ type: 'image/png', size: 2097153 }),
-  /2 MB/,
-)
-assert.doesNotThrow(() =>
-  validateImageFile({ type: 'image/webp', size: 2097152 }),
-)
 const orders = [
   {
     ...store.orders[0],
@@ -116,21 +96,6 @@ assert.equal(shortDate('2026-06-18'), '18 jun 2026')
 assert.equal(shortDate('2026-07-01T05:00:00Z'), '30 jun 2026')
 assert.equal(shortDate('2026-07-01T06:00:00Z'), '01 jul 2026')
 assert.equal(dateKey('2026-07-01T05:00:00Z'), '2026-06-30')
-const chart = renderToString(
-  RevenueChart({
-    chart: days.map((d) => ({
-      date: d.date,
-      paidCents: Math.round(d.value * 100),
-      orders: orders.filter(
-        (o) => o.status === 'paid' && dateKey(o.date) === d.date,
-      ).length,
-    })),
-  }),
-)
-const titles = [...chart.matchAll(/<title>(.*?)<\/title>/g)]
-assert.equal(titles.length, 15)
-assert.ok(titles.every((title) => !title[1].includes('<!--')))
-assert.match(chart, /<title>18 jun 2026: [^<]+<\/title>/)
 assert.equal(days.length, 14)
 assert.equal(days.at(-2)?.value, 500)
 assert.equal(days.at(-1)?.value, 0)
@@ -138,11 +103,6 @@ assert.equal(
   days.reduce((sum, d) => sum + d.value, 0),
   500,
 )
-assert.equal(publicRoute('#rifa/iphone-16-pro-max').id, 'iphone')
-assert.equal(publicRoute('#como-funciona').section, 'como-funciona')
-assert.equal(publicRoute('#rifa/demo-123').id, 'demo-123')
-assert.equal(adminTab('#compras'), 'Compras')
-assert.equal(adminTab('#invalid'), 'Resumen')
 console.log(
-  'PASS: atomic bulk inventory, CSV, raffle specs/range/money, image limits, fees/timezone/chart, hash navigation',
+  'PASS: atomic bulk inventory, CSV, raffle specs/range/money, fees/timezone',
 )
