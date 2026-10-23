@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import { useEffect, useState } from 'react'
 
 export function ProofPreview({ id }: { id: string }) {
@@ -52,7 +53,7 @@ export function ProofPreview({ id }: { id: string }) {
       {error ? (
         <p role="alert">{error}</p>
       ) : !preview ? (
-        <p role="status">Cargando comprobante…</p>
+        <LoadingIndicator label="Cargando comprobante…" />
       ) : preview.mime === 'application/pdf' ? (
         <object
           data={preview.url}

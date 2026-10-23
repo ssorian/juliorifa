@@ -824,9 +824,9 @@ try {
         rect: dialog.getBoundingClientRect().toJSON(),
         summaryPresent: !!dialog.querySelector('.purchase-summary'),
         footerPresent: !!dialog.querySelector('.purchase-footer'),
-        refreshing: Array.from(dialog.querySelectorAll('[role="status"]')).some((node) => node.textContent?.trim() === 'Verificando compra'),
-        loading: Array.from(dialog.querySelectorAll('[role="status"]')).some((node) => node.textContent?.trim() === 'Cargando datos del servidor…'),
-        saving: Array.from(dialog.querySelectorAll('[role="status"]')).some((node) => node.textContent?.trim() === 'Guardando en servidor…'),
+        refreshing: Array.from(dialog.querySelectorAll('[role="status"]')).some((node) => node.getAttribute('aria-label') === 'Verificando compra'),
+        loading: Array.from(dialog.querySelectorAll('[role="status"]')).some((node) => node.getAttribute('aria-label') === 'Cargando datos…'),
+        saving: Array.from(dialog.querySelectorAll('[role="status"]')).some((node) => node.getAttribute('aria-label') === 'Guardando…'),
         errorCode: dialog.querySelector('[role="alert"]') ? 'UI_ALERT_PRESENT' : 'NONE',
         closeDisabled: dialog.querySelector<HTMLButtonElement>('[aria-label="Cerrar compra"]')?.disabled ?? null,
         disabledButtonCount: dialog.querySelectorAll('button:disabled').length,
@@ -855,7 +855,15 @@ try {
     try {
       await dialog.getByRole('button', { name: 'Actualizar', exact: true }).click()
       await started
-      await dialog.getByText('Verificando compra', { exact: true }).waitFor()
+      const indicator = dialog.getByRole('status', { name: 'Verificando compra', exact: true })
+      await indicator.waitFor()
+      assert.equal(await indicator.innerText(), '', 'loading copy is accessible, not visually rendered')
+      const spinner = indicator.locator('.loading-indicator__spinner')
+      assert.equal(await spinner.getAttribute('aria-hidden'), 'true')
+      assert.ok(await spinner.evaluate((node: HTMLElement) => node.getBoundingClientRect().width > 0))
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      assert.equal(await spinner.evaluate((node: HTMLElement) => getComputedStyle(node).animationName), 'none')
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
       await purchaseDiagnostics('refresh-held')
       for (const name of names) assert.equal(await dialog.getByRole('button', { name, exact: true }).isDisabled(), true, `${name}: cached purchase cannot authorize during refresh`)
       assert.equal(await dialog.getByRole('button', { name: 'Cerrar compra', exact: true }).isDisabled(), false)
@@ -868,7 +876,7 @@ try {
       await page.unroute('**/*', hold)
     }
     try {
-      await dialog.getByText('Verificando compra', { exact: true }).waitFor({ state: 'hidden' })
+      await dialog.getByRole('status', { name: 'Verificando compra', exact: true }).waitFor({ state: 'hidden' })
       for (const name of names) assert.equal(await dialog.getByRole('button', { name, exact: true }).isDisabled(), false, `${name}: fresh purchase restores eligibility`)
       assert.equal(posts, 0, 'fresh data never submits a mutation before explicit click')
       await purchaseDiagnostics('refresh-complete')
@@ -1122,7 +1130,7 @@ try {
   try {
     await drawDialog.getByRole('button', { name: 'Actualizar resultado', exact: true }).click()
     await drawRefreshStarted
-    await drawDialog.getByText('Verificando requisitos', { exact: true }).waitFor()
+    await drawDialog.getByText('Requisitos del sorteo', { exact: true }).waitFor()
     assert.equal(await drawDialog.getByRole('button', { name: 'Realizar sorteo', exact: true }).isDisabled(), true, 'cached eligibility cannot enable a draw during refresh')
     assert.equal(await drawDialog.getByText('Listo para confirmar', { exact: true }).count(), 0)
   } finally {

@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../components/LoadingIndicator'
 import { useState } from 'react'
 import { authClient } from '../../lib/auth-client'
 import BetterAuthHeader from '../../integrations/better-auth/header-user'
@@ -31,9 +32,9 @@ export function PurchasesPage({
       <main className="section-wrap">
         <h1>MIS APARTADOS.</h1>
         {!ownerMatches ? (
-          <p role={session.error ? 'alert' : 'status'}>
-            {session.error ? 'No se pudo verificar la sesión. Vuelve a iniciar sesión.' : 'Verificando sesión actual…'}
-          </p>
+          session.error ? (
+            <p role="alert">No se pudo verificar la sesión. Vuelve a iniciar sesión.</p>
+          ) : <LoadingIndicator label="Verificando sesión actual…" />
         ) : id ? (
           <PurchaseDetail key={`${user.id}:${id}`} userId={user.id} id={id} />
         ) : (

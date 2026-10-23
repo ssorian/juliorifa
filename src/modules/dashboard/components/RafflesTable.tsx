@@ -231,7 +231,7 @@ function DrawDialog({
         >
           <h3>
             {checkingRequirements
-              ? 'Verificando requisitos'
+              ? 'Requisitos del sorteo'
               : canConfirm
                 ? 'Listo para confirmar'
                 : 'Sorteo no disponible'}

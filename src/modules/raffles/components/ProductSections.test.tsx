@@ -127,7 +127,11 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
           /<div class="product-detail">[\s\S]*?<\/dl>(?:<p class="detail-bottom-note">[\s\S]*?<\/p>)?<\/div><\/div>/,
         )?.[0]
         assert.ok(detail, scenario.name)
-        // Captured from the pre-extraction component; excludes the parallel selection work.
+        if (scenario.name === 'pending') {
+          assert.match(detail, /aria-label="Consultando disponibilidad…"/)
+          assert.doesNotMatch(detail, />Consultando disponibilidad/)
+        }
+        // Original characterization, with the pending state updated for discreet loading feedback.
         const expected: Record<string, string> = {
           active:
             '986117bd560233d3d991723e329250ff3c2f437cb4b003da19713a1d0eb91ea5',
@@ -136,7 +140,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
           'sold-out':
             '4c5f2486653545c5f31d7efb42dca3ad068cd491543d17e4f8875ec2b108aa8c',
           pending:
-            '5aea7d4368cfee52c056dd692ff97e16894a3243f1d799a541c70be36bc50437',
+            'b859fcfebcd9f4f8eba9fee3c4831402bd933f04a6af8bf755fb0e274a1b1917',
           'error-stale':
             '3f9fad2b948f846c9de4bc79a7986bd425f375e65de81d3a53633ec9f1ba1db7',
           'no-image':

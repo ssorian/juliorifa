@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../components/LoadingIndicator'
 import { useEffect, useRef } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
@@ -35,7 +36,7 @@ export default function BetterAuthHeader() {
     }
     previousRole.current = role
   }, [identity, user.data?.role, user.isError, client, router])
-  if (isPending || user.isPending) return <span>Consultando sesión…</span>
+  if (isPending || user.isPending) return <LoadingIndicator label="Consultando sesión…" inline />
   if (user.isError)
     return (
       <span>

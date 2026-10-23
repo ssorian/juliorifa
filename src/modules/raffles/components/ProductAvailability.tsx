@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import type { PublicRaffleDTO } from '../types/public'
 
 type ProductAvailabilityProps = {
@@ -25,7 +26,7 @@ export function ProductAvailability({
         className="product-availability"
         aria-label="Disponibilidad de boletos"
       >
-        {pending && <p role="status">Consultando disponibilidad…</p>}
+        {pending && <LoadingIndicator label="Consultando disponibilidad…" />}
         {failed ? (
           <p role="alert">
             {error} <button onClick={onRetry}>Reintentar disponibilidad</button>

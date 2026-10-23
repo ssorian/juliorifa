@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import { auditLabel } from '../lib/presentation'
 import {
   usePurchaseDetail,
@@ -22,7 +23,7 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
     requestCancel,
     requestRefresh,
   } = usePurchaseDetail(userId, id)
-  if (query.isPending) return <p role="status">Cargando apartado…</p>
+  if (query.isPending) return <LoadingIndicator label="Cargando apartado…" />
   if (query.isError)
     return (
       <p role="alert">
@@ -37,13 +38,15 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
       <PurchaseSummary purchase={p} />
       <Winner purchase={p} />
       {p.status === 'awaiting_proof' && (
-        <p role="status">
-          {seconds === null
-            ? 'Consultando plazo…'
-            : seconds === 0
-              ? 'El plazo venció. Actualizando el estado…'
+        seconds === null ? (
+          <LoadingIndicator label="Consultando plazo…" inline />
+        ) : (
+          <p role="status">
+            {seconds === 0
+              ? 'El plazo venció.'
               : `Tiempo restante: ${Math.floor(seconds / 3600)} h ${Math.floor((seconds % 3600) / 60)} min`}
-        </p>
+          </p>
+        )
       )}
       <div className="purchase-actions">
         <button
@@ -94,9 +97,11 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
           Descargar comprobante privado
         </a>
       )}
-      <p role="status">{message}</p>
+      {message === 'Enviando comprobante…' || message === 'Copiando…' ? (
+        <LoadingIndicator label={message} inline />
+      ) : message && <p role="status">{message}</p>}
       <h3>Historial</h3>
-      {audit.isPending && <p>Cargando historial…</p>}
+      {audit.isPending && <LoadingIndicator label="Cargando historial…" />}
       {audit.isError && (
         <p role="alert">
           No pudimos consultar el historial.{' '}

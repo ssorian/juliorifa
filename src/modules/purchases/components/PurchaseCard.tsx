@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import { useState } from 'react'
 import type { PurchaseDTO } from '../types'
 import { statusLabel } from '../lib/presentation'
@@ -19,7 +20,7 @@ export function PurchaseList({ query }: { query: {
     </p>
   )
   if (query.isPending) return (
-    <p className="purchase-list-message" role="status">Cargando apartados…</p>
+    <LoadingIndicator label="Cargando apartados…" />
   )
   if (!query.data?.length) return (
     <p className="purchase-list-message">

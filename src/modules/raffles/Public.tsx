@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../components/LoadingIndicator'
 import { PublicBusinessContact } from '../settings/PublicBusinessContact'
 import { Catalog, PublicRules } from './components/Catalog'
 import { ProductDetail } from './components/ProductDetail'
@@ -46,14 +47,16 @@ export function Public() {
         </nav>
       </header>
       <main id="content" className="section-wrap">
-        {recovering && (
+        {recovering && (recoveryError ? (
           <p role="status">
-            {recoveryError
-              ? 'No pudimos consultar tu apartado. Recarga para reintentar; tu selección sigue guardada.'
-              : 'Consultando selección guardada…'}
+            No pudimos consultar tu apartado. Recarga para reintentar; tu selección sigue guardada.
           </p>
+        ) : (
+          <LoadingIndicator label="Consultando selección guardada…" />
+        ))}
+        {!recovering && query.isPending && (
+          <LoadingIndicator label="Cargando rifas…" />
         )}
-        {!recovering && query.isPending && <p role="status">Cargando rifas…</p>}
         {query.isError && (
           <p role="alert">
             {errorMessage(query.error)}{' '}

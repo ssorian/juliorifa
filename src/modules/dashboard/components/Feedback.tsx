@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import { adminError } from '../lib/admin'
 
 export function Feedback({
@@ -9,7 +10,7 @@ export function Feedback({
   error?: unknown
   empty?: boolean
 }) {
-  if (pending) return <p role="status">Cargando datos del servidor…</p>
+  if (pending) return <LoadingIndicator label="Cargando datos…" />
   if (error) return <p role="alert">{adminError(error)}</p>
   if (empty) return <p>No hay registros para estos filtros.</p>
   return null
@@ -25,7 +26,7 @@ export function ActionFeedback({
 }) {
   return (
     <>
-      <p role="status">{busy ? 'Guardando en servidor…' : notice}</p>
+      {busy ? <LoadingIndicator label="Guardando…" inline /> : notice && <p role="status">{notice}</p>}
       {error && <p role="alert">{error}</p>}
     </>
   )

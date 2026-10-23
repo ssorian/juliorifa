@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import { useAdminQuery } from '../hooks/useAdmin'
 import { useAdminPurchaseDialog } from '../hooks/useAdminPurchaseDialog'
 import { canReview } from '../lib/admin'
@@ -20,7 +21,7 @@ function PurchaseRaffleTitle({ raffleId }: { raffleId: string }) {
   return (
     <p className="purchase-raffle">
       {raffle.isPending
-        ? 'Cargando rifa…'
+        ? <LoadingIndicator label="Cargando rifa…" inline />
         : raffle.error
           ? 'Nombre de rifa no disponible'
           : (raffle.data?.title ?? 'Rifa no disponible')}
@@ -115,7 +116,7 @@ export function PurchaseDialog({
       </div>
       <footer className="purchase-footer">
         {query.isFetching && order && (
-          <span role="status">Verificando compra</span>
+          <LoadingIndicator label="Verificando compra" inline />
         )}
         {order?.status === 'awaiting_proof' && (
           <>

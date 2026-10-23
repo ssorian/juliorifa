@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import { PurchaseDetail } from '../../purchases/components/PurchaseDetail'
 import '../../purchases/react.css'
 import { TicketSalesNotice } from './TicketSalesNotice'
@@ -54,9 +55,9 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
                 {pad(raffle.startNumber + raffle.ticketCount - 1)}
               </p>
             </div>
-            {cart.restoring && <p role="status">Revalidando selección…</p>}
+            {cart.restoring && <LoadingIndicator label="Revalidando selección…" />}
             {inventory.isPending && (
-              <p role="status">Consultando inventario…</p>
+              <LoadingIndicator label="Consultando inventario…" />
             )}
             {inventory.isError && (
               <p role="alert">
@@ -87,7 +88,7 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
               probabilidades.
             </p>
             {suggestions.isPending && (
-              <p role="status">Consultando sugerencias…</p>
+              <LoadingIndicator label="Consultando sugerencias…" />
             )}
             {suggestions.isError && (
               <p role="alert">

@@ -1,3 +1,4 @@
+import { LoadingIndicator } from '../../../components/LoadingIndicator'
 import { useEffect, useState } from 'react'
 import { formatDate } from '../../../lib/utils/date'
 import type { PublicDrawDTO } from '../types/public'
@@ -29,7 +30,6 @@ export function DrawStatus({
     now !== null && Number.isFinite(now) && Number.isFinite(scheduled)
   let label = 'Sin resultado publicado'
   if (isError) label = 'Resultado no disponible'
-  else if (!isSuccess) label = 'Consultando resultado…'
   else if (result === null && knownTime) {
     label = scheduled > now ? 'Sorteo programado' : 'Sorteo pendiente'
   }
@@ -45,7 +45,7 @@ export function DrawStatus({
         </div>
       ) : (
         <>
-          <p role="status">{label}</p>
+          {!isSuccess && !isError ? <LoadingIndicator label="Consultando resultado…" /> : <p role="status">{label}</p>}
           <p>
             La revisión automática, cuando está habilitada, es diaria y no
             garantiza ejecución exacta a la fecha programada.
