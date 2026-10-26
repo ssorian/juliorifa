@@ -190,7 +190,7 @@ export function RaffleTableView({
                               name={r.status === 'drawn' ? 'eye' : 'ticket'}
                             />
                             {r.status === 'drawn'
-                              ? 'Ver resultado'
+                              ? 'Ver ganador'
                               : 'Realizar sorteo'}
                           </button>
                           {(r.completed || r.canArchive) && (

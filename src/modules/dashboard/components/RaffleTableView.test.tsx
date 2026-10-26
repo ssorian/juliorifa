@@ -198,7 +198,18 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
     draw.props.onClose()
     assert.equal(states[5], null)
     raffle.status = 'drawn'
-    button('Ver resultado')
+    button('Ver ganador').props.onClick()
+    assert.equal(states[5], raffle)
+    assert.equal(
+      render().some(
+        (n) =>
+          n.type === 'button' &&
+          React.Children.toArray(n.props.children).includes('Realizar sorteo'),
+      ),
+      false,
+    )
+    render().find((n) => n.type?.name === 'DrawDialog').props.onClose()
+    assert.deepEqual(actions, [])
     raffle.canArchive = true
     raffle.archiveWithoutDraw = false
     const confirmations: string[] = []
