@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
-import { idInput, pageInput, adminListInput } from '../raffles/schemas/backend'
-import { reserveInput, reviewInput, reservationKeyInput } from './schemas'
+import { idInput, pageInput } from '../raffles/schemas/backend'
+import { reserveInput, reviewInput, reservationKeyInput, adminPurchaseListInput } from './schemas'
 import { safe } from './repository'
 import * as service from './services'
 import * as proof from './proof-services'
@@ -26,7 +26,7 @@ export const cancelAdminReservation = createServerFn({ method: 'POST' })
   .inputValidator(reviewInput)
   .handler(({ data }) => safe(() => service.adminCancel(data.id, data.reason)))
 export const adminPurchases = createServerFn({ method: 'GET' })
-  .inputValidator(adminListInput)
+  .inputValidator(adminPurchaseListInput)
   .handler(({ data }) =>
     safe(() => service.list(data.offset, data.limit, true, data)),
   )

@@ -120,6 +120,13 @@
 - Harness actualizado para abrir inventario opcional al elegir boleto0, contar solo POST idempotente de reserva y comprobar métricas contra estados del inventario servidor. Nuevo checkpoint antes del sorteo: ocho números únicos disponibles, refresh sin exigir set distinto por azar, geometría desktop, imagen loaded y overflow1440/390/320. Capturas generadas y revisadas en `/tmp/juliorifa-product-{1440,390,320}.png`. Browser completo, suite y build verificados por el parent después de la corrección P2 descrita arriba; diagnósticos pageErrors/hydration/images conservados.
 - Sin secretos, DB real, migraciones, dependencias, procesos ajenos ni commits. Catálogo y baseline CSS ajenos preservados. No benchmark ni carrera PostgreSQL multiconexión acreditados.
 
+## Siguiente paso del comprador y orden de revisión — implementación acotada
+
+- El detalle reutiliza el plazo existente y el estado persistido para orientar el siguiente paso; comprobante enviado no significa pago confirmado. Las tarjetas muestran su acción por estado como texto visible.
+- Compras conserva «Más recientes» por defecto y permite «Por confirmar: más antiguos primero». Orden SQL antes de paginar: reviewing por recepción ascendente, desempate ID, NULL después; resto reciente. Cambiar orden reinicia página y separa caché. Overview compacto no cambia.
+- Filas completas muestran recepción absoluta en Ciudad de México o ausencia explícita, sin temporizador ni SLA inventado.
+- RED observado en selector/caché y fecha ausente. GREEN focalizado 16/16; TypeScript PASS tras corregir defaults de la fixture. Parent reportó suite completa 247/247, build, tipos, diff-check y lint seleccionado PASS (exit0). Su primera corrida E2E (job3, 2m8s, exit1; `/tmp/juliorifa-ux-e2e.log`) falló por expectativa obsoleta «VER APARTADO» frente al CTA visible previsto «VER INSTRUCCIONES DE PAGO». Se corrigió únicamente esa igualdad estricta para Sin comprobante; guards y diagnósticos pageErrors intactos. Nueva verificación browser pendiente del parent, sin reintento del writer. Sin DB real ni infraestructura activada.
+
 ## Alcance
 
 - Público `/`: catálogo, detalle `#rifa/<id>` (incluidos los slugs originales), características, sugerencias aleatorias, búsqueda con resultado, cantidades y presets, selección/remoción/limpieza (máximo 1,000), total, revisión y compra simulada, resumen móvil, cómo funciona y FAQ.

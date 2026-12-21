@@ -1,5 +1,9 @@
 import { z } from 'zod'
-import { ticketsInput } from '../raffles/schemas/backend'
+import { adminListInput, ticketsInput } from '../raffles/schemas/backend'
+
+export const adminPurchaseListInput = adminListInput.extend({
+  sort: z.enum(['newest', 'review_oldest']).default('newest'),
+}).strict()
 
 export const reserveInput = ticketsInput.extend({
   idempotencyKey: z

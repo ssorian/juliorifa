@@ -106,6 +106,7 @@
 .purchase-detail .purchase-status--reviewing { color: #a9dfff; border-color: #376079; }
 .purchase-detail .purchase-status--paid { color: #a8edc5; border-color: #3f7254; }
 .purchase-detail .purchase-status--awaiting_proof { color: #ffdd8a; border-color: #806532; }
+.purchase-next-step { border-left: 3px solid #e52d35; padding: 1rem; background: #19191d; margin: 1.5rem 0; }
 .purchase-reference { color: #aaa; font-size: .8rem; }
 .purchase-reference code { font: inherit; user-select: all; }
 .purchase-overview { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 1.25rem; border-block: 1px solid #343438; padding: 1.5rem 0; margin: 1.5rem 0; }

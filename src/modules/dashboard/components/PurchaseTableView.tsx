@@ -10,6 +10,8 @@ export function PurchaseTableView({
   search,
   status,
   raffleId,
+  sort,
+  onSortChange,
   orders,
   pending,
   error,
@@ -23,6 +25,8 @@ export function PurchaseTableView({
   search: string
   status: string
   raffleId: string
+  sort: 'newest' | 'review_oldest'
+  onSortChange: (sort: 'newest' | 'review_oldest') => void
   orders: PurchaseDTO[] | undefined
   pending: boolean
   error: unknown
@@ -63,6 +67,14 @@ export function PurchaseTableView({
             </option>
           ))}
         </select>
+        <select
+          aria-label="Orden de compras"
+          value={sort}
+          onChange={(e) => onSortChange(e.target.value as 'newest' | 'review_oldest')}
+        >
+          <option value="newest">Más recientes</option>
+          <option value="review_oldest">Por confirmar: más antiguos primero</option>
+        </select>
         <RaffleFilter value={raffleId} onChange={onRaffleChange} />
       </div>
       <section className="panel">
@@ -77,7 +89,9 @@ export function PurchaseTableView({
       <p className="section-note">
         Confirma los pagos desde el detalle de cada compra. Cancelar una compra
         en revisión libera sus boletos; los pagos confirmados forman parte de
-        los ingresos cobrados.
+        los ingresos cobrados. El orden por confirmar prioriza la recepción del
+        comprobante más antiguo; las revisiones sin fecha van después y el resto
+        de compras conserva el orden más reciente.
       </p>
     </>
   )

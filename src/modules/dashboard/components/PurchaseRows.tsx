@@ -1,4 +1,5 @@
 import type { PurchaseDTO } from '../../purchases/types'
+import { formatDate } from '../../../lib/utils/date'
 import { money } from '../../../lib/utils/money'
 import { StatusPill } from './StatusPill'
 import { AdminIcon } from './AdminIcon'
@@ -73,6 +74,13 @@ export function PurchaseRows({
               <td className="money-cell">{money(order.totalCents)}</td>
               <td>
                 <StatusPill status={order.status} />
+                {!compact && order.status === 'reviewing' && (
+                  <small>
+                    {order.proofReceivedAt
+                      ? `Comprobante recibido: ${formatDate(order.proofReceivedAt)}`
+                      : 'Sin fecha de recepción del comprobante'}
+                  </small>
+                )}
               </td>
               {!compact && <td>{adminDate(order.createdAt)}</td>}
               <td>

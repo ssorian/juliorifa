@@ -68,7 +68,7 @@ export function PurchaseCard({ purchase: p }: { purchase: PurchaseDTO }) {
           {p.tickets.length} {p.tickets.length === 1 ? 'boleto' : 'boletos'} · Apartado {p.id.slice(0, 8)}
         </p>
         <a className="button primary" href={href} aria-label={`Ver apartado: ${action} — ${title}`}>
-          Ver apartado
+          {action}
         </a>
       </div>
     </article>

@@ -626,6 +626,8 @@ try {
   console.log(
     'PASS lost POST commits once; real coordinator GET recovers UUID with zero replay POST',
   )
+  await page.getByRole('region', { name: 'Siguiente paso' })
+    .getByRole('heading', { name: 'Transfiere y sube tu comprobante' }).waitFor()
   stage = 'owned proof upload and review'
   const proof = await context.request.post(
     `${base}/api/uploads/proofs/${original.id}`,
@@ -663,6 +665,9 @@ try {
     name: 'Seguimiento del apartado',
   })
   await progress.getByText('Pago por confirmar', { exact: true }).waitFor()
+  const nextStep = page.getByRole('region', { name: 'Siguiente paso' })
+  await nextStep.getByRole('heading', { name: 'Esperando revisión' }).waitFor()
+  assert.match(await nextStep.innerText(), /no confirma el pago/)
   assert.ok(!(await progress.innerText()).includes('Pago confirmado'))
   assert.ok(
     (await page.locator('body').innerText()).includes(
@@ -746,6 +751,20 @@ try {
       data: { reason: 'Fixture verified' },
     })
   await page.goto(base + '/dashboard#compras')
+  const sortControl = page.getByLabel('Orden de compras', { exact: true })
+  await sortControl.waitFor()
+  assert.equal(await sortControl.inputValue(), 'newest')
+  await sortControl.selectOption('review_oldest')
+  const secondaryReview = await rpc(purchaseModule, 'adminPurchase', { id: secondary.id })
+  const expectedReviewOrder = [reviewing, secondaryReview].sort((a, b) =>
+    Date.parse(a.proofReceivedAt) - Date.parse(b.proofReceivedAt) ||
+    (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  ).map(order => `Ver compra ${order.id}`)
+  await page.waitForFunction((expected: string[]) => {
+    const actual = Array.from(document.querySelectorAll('.purchase-row button')).map(button => button.getAttribute('aria-label'))
+    return expected.every((label, index) => actual[index] === label)
+  }, expectedReviewOrder)
+  assert.match(await page.locator('.purchase-row').first().innerText(), /Comprobante recibido:/)
   await page
     .getByRole('button', { name: `Ver compra ${secondary.id}`, exact: true })
     .click()
@@ -1663,7 +1682,7 @@ try {
   assert.equal(await productCard.locator('.raffle-price strong').innerText(), '$75.25')
   assert.equal(await productCard.locator('.raffle-price small').innerText(), 'MXN / total')
   const cardButton = productCard.getByRole('link', { name: /^Ver apartado:/ })
-  assert.equal(await cardButton.innerText(), 'VER APARTADO')
+  assert.equal(await cardButton.innerText(), 'VER INSTRUCCIONES DE PAGO')
   assert.deepEqual(await cardButton.evaluate((button: HTMLElement) => {
     const style = getComputedStyle(button)
     return [style.backgroundColor, style.clipPath.startsWith('polygon(')]

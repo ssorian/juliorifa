@@ -11,15 +11,17 @@ export function OrdersTable() {
     [search, setSearch] = useState(''),
     [status, setStatus] = useState('all'),
     [raffleId, setRaffle] = useState(''),
+    [sort, setSort] = useState<'newest' | 'review_oldest'>('newest'),
     [selected, setSelected] = useState<string | null>(null)
   const query = useAdminQuery(
     'purchases',
-    JSON.stringify([page, search, status, raffleId]),
+    JSON.stringify([page, search, status, raffleId, sort]),
     () =>
       adminPurchases({
         data: {
           offset: page * 8,
           limit: 8,
+          sort,
           search,
           status: status as 'all',
           raffleId: raffleId || undefined,
@@ -33,6 +35,11 @@ export function OrdersTable() {
         search={search}
         status={status}
         raffleId={raffleId}
+        sort={sort}
+        onSortChange={(value) => {
+          setSort(value)
+          setPage(0)
+        }}
         orders={query.data}
         pending={query.isPending}
         error={query.error}

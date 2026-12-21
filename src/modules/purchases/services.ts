@@ -31,8 +31,7 @@ import {
   findOwnReservationByKey,
 } from './repository'
 import type { z } from 'zod'
-import type { reserveInput } from './schemas'
-import type { adminListInput } from '../raffles/schemas/backend'
+import type { reserveInput, adminPurchaseListInput } from './schemas'
 import {
   cancelWithRepository,
   adminCancelWithRepository,
@@ -271,7 +270,7 @@ export async function list(
   offset: number,
   limit: number,
   admin = false,
-  filters?: z.infer<typeof adminListInput>,
+  filters?: z.infer<typeof adminPurchaseListInput>,
 ) {
   const actor = admin ? await requireAdmin() : await requireUser()
   if (!admin) return db.transaction(async tx => {
@@ -310,7 +309,14 @@ export async function list(
           )
         : eq(purchases.userId, actor.id),
     )
-    .orderBy(desc(purchases.createdAt), desc(purchases.id))
+    .orderBy(
+      ...(filters?.sort === 'review_oldest' ? [
+        sql`case when ${purchases.status} = 'reviewing' then 0 else 1 end`,
+        sql`case when ${purchases.status} = 'reviewing' then ${purchases.proofReceivedAt} end asc nulls last`,
+        sql`case when ${purchases.status} = 'reviewing' then ${purchases.id} end asc nulls last`,
+      ] : []),
+      desc(purchases.createdAt), desc(purchases.id),
+    )
     .offset(offset)
     .limit(limit)
   return Promise.all(rows.map((row) => detail(row.id, admin)))

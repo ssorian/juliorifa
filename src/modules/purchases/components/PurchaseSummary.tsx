@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { PaymentDestinations } from '../../settings/PaymentDestinations'
 import { PurchaseProgress } from './PurchaseProgress'
 import { money } from '../../../lib/utils/money'
@@ -5,7 +6,7 @@ import { formatDate } from '../../../lib/utils/date'
 import { statusLabel } from '../lib/presentation'
 import type { PurchaseDTO } from '../types'
 
-export function PurchaseSummary({ purchase }: { purchase: PurchaseDTO }) {
+export function PurchaseSummary({ purchase, nextStep }: { purchase: PurchaseDTO; nextStep?: ReactNode }) {
   const p = purchase
   return (
     <>
@@ -21,6 +22,7 @@ export function PurchaseSummary({ purchase }: { purchase: PurchaseDTO }) {
         <div><span>Boletos apartados</span><strong>{p.tickets.length}</strong></div>
         <div><span>Creado:</span><p>{formatDate(p.createdAt)}</p></div>
       </div>
+      {nextStep}
       <PurchaseProgress purchase={p} />
       <section className="purchase-tickets" aria-label="Boletos de tu apartado">
         <h3>Tus boletos</h3>

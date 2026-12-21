@@ -64,7 +64,7 @@ test('cards show product fallback, short folio and six textual status badges', (
     assert.match(html, /Ver apartado/)
     assert.match(html, new RegExp(`purchase-status--${status}`))
     assert.ok(html.includes(statusLabel(status as PurchaseDTO['status'])))
-    assert.ok(html.includes(cta))
+    assert.match(html, new RegExp(`>${cta}</a>`))
     assert.ok(html.includes(`/mis-compras?id=${id}`))
     assert.match(html, />31 dic 2019, 18:00 \(Ciudad de México\)</)
     assert.doesNotMatch(html, /<button|Subir comprobante/)

@@ -5,6 +5,7 @@ import {
   usePurchaseWinner,
 } from '../hooks/usePurchaseDetail'
 import { PurchaseSummary } from './PurchaseSummary'
+import { PurchaseNextStep } from './PurchaseNextStep'
 import { ProofUpload } from './ProofUpload'
 import { errorMessage } from '../../raffles/lib/presentation'
 import type { PurchaseDTO } from '../types'
@@ -35,7 +36,7 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
   return (
     <section className="purchase-detail">
       <a href="/mis-compras">‹ Mis apartados</a>
-      <PurchaseSummary purchase={p} />
+      <PurchaseSummary purchase={p} nextStep={<PurchaseNextStep purchase={p} seconds={seconds} />} />
       <Winner purchase={p} />
       {p.status === 'awaiting_proof' && (
         seconds === null ? (

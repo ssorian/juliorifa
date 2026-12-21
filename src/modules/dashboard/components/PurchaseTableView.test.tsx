@@ -108,10 +108,11 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
     search: string,
     status: string,
     raffleId: string,
+    sort = 'newest',
   ) {
     assert.deepEqual(keys.at(-1), [
       'purchases',
-      JSON.stringify([page, search, status, raffleId]),
+      JSON.stringify([page, search, status, raffleId, sort]),
     ])
     assert.deepEqual(requests.at(-1), {
       data: {
@@ -120,6 +121,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
         search,
         status,
         raffleId: raffleId || undefined,
+        sort,
       },
     })
   }
@@ -187,6 +189,14 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
     get(RaffleFilter).props.onChange('')
     render()
     contract(0, 'folio', 'reviewing', '')
+    get(Pager).props.setPage(2)
+    const sortControl = render().find((node) => node.props['aria-label'] === 'Orden de compras')
+    assert.ok(sortControl)
+    assert.equal(sortControl.props.value, 'newest')
+    assert.deepEqual(React.Children.toArray(sortControl.props.children).map((child: any) => child.props.value), ['newest', 'review_oldest'])
+    sortControl.props.onChange({ target: { value: 'review_oldest' } })
+    render()
+    contract(0, 'folio', 'reviewing', '', 'review_oldest')
     query.isPending = false
     query.data = []
     assert.equal(get(Feedback).props.empty, true)
