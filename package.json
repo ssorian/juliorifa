@@ -18,7 +18,15 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:pull": "drizzle-kit pull",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "local:setup": "node --import tsx scripts/local.ts setup",
+    "local:up": "node --import tsx scripts/local.ts up",
+    "local:down": "node --import tsx scripts/local.ts down",
+    "local:reset": "node --import tsx scripts/local.ts reset",
+    "local:migrate": "node --import tsx scripts/local.ts migrate",
+    "local:seed": "node --import tsx scripts/local.ts seed",
+    "local:admin": "node --import tsx scripts/local.ts admin",
+    "local:dev": "node --import tsx scripts/local.ts dev"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.3",
@@ -32,6 +40,7 @@
     "@tanstack/react-router-devtools": "latest",
     "@tanstack/react-router-ssr-query": "latest",
     "@tanstack/react-start": "latest",
+    "aws4fetch": "^1.0.20",
     "better-auth": "^1.5.3",
     "drizzle-kit": "^0.31.9",
     "drizzle-orm": "^0.45.1",

@@ -9,6 +9,8 @@ bun install
 bun --bun run dev
 ```
 
+Para desarrollar con Postgres y almacenamiento S3 locales, ver [docs/local-development.md](docs/local-development.md).
+
 # Building For Production
 
 To build this application for production:

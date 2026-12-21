@@ -16,6 +16,7 @@ Aplicación de rifas con apartados, comprobantes privados y aprobación manual d
 - Marca visible: **Chuyx Rifas**. Verde (`--brand`, `--brand-text`) para acciones, selección y progreso; rojo (`--red`) para logo, acentos y errores. Los prefijos internos `nova-*`/`nova.*` (CSS, localStorage) se conservan.
 - PostgreSQL + Drizzle; Better Auth para sesiones/cookies y acceso por correo/contraseña.
 - Supabase se usa exclusivamente para Storage, **no para Auth**.
+- Desarrollo local: `bun run local:setup` y `bun run local:dev` usan Postgres y RustFS en loopback mediante el driver `STORAGE_DRIVER=s3`; producción conserva el driver Supabase por defecto. Ver `docs/local-development.md`.
 - Código de una funcionalidad en `src/modules/<module>/`: `auth`, `purchases`, `raffles`, `dashboard`.
 - Infraestructura común en `src/lib/`, `src/db/`, `src/config/`; rutas del framework en `src/routes/`.
 - Esquemas de cada módulo en su `db/`; migraciones y metadatos en `drizzle/`.

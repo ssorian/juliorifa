@@ -1,7 +1,8 @@
 import '@tanstack/react-start/server-only'
 import { createClient } from '@supabase/supabase-js'
 import { DomainError } from '../../modules/purchases/domain'
-import type { StorageConfig } from './configuration'
+import type { StorageConfig, SupabaseStorageConfig } from './configuration'
+import { createS3Bucket } from './s3'
 
 export type AssetKind = 'proof' | 'image'
 const MAX_DOWNLOAD = 10 * 1024 * 1024
@@ -100,7 +101,7 @@ export function boundedStorageFetch(
     }
   }
 }
-interface StorageBucket {
+export interface StorageBucket {
   upload: (
     key: string,
     body: Buffer,
@@ -113,17 +114,22 @@ interface StorageBucket {
   ) => PromiseLike<{ data: { signedUrl: string } | null; error: unknown }>
   download: (key: string) => PromiseLike<{ data: Blob | null; error: unknown }>
 }
+function supabaseBucket(config: SupabaseStorageConfig): StorageBucket {
+  return createClient(config.url, config.secretKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+    global: { fetch: boundedStorageFetch(config.url) },
+  }).storage.from(config.bucket)
+}
 export function createStorage(config: StorageConfig, bucket?: StorageBucket) {
   const objects =
     bucket ??
-    createClient(config.url, config.secretKey, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false,
-      },
-      global: { fetch: boundedStorageFetch(config.url) },
-    }).storage.from(config.bucket)
+    (config.driver === 's3'
+      ? createS3Bucket(config, boundedStorageFetch(config.endpoint))
+      : supabaseBucket(config))
   return {
     async put(key: string, bytes: Buffer, mime: string) {
       assertObjectKey(key, key.startsWith('proofs/') ? 'proof' : 'image')

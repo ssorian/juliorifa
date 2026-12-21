@@ -1,0 +1,43 @@
+# Local development only. Literal credentials, loopback ports. See docs/local-development.md.
+name: chuyx-rifas
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: chuyx
+      POSTGRES_PASSWORD: chuyx-local-only
+      POSTGRES_DB: chuyx
+    ports:
+      - '127.0.0.1:55460:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      # TCP on purpose: the socket also answers during first-run initialization.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'chuyx', '-d', 'chuyx']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  rustfs:
+    image: rustfs/rustfs:1.0.0
+    environment:
+      RUSTFS_ACCESS_KEY: chuyx-local
+      RUSTFS_SECRET_KEY: chuyx-local-only-secret
+      RUSTFS_ADDRESS: ':9000'
+      RUSTFS_CONSOLE_ADDRESS: ':9001'
+      RUSTFS_CONSOLE_ENABLE: 'true'
+    ports:
+      - '127.0.0.1:55470:9000'
+      - '127.0.0.1:55471:9001'
+    volumes:
+      - rustfs-data:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:9000/health/ready']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres-data:
+  rustfs-data:
