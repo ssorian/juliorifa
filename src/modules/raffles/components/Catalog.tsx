@@ -2,17 +2,59 @@ import { formatDate } from '../../../lib/utils/date'
 import { money } from '../../../lib/utils/money'
 import type { PublicRaffleDTO } from '../types/public'
 
+function Hero({ raffle }: { raffle?: PublicRaffleDTO }) {
+  const image = raffle?.images[0]
+  return (
+    <section className="hero">
+      <h1>
+        <span>UN BOLETO.</span> <span>UN NUEVO</span> <em>NIVEL.</em>
+      </h1>
+      {raffle && image && (
+        <img
+          className="hero-image"
+          src={image.mediaUrl}
+          alt={image.alt || raffle.title}
+          fetchPriority="high"
+        />
+      )}
+      <div className="hero-offer">
+        {raffle && (
+          <>
+            <h2>{raffle.title}</h2>
+            <dl>
+              <div>
+                <dt>Boleto</dt>
+                <dd className="hero-price">
+                  {money(raffle.priceCents)} <small>MXN</small>
+                </dd>
+              </div>
+              <div>
+                <dt>Sorteo</dt>
+                <dd>{formatDate(raffle.drawAt)}</dd>
+              </div>
+            </dl>
+            <a className="button primary" href={`#rifa/${raffle.id}`}>
+              ELEGIR MIS BOLETOS
+            </a>
+          </>
+        )}
+        <a className="hero-more" href="#productos">
+          Ver todas las rifas <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+  )
+}
+
 export function Catalog({ raffles }: { raffles: PublicRaffleDTO[] }) {
   return (
     <>
+      <Hero raffle={raffles.find((r) => r.salesOpen)} />
       <section id="productos" className="catalog">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">// ELIGE TU PRÓXIMO UPGRADE</p>
-            <h1>
-              UN BOLETO. UN NUEVO <em>NIVEL.</em>
-            </h1>
-          </div>
+          <h2>
+            ELIGE TU <em>RIFA.</em>
+          </h2>
           <span className="section-index">01 / RIFAS DISPONIBLES</span>
         </div>
         <div className="product-grid">
@@ -41,7 +83,7 @@ export function Catalog({ raffles }: { raffles: PublicRaffleDTO[] }) {
               </a>
               <div className="product-card-body">
                 <p className="product-category">// NEXT LEVEL</p>
-                <h2>{r.title}</h2>
+                <h3>{r.title}</h3>
                 <p className="product-spec">{r.description}</p>
                 <div className="raffle-meta">
                   <div className="raffle-price">

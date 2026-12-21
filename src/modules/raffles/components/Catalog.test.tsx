@@ -93,3 +93,42 @@ test('public catalog SSR uses server cents and zero-based safe DTO without fake 
   assert.match(three, /href="#rifa\/fixture-2"/)
   assert.doesNotMatch(three, /% vendidos|class="progress"/)
 })
+
+test('hero features the first raffle on sale and never links to a closed one', () => {
+  const base = {
+    description: '',
+    startNumber: 0,
+    ticketCount: 10,
+    priceCents: 2500,
+    canArchive: false,
+    features: [],
+    images: [{ key: 'images/x', mediaUrl: '/x.webp', alt: '' }],
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+    salesDeadline: '2026-01-02T00:00:00Z',
+    drawAt: '2026-01-03T00:00:00Z',
+  }
+  const closed: PublicRaffleDTO = {
+    ...base, id: 'closed', title: 'Cerrada', status: 'closed', salesOpen: false, completed: true,
+  }
+  const open: PublicRaffleDTO = {
+    ...base, id: 'open', title: 'Abierta', status: 'active', salesOpen: true, completed: false,
+  }
+  const hero = (raffles: PublicRaffleDTO[]) =>
+    renderToStaticMarkup(<Catalog raffles={raffles} />).match(
+      /<section class="hero".*?<\/section>/s,
+    )![0]
+  const featured = hero([closed, open])
+  assert.match(featured, /<h1><span>UN BOLETO\.<\/span> <span>UN NUEVO<\/span> <em>NIVEL\./)
+  assert.match(featured, /Abierta/)
+  assert.match(featured, /25\.00/)
+  assert.match(featured, /<dt>Sorteo<\/dt><dd>2 ene 2026, 18:00/)
+  assert.match(featured, /href="#rifa\/open"/)
+  assert.match(featured, /src="\/x\.webp"/)
+  assert.doesNotMatch(featured, /Cerrada/)
+  for (const raffles of [[], [closed]]) {
+    const plain = hero(raffles)
+    assert.doesNotMatch(plain, /#rifa\/|<img|\$/)
+    assert.match(plain, /href="#productos"/)
+  }
+})

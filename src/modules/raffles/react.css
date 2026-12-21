@@ -133,8 +133,7 @@ body:has(.nova-public dialog[open]) {
 .nova-public .product-layout > * {
   min-width: 0;
 }
-.nova-public .detail-info h1,
-.nova-public .spec-grid dd {
+.nova-public .detail-info h1 {
   overflow-wrap: anywhere;
 }
 .nova-public .detail-image {
@@ -216,9 +215,6 @@ body:has(.nova-public dialog[open]) {
 .nova-public .lucky-heading {
   min-width: 0;
 }
-.nova-public .ticket-panel .detail-stats {
-  flex-wrap: wrap;
-}
 .nova-public .inventory-details .input-row {
   flex-wrap: wrap;
 }
@@ -276,14 +272,374 @@ body:has(.nova-public dialog[open]) {
     align-items: start;
     flex-direction: column;
   }
-  .nova-public .cta-section {
-    padding: 30px;
-  }
-  .nova-public .steps article + article {
-    border-left: 0;
-    padding-left: 0;
-  }
   .nova-public .site-footer {
     flex-wrap: wrap;
+  }
+}
+
+/* Public landing: collapsible menu, catalog pager and phone layout. */
+.nova-public .menu-toggle {
+  display: none;
+}
+.nova-public .catalog-pager {
+  justify-content: center;
+  padding-bottom: 48px;
+}
+/* Both directions unavailable: a single page needs no pager. */
+.nova-public .catalog-pager:not(:has(button:enabled)) {
+  display: none;
+}
+.nova-public .catalog-pager button {
+  min-height: 48px;
+  padding: 10px 24px;
+  color: #fff;
+  background: #1b2b23;
+  border: 1px solid #3c5146;
+}
+@media (max-width: 700px) {
+  .nova-public .site-header.has-menu {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: 100%;
+    padding: 8px 16px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    background: #080f0b;
+  }
+  .nova-public .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    color: #fff;
+    background: #14211a;
+    border: 1px solid #3c5146;
+  }
+  .nova-public .menu-icon {
+    width: 18px;
+    height: 12px;
+    border-block: 2px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px
+      no-repeat;
+  }
+  .nova-public .menu-toggle[aria-expanded='true'] .menu-icon {
+    border-color: transparent;
+  }
+  .nova-public .site-header.has-menu nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 4px 16px 16px;
+    background: #0b140f;
+    border-block: 1px solid var(--line);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+  .nova-public .site-header.has-menu nav[data-open='true'] {
+    display: grid;
+    gap: 0;
+  }
+  .nova-public .site-header.has-menu nav > * {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0;
+    font-size: 1.0625rem;
+    text-align: left;
+    color: #e3ece7;
+    background: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .nova-public .site-header.has-menu nav > a:nth-child(2) {
+    display: flex;
+  }
+  .nova-public .site-header.has-menu nav > :last-child {
+    border-bottom: 0;
+  }
+
+  .nova-public h1,
+  .nova-public h2 {
+    text-wrap: balance;
+  }
+  .nova-public .catalog {
+    padding-block: 28px 24px;
+  }
+  .nova-public .catalog .section-heading {
+    margin-bottom: 20px;
+  }
+  .nova-public .catalog .section-index,
+  .nova-public .catalog .product-category {
+    display: none;
+  }
+  .nova-public .product-card-body {
+    padding: 18px 16px 16px;
+  }
+  .nova-public .raffle-meta {
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .nova-public .catalog-inventory-note {
+    margin-top: 12px;
+  }
+  .nova-public .product-card .button {
+    margin-top: 14px;
+  }
+
+  .nova-public .cta-section {
+    padding: 28px 20px 20px;
+    gap: 20px;
+  }
+  .nova-public .cta-section h2 {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+  }
+  .nova-public .cta-section .button {
+    width: 100%;
+  }
+  /* The oversized number becomes a ticket stub. */
+  .nova-public .cta-art {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: auto;
+    margin-top: 0;
+    padding: 12px 0 0;
+    border-top: 1px dashed #4a6155;
+  }
+  .nova-public .big-number {
+    font-size: 3.5rem;
+    padding-left: 6px;
+    text-shadow: 4px 4px 0 #050c08;
+  }
+  .nova-public .ticket-line {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .nova-public .how-section {
+    padding-top: 56px;
+  }
+  .nova-public .how-section h2,
+  .nova-public .faq-heading h2 {
+    font-size: clamp(2.1rem, 10vw, 2.75rem);
+    max-width: none;
+  }
+  .nova-public .steps article,
+  .nova-public .steps article + article {
+    padding: 22px 0 22px 60px;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nova-public .steps article:last-child {
+    border-bottom: 0;
+  }
+  .nova-public .step-number {
+    left: 0;
+    right: auto;
+    top: 22px;
+    line-height: 1;
+    color: var(--brand-text);
+  }
+  .nova-public .steps h3 {
+    margin-bottom: 8px;
+  }
+  .nova-public .faq-section {
+    padding-block: 56px 40px;
+    gap: 20px;
+  }
+  .nova-public .faq-list summary {
+    min-height: 60px;
+    padding-block: 12px;
+  }
+
+  .nova-public .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .nova-public .site-footer > small {
+    max-width: none;
+    text-align: left;
+    color: #8fa297;
+  }
+}
+
+/* Landing hero: pitch, whole prize photo, then price, draw date and action. */
+.nova-public .hero {
+  display: grid;
+  grid-template: 'pitch image' auto 'offer image' auto / minmax(0, 5fr) minmax(0, 7fr);
+  align-content: center;
+  gap: 32px 40px;
+  min-height: min(calc(100svh - 160px), 700px);
+  padding-block: 32px;
+}
+.nova-public .hero h1 {
+  grid-area: pitch;
+  align-self: end;
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1;
+}
+.nova-public .hero h1 span:first-child {
+  display: block;
+}
+.nova-public .hero-image {
+  grid-area: image;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  /* Dark photo backdrops dissolve into the page instead of showing a box. */
+  mix-blend-mode: lighten;
+  mask-image:
+    linear-gradient(transparent, #000 12% 88%, transparent),
+    linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  mask-composite: intersect;
+}
+.nova-public .hero-offer {
+  grid-area: offer;
+  align-self: start;
+}
+.nova-public .hero-offer h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.nova-public .hero-offer dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 16px 0 20px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+}
+.nova-public .hero-offer dl div + div {
+  margin-left: 20px;
+  padding-left: 20px;
+  border-left: 1px dashed #4a6155;
+}
+.nova-public .hero-offer dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.nova-public .hero-offer dd {
+  margin: 4px 0 0;
+  line-height: 1.35;
+}
+.nova-public .hero-offer .hero-price {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.nova-public .hero-price small {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.nova-public .hero-offer .button {
+  width: 100%;
+  min-height: 54px;
+}
+.nova-public .hero-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  color: #c4d2ca;
+}
+.nova-public .hero-more:hover {
+  color: #fff;
+}
+.nova-public .catalog .product-card h3 {
+  font-size: 1.9rem;
+  min-height: 2.1em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .nova-public .hero {
+    display: block;
+    min-height: 0;
+    padding-block: 28px 12px;
+  }
+  .nova-public .hero h1 {
+    font-size: clamp(2.6rem, 13.5vw, 4.5rem);
+  }
+  .nova-public .hero-image {
+    width: calc(100% + 32px);
+    max-width: none;
+    margin: 4px -16px 0;
+    mask-image: linear-gradient(transparent, #000 12% 88%, transparent);
+  }
+
+  /* Two compact cards per row; the full details live in the raffle page. */
+  .nova-public .catalog .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .nova-public .catalog .product-image-link,
+  .nova-public .catalog .product-image-link img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .nova-public .catalog .product-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 7px;
+  }
+  .nova-public .catalog .product-card-body {
+    padding: 12px;
+  }
+  .nova-public .catalog .product-card h3 {
+    flex: 1;
+    font-size: 1.15rem;
+    min-height: 0;
+  }
+  .nova-public .catalog .product-spec,
+  .nova-public .catalog .catalog-inventory-note {
+    display: none;
+  }
+  .nova-public .catalog .raffle-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .nova-public .catalog .raffle-price {
+    flex-direction: column;
+    gap: 2px;
+  }
+  /* An unpaired last card fills its row instead of leaving a gap. */
+  .nova-public .catalog .product-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .nova-public .catalog .product-card:last-child:nth-child(odd) :is(.product-image-link, img) {
+    aspect-ratio: 16/9;
+  }
+  .nova-public .catalog .raffle-price strong {
+    font-size: 1.5rem;
+  }
+  .nova-public .catalog .raffle-date {
+    max-width: none;
+    text-align: left;
+    font-size: 0.8125rem;
+  }
+  .nova-public .catalog .product-card .button {
+    margin-top: 12px;
+    min-height: 46px;
+    padding: 8px;
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+  .nova-public .catalog .product-card .button span {
+    display: none;
   }
 }

@@ -273,6 +273,28 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
     assert.equal(posts.length, 0)
     assert.deepEqual(cart.selected, [0])
   })
+  test('quick amounts add that many random tickets in one tap', async () => {
+    reset()
+    const preset = () =>
+      nodes(render()).find(
+        (n) => n.props?.['aria-label'] === 'Agregar 10 boletos al azar',
+      ).props
+    preset().onClick()
+    await new Promise((resolve) => setImmediate(resolve))
+    assert.deepEqual(request, {
+      data: { id: 'raffle', exclude: [0], limit: 10 },
+    })
+    assert.equal(posts.length, 0)
+    cart.selected = Array.from({ length: 995 }, (_, i) => i)
+    preset().onClick()
+    await new Promise((resolve) => setImmediate(resolve))
+    assert.equal(cart.selected.length, 995)
+    assert.match(cart.message, /máximo 1,000 en total/)
+    cart.selected = [0]
+    const html = renderToStaticMarkup(render())
+    assert.match(html, /1 BOLETO</)
+    assert.match(html, /is-pinned/)
+  })
   test('search, exclusions, quantities and selection limits keep existing callbacks', async () => {
     reset()
     let tree = render()
@@ -307,5 +329,9 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
     assert.match(cart.message, /máximo 1,000 en total/)
     await click('Limpiar')
     assert.deepEqual(cart.selected, [])
+    cart.message = ''
+    const empty = renderToStaticMarkup(render())
+    assert.doesNotMatch(empty, /Limpiar|is-pinned/)
+    assert.match(empty, /Elige al menos un boleto/)
   })
 }

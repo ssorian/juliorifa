@@ -34,6 +34,7 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
     toggle,
     find,
     random,
+    addRandom,
     review,
     confirm,
   } = useTicketSelection(raffle)
@@ -45,7 +46,6 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
         ) : (
           <>
             <div className="panel-heading">
-              <p className="eyebrow">// ENTRA EN EL JUEGO</p>
               <h2>
                 ELIGE TUS <em>BOLETOS.</em>
               </h2>
@@ -55,7 +55,9 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
                 {pad(raffle.startNumber + raffle.ticketCount - 1)}
               </p>
             </div>
-            {cart.restoring && <LoadingIndicator label="Revalidando selección…" />}
+            {cart.restoring && (
+              <LoadingIndicator label="Revalidando selección…" />
+            )}
             {inventory.isPending && (
               <LoadingIndicator label="Consultando inventario…" />
             )}
@@ -72,7 +74,7 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
               </p>
             )}
             <div className="lucky-heading">
-              <h3>NÚMEROS SUGERIDOS</h3>
+              <h3>Números sugeridos</h3>
               <button
                 className="text-button"
                 disabled={!open || busy || suggestions.isFetching}
@@ -84,8 +86,8 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
               </button>
             </div>
             <p className="help-text">
-              Disponibles en toda la rifa; ninguna sugerencia mejora tus
-              probabilidades.
+              Toca los que te gusten. Todos los boletos tienen la misma
+              probabilidad.
             </p>
             {suggestions.isPending && (
               <LoadingIndicator label="Consultando sugerencias…" />
@@ -123,8 +125,16 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
               </p>
             )}
             <details className="inventory-details">
-              <summary>Ver inventario paginado</summary>
-              <h3>INVENTARIO · {pad(from)}</h3>
+              <summary>Ver todos los números</summary>
+              <h3>
+                Del {pad(from)} al{' '}
+                {pad(
+                  Math.min(
+                    from + 99,
+                    raffle.startNumber + raffle.ticketCount - 1,
+                  ),
+                )}
+              </h3>
               <p className="help-text">
                 Solo los números disponibles se pueden elegir. No quedan
                 reservados hasta confirmar.
@@ -147,7 +157,7 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
                 !inventory.data.tickets.some(
                   (t) => t.state === 'available',
                 ) && <p>No hay números disponibles en esta página.</p>}
-              <div className="input-row">
+              <div className="inventory-pager">
                 <button
                   disabled={from === raffle.startNumber || busy}
                   onClick={() =>
@@ -174,77 +184,85 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
                 </button>
               </div>
             </details>
-            <div className="ticket-divider">O ELIGE A TU MANERA</div>
-            <form className="search-form" onSubmit={find}>
-              <label htmlFor="number">Busca tu número especial</label>
-              <div className="input-row">
-                <input
-                  id="number"
-                  inputMode="numeric"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value)
-                    setResult(null)
-                  }}
-                  placeholder={pad(raffle.startNumber)}
-                />
-                <button className="button secondary" disabled={!open || busy}>
-                  BUSCAR
-                </button>
+            <div className="pick-ways">
+              <div className="pick-way">
+                <form className="search-form" onSubmit={find}>
+                  <label htmlFor="number">Busca tu número</label>
+                  <div className="input-row">
+                    <input
+                      id="number"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      value={search}
+                      onChange={(e) => {
+                        setSearch(e.target.value)
+                        setResult(null)
+                      }}
+                      placeholder={pad(raffle.startNumber)}
+                    />
+                    <button
+                      className="button secondary"
+                      disabled={!open || busy}
+                    >
+                      BUSCAR
+                    </button>
+                  </div>
+                </form>
+                {result !== null && (
+                  <div className="search-result">
+                    <strong>{pad(result)}</strong>
+                    <button
+                      disabled={busy || !open}
+                      onClick={() => toggle(result)}
+                    >
+                      {selected.includes(result) ? 'Quitar' : 'Agregar'}
+                    </button>
+                  </div>
+                )}
               </div>
-            </form>
-            {result !== null && (
-              <div className="search-result">
-                <strong>{pad(result)}</strong>
-                <button disabled={busy || !open} onClick={() => toggle(result)}>
-                  {selected.includes(result) ? 'Quitar' : 'Agregar'}
-                </button>
-              </div>
-            )}
-            <form className="quantity-form" onSubmit={random}>
-              <label htmlFor="quantity">¿Prefieres elegir una cantidad?</label>
-              <div className="input-row">
-                <input
-                  id="quantity"
-                  type="number"
-                  min="1"
-                  max="1000"
-                  value={quantity}
-                  onChange={(e) => setQuantity(Number(e.target.value))}
-                />
-                <button className="button secondary" disabled={!open || busy}>
-                  AGREGAR
-                </button>
-              </div>
-              <p className="help-text">
-                Agrega números disponibles de toda la rifa.
-              </p>
-              <div className="quantity-presets">
-                {[10, 50, 100].map((n) => (
-                  <button
-                    type="button"
-                    key={n}
-                    disabled={!open || busy}
-                    onClick={() => setQuantity(n)}
-                  >
-                    {n} boletos
+              <form className="quantity-form" onSubmit={random}>
+                <label htmlFor="quantity">Agrega varios al azar</label>
+                <div className="input-row">
+                  <input
+                    id="quantity"
+                    type="number"
+                    min="1"
+                    max="1000"
+                    value={quantity}
+                    onChange={(e) => setQuantity(Number(e.target.value))}
+                  />
+                  <button className="button secondary" disabled={!open || busy}>
+                    AGREGAR
                   </button>
-                ))}
-              </div>
-            </form>
-            <p role="status" className="search-feedback">
-              {cart.message}
-            </p>
+                </div>
+                <div className="quantity-presets">
+                  {[10, 50, 100].map((n) => (
+                    <button
+                      type="button"
+                      key={n}
+                      aria-label={`Agregar ${n} boletos al azar`}
+                      disabled={!open || busy}
+                      onClick={() => void addRandom(n)}
+                    >
+                      +{n}
+                    </button>
+                  ))}
+                </div>
+              </form>
+            </div>
             <div className="selection-heading">
               <h3>
-                TUS BOLETOS <span>{selected.length}</span>
+                Tus boletos <span>{selected.length}</span>
               </h3>
-              <button
-                onClick={() => setSelected([])}
-                disabled={busy || cart.restoring}
-              >
-                Limpiar
-              </button>
+              {selected.length > 0 && (
+                <button
+                  className="text-button"
+                  onClick={() => setSelected([])}
+                  disabled={busy || cart.restoring}
+                >
+                  Limpiar
+                </button>
+              )}
             </div>
             <div className="selected-react">
               {selected.length ? (
@@ -255,31 +273,42 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
                     onClick={() => toggle(n)}
                     aria-label={`Quitar ${pad(n)}`}
                   >
-                    {pad(n)} ×
+                    {pad(n)} <span aria-hidden="true">×</span>
                   </button>
                 ))
               ) : (
-                <p>Todavía no eliges números.</p>
+                <p>Los números que elijas aparecerán aquí.</p>
               )}
             </div>
             <p className="help-text">
-              El importe definitivo y las instrucciones bancarias se guardan en
-              el apartado. Sin recargo ni cobro automático.
+              Sin recargos ni cobro automático: primero apartas y después
+              transfieres.
             </p>
-            <div className="selection-summary">
-              <div>
-                <span>ESTIMADO · {selected.length} BOLETOS</span>
-                <strong>
-                  {money(selected.length * raffle.priceCents)} MXN
-                </strong>
+            <div
+              className={`selection-bar${selected.length || cart.message ? ' is-pinned' : ''}`}
+            >
+              <p role="status" className="search-feedback">
+                {cart.message}
+              </p>
+              <div className="selection-summary">
+                <div>
+                  <span>
+                    {selected.length
+                      ? `ESTIMADO · ${selected.length} ${selected.length === 1 ? 'BOLETO' : 'BOLETOS'}`
+                      : 'Elige al menos un boleto'}
+                  </span>
+                  <strong>
+                    {money(selected.length * raffle.priceCents)} MXN
+                  </strong>
+                </div>
+                <button
+                  className="button primary"
+                  disabled={!selected.length || !open || busy}
+                  onClick={() => void review()}
+                >
+                  CONTINUAR
+                </button>
               </div>
-              <button
-                className="button primary"
-                disabled={!selected.length || !open || busy}
-                onClick={() => void review()}
-              >
-                CONTINUAR
-              </button>
             </div>
           </>
         )}
@@ -342,7 +371,10 @@ export function TicketSelection({ raffle }: { raffle: PublicRaffleDTO }) {
             <h2 id="checkout-title">Confirma tu apartado</h2>
             <div className="checkout-estimate">
               <h3>{raffle.title}</h3>
-              <p>{selected.length} boletos · importe estimado</p>
+              <p>
+                {selected.length} {selected.length === 1 ? 'boleto' : 'boletos'}{' '}
+                · importe estimado
+              </p>
               <strong>{money(selected.length * raffle.priceCents)} MXN</strong>
             </div>
             <p>

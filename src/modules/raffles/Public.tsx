@@ -2,11 +2,13 @@ import { LoadingIndicator } from '../../components/LoadingIndicator'
 import { PublicBusinessContact } from '../settings/PublicBusinessContact'
 import { Catalog, PublicRules } from './components/Catalog'
 import { ProductDetail } from './components/ProductDetail'
+import { SiteHeader } from './components/SiteHeader'
 import BetterAuthHeader from '../../integrations/better-auth/header-user'
 import { errorMessage } from './lib/presentation'
 import { usePublicPageController } from './hooks/usePublicPageController'
 import './design.css'
 import './react.css'
+import './product.css'
 
 export function Public() {
   const {
@@ -32,20 +34,9 @@ export function Public() {
       <span className="side-word" aria-hidden="true">
         NEXT LEVEL LUCK
       </span>
-      <header className="site-header">
-        <a className="logo" href="/#productos">
-          <span className="logo-mark">C</span>
-          <span>
-            CHUYX<small>RIFAS</small>
-          </span>
-        </a>
-        <nav>
-          <a href="#productos">Rifas</a>
-          <a href="#como-funciona">Cómo funciona</a>
-          <a href="#faq">FAQ</a>
-          <BetterAuthHeader />
-        </nav>
-      </header>
+      <SiteHeader>
+        <BetterAuthHeader />
+      </SiteHeader>
       <main id="content" className="section-wrap">
         {recovering && (recoveryError ? (
           <p role="status">
@@ -75,7 +66,7 @@ export function Public() {
             : list.data && (
                 <>
                   <Catalog raffles={list.data} />
-                  <div className="input-row">
+                  <div className="input-row catalog-pager">
                     <button
                       disabled={!offset}
                       onClick={() => setOffset(Math.max(0, offset - 24))}

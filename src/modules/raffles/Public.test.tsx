@@ -121,7 +121,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
   mock.module('../../integrations/better-auth/header-user.tsx', {
     defaultExport: () => <p>Auth fixture</p>,
   })
-  const styles = ['design.css', 'react.css'].map(
+  const styles = ['design.css', 'react.css', 'product.css'].map(
     (name) => new URL(name, import.meta.url).href,
   )
   const loader = registerHooks({

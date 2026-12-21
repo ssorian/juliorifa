@@ -124,27 +124,27 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
           />,
         )
         const detail = html.match(
-          /<div class="product-detail">[\s\S]*?<\/dl>(?:<p class="detail-bottom-note">[\s\S]*?<\/p>)?<\/div><\/div>/,
+          /<div class="product-detail">[\s\S]*(?=<\/div><\/section>$)/,
         )?.[0]
         assert.ok(detail, scenario.name)
         if (scenario.name === 'pending') {
           assert.match(detail, /aria-label="Consultando disponibilidad…"/)
           assert.doesNotMatch(detail, />Consultando disponibilidad/)
         }
-        // Original characterization, with the pending state updated for discreet loading feedback.
+        // Characterization of the current prize summary, availability and details markup.
         const expected: Record<string, string> = {
           active:
-            '986117bd560233d3d991723e329250ff3c2f437cb4b003da19713a1d0eb91ea5',
+            'b01fc84cf07d8d7778be7a6a87ea5b121c186c9edd92ec7fcfb314c06550d4dc',
           closed:
-            'b06b4507212ef1b2b6b3b4f42cf15bed4f76a8fc3751dc8db2f8d481265f9c79',
+            '96235bcbc1070a266ebf380ff0cedc4a5d95096a3e49cd9fef80fb6aced55733',
           'sold-out':
-            '4c5f2486653545c5f31d7efb42dca3ad068cd491543d17e4f8875ec2b108aa8c',
+            'a1be31bf95089207875f63107be7a2d5bc74835e8759e39aa638cb7c6760f4c1',
           pending:
-            'b859fcfebcd9f4f8eba9fee3c4831402bd933f04a6af8bf755fb0e274a1b1917',
+            '64ed53e3110ae7c8d9308eff047a67cbe5bc54ead7c2fb4db7abfc0fe1ecd374',
           'error-stale':
-            '3f9fad2b948f846c9de4bc79a7986bd425f375e65de81d3a53633ec9f1ba1db7',
+            '92aa9352714297d2d0b90ff4cb2c6845d5fe6f9dd000b2ca34a70f1b93707b99',
           'no-image':
-            'd571ee7b7ff89829c433440a481982dd64b9bba76c53bd29b6032660288aa600',
+            '464d83215a4cc86670ca80a3cac74f43a2df05276e9cfbd4f567a788c8cb6bc6',
         }
         assert.equal(
           createHash('sha256').update(detail).digest('hex'),

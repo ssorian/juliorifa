@@ -1,5 +1,6 @@
 import { TicketSelection } from './TicketSelection'
 import { ProductMedia } from './ProductMedia'
+import { ProductPrize } from './ProductPrize'
 import { ProductSummary } from './ProductSummary'
 import { ProductAvailability } from './ProductAvailability'
 import { useRaffleAvailability } from '../hooks/useRaffleAvailability'
@@ -37,7 +38,7 @@ export function ProductDetail({ raffle }: { raffle: PublicRaffleDTO }) {
             salesLabel={salesLabel}
             closed={terminal === 'closed'}
           />
-          <ProductSummary raffle={raffle} terminal={terminal !== null}>
+          <ProductSummary raffle={raffle}>
             <ProductAvailability
               pending={availability.isPending}
               failed={availability.isError}
@@ -47,9 +48,12 @@ export function ProductDetail({ raffle }: { raffle: PublicRaffleDTO }) {
               onRetry={() => void availability.refetch()}
               ticketCount={raffle.ticketCount}
               metrics={metrics}
-              features={raffle.features}
             />
           </ProductSummary>
+          <ProductPrize
+            features={raffle.features}
+            terminal={terminal !== null}
+          />
         </div>
         <TicketSelection key={raffle.id} raffle={raffle} />
       </div>

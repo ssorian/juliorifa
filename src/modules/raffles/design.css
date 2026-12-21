@@ -763,59 +763,6 @@
   color: #b6cabf;
   margin-top: 12px;
 }
-.nova-public .detail-stats {
-  display: flex;
-  gap: 22px;
-  margin-top: 24px;
-  padding-block: 19px;
-  border-block: 1px solid var(--line);
-}
-.nova-public .detail-stats > div {
-  flex: 1;
-  min-width: 0;
-}
-.nova-public .detail-stats span {
-  display: block;
-  font-size: 0.8125rem;
-  color: #94aa9e;
-  margin-bottom: 4px;
-}
-.nova-public .detail-stats strong {
-  font-size: 1.2rem;
-}
-.nova-public .detail-stats strong.price {
-  font-size: 1.85rem;
-  color: var(--red);
-  line-height: 1.2;
-}
-.nova-public .detail-stats small {
-  font-size: 0.8125rem;
-  color: #abc5b7;
-}
-.nova-public .spec-title {
-  font-size: 1.2rem;
-  margin-top: 28px;
-  margin-bottom: 16px;
-}
-.nova-public .spec-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 24px;
-  padding-bottom: 25px;
-}
-.nova-public .spec-grid div {
-  border-left: 2px solid #34473d;
-  padding-left: 12px;
-  min-width: 0;
-}
-.nova-public .spec-grid dt {
-  color: #788a80;
-  font-size: 0.8125rem;
-}
-.nova-public .spec-grid dd {
-  margin: 3px 0 0;
-  font-size: 1rem;
-}
 .nova-public .detail-bottom-note {
   color: #7b9085;
   font-size: 0.8125rem;
@@ -926,22 +873,6 @@
   right: 4px;
   top: 2px;
   font-size: 0.65rem;
-}
-.nova-public .ticket-divider {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  color: #72877c;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  margin: 24px 0;
-}
-.nova-public .ticket-divider:before,
-.nova-public .ticket-divider:after {
-  content: '';
-  height: 1px;
-  background: #283930;
-  flex: 1;
 }
 .nova-public .search-form label,
 .nova-public .quantity-form label {
@@ -1314,15 +1245,6 @@
   .nova-public .detail-info h1 {
     font-size: 2.8rem;
   }
-  .nova-public .detail-stats {
-    gap: 12px;
-  }
-  .nova-public .detail-stats strong {
-    font-size: 1.05rem;
-  }
-  .nova-public .detail-stats strong.price {
-    font-size: 1.7rem;
-  }
 }
 @media (max-width: 800px) {
   .section-wrap {
@@ -1416,19 +1338,6 @@
   }
   .nova-public .detail-info > p:not(.eyebrow) {
     font-size: 0.9375rem;
-  }
-  .nova-public .detail-stats {
-    gap: 12px;
-    margin-top: 18px;
-  }
-  .nova-public .spec-title {
-    margin-top: 20px;
-  }
-  .nova-public .spec-grid {
-    gap: 12px 15px;
-  }
-  .nova-public .spec-grid dd {
-    font-size: 0.875rem;
   }
   .nova-public .detail-bottom-note {
     font-size: 0.75rem;
@@ -1740,38 +1649,6 @@
   .nova-public .detail-info > p:not(.eyebrow) {
     font-size: 1rem;
   }
-  .nova-public .detail-stats {
-    margin-top: 22px;
-    gap: 15px;
-    padding-block: 16px;
-  }
-  .nova-public .detail-stats strong {
-    font-size: 1.125rem;
-  }
-  .nova-public .detail-stats strong.price {
-    font-size: 1.85rem;
-  }
-  .nova-public .detail-stats span {
-    font-size: 0.8125rem;
-  }
-  .nova-public .detail-stats small {
-    display: block;
-    margin-top: 4px;
-  }
-  .nova-public .spec-title {
-    font-size: 1.2rem;
-    margin-top: 22px;
-  }
-  .nova-public .spec-grid {
-    gap: 16px 15px;
-    padding-bottom: 20px;
-  }
-  .nova-public .spec-grid dt {
-    font-size: 0.8125rem;
-  }
-  .nova-public .spec-grid dd {
-    font-size: 1rem;
-  }
   .nova-public .detail-bottom-note {
     font-size: 0.8125rem;
   }
@@ -1816,11 +1693,6 @@
   }
   .nova-public .help-text {
     font-size: 0.8755rem;
-  }
-  .nova-public .ticket-divider {
-    font-size: 0.75rem;
-    gap: 10px;
-    margin-block: 24px;
   }
   .nova-public .input-row {
     gap: 7px;
@@ -1908,12 +1780,6 @@
     padding: 20px 13px;
   }
   .nova-public .ticket-number {
-    font-size: 1rem;
-  }
-  .nova-public .detail-stats {
-    gap: 10px;
-  }
-  .nova-public .detail-stats strong {
     font-size: 1rem;
   }
 }

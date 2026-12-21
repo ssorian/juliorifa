@@ -64,7 +64,7 @@ test('SSR product renders real paid-only metrics, features and bounded suggestio
  assert.ok(html.includes(formatDate(raffle.salesDeadline)))
  assert.match(html, /Otros números/)
  assert.match(html, /0003/)
- assert.match(html, /Ver inventario paginado/)
+ assert.match(html, /Ver todos los números/)
  assert.doesNotMatch(html, /<details[^>]* open|DEMO|SIMULAR|userId|proofKey|Sugerencias aleatorias de una página/)
  assert.match(html, /disabled=""[^>]*>CONTINUAR/)
 })
@@ -89,13 +89,13 @@ test('SSR product terminal image strip preserves prize without the public draw p
    assert.doesNotMatch(strip,/Fecha|cierre|2026/)
    assert.ok(!strip.includes(formatDate(raffle.salesDeadline)))
   }
-  assert.doesNotMatch(html,/RIFA ACTIVA|TU PRÓXIMO UPGRADE|detail-bottom-note|Realizado el:/)
-  for (const text of ['PREMIO FIXTURE','Descripción real','Dato guardado','fixture.png','Precio por boleto','Cierre de venta:','Disponibilidad de boletos','CONOCE EL PREMIO','Fecha programada']) assert.ok(html.includes(text),text)
+  assert.doesNotMatch(html,/RIFA ACTIVA|detail-bottom-note|Realizado el:/)
+  for (const text of ['PREMIO FIXTURE','Descripción real','Dato guardado','fixture.png','Precio por boleto','Cierre de venta','Disponibilidad de boletos','Conoce el premio','Sorteo programado']) assert.ok(html.includes(text),text)
  }
  drawResult={winnerTicket:0,drawnAt:'2026-01-04T00:00:00Z'}
  const htmlWithResult=renderToStaticMarkup(<ProductDetail raffle={raffle}/>)
  assert.doesNotMatch(htmlWithResult,/Estado del sorteo|Sorteo pendiente|Actualizar resultado|Boleto ganador|Revisión automática/)
- assert.match(htmlWithResult,/CONOCE EL PREMIO/)
+ assert.match(htmlWithResult,/Conoce el premio/)
  assert.match(htmlWithResult,/Dato guardado/)
  drawResult=null
 })
@@ -127,7 +127,6 @@ test('SSR product active, pending and failed reads never show a false terminal s
   const html=renderToStaticMarkup(<ProductDetail raffle={raffle}/>)
   assert.doesNotMatch(html,/detail-sales-strip|RIFA CONCLUIDA|BOLETOS AGOTADOS/)
   assert.match(html,/RIFA ACTIVA/)
-  assert.match(html,/TU PRÓXIMO UPGRADE/)
   assert.match(html,/detail-bottom-note/)
  }
 })

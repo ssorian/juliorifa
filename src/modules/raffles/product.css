@@ -1,0 +1,306 @@
+/* Raffle page: prize summary, prize details and ticket picker. */
+.nova-public .detail-description {
+  margin-top: 12px;
+  color: #b6cabf;
+}
+.nova-public .detail-facts {
+  margin: 20px 0 0;
+  border-top: 1px solid var(--line);
+}
+.nova-public .detail-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.nova-public .detail-facts dt {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.nova-public .detail-facts dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  text-align: right;
+  text-wrap: balance;
+}
+.nova-public .detail-facts .detail-price dd {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.nova-public .product-availability {
+  margin-block: 20px 0;
+}
+.nova-public .availability-labels {
+  font-size: 0.9375rem;
+}
+.nova-public .availability-labels span:first-child {
+  color: var(--text);
+}
+.nova-public .product-availability progress {
+  display: block;
+  height: 6px;
+}
+
+.nova-public .detail-extra {
+  margin-top: 28px;
+}
+.nova-public .detail-extra h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.nova-public .prize-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px 24px;
+  margin: 14px 0 0;
+}
+.nova-public .prize-features dt {
+  font-weight: 700;
+}
+.nova-public .prize-features dd {
+  margin: 2px 0 0;
+  color: #b6cabf;
+  overflow-wrap: anywhere;
+}
+.nova-public .detail-bottom-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Ticket picker */
+.nova-public .ticket-panel {
+  --pad: 28px;
+  padding: var(--pad) var(--pad) 0;
+}
+.nova-public .ticket-panel:has(> .ticket-sales-notice) {
+  padding-bottom: var(--pad);
+}
+.nova-public .ticket-panel .panel-heading {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+}
+.nova-public .ticket-panel h3 {
+  font-size: 1.25rem;
+}
+.nova-public .ticket-panel .lucky-heading .text-button {
+  max-width: none;
+  font-size: 0.9375rem;
+}
+.nova-public .ticket-panel .help-text {
+  font-size: 0.9375rem;
+}
+.nova-public .ticket-number:hover:not(:disabled) {
+  background: #17291f;
+  border-color: var(--brand-text);
+}
+.nova-public .ticket-number.selected:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.nova-public .ticket-number small {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.nova-public .ticket-panel .inventory-details {
+  margin-top: 12px;
+}
+.nova-public .inventory-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  color: var(--text);
+}
+.nova-public .inventory-details summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: solid var(--brand-text);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+.nova-public .inventory-details[open] summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+.nova-public .inventory-details h3 {
+  margin-block: 8px 4px;
+  color: var(--text);
+}
+.nova-public .inventory-details .lucky-grid {
+  max-height: 360px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3e6450 transparent;
+}
+.nova-public .inventory-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.nova-public .inventory-pager button,
+.nova-public .quantity-presets button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  color: #dcebe3;
+  background: none;
+  border: 1px solid #354f42;
+  font-size: 0.9375rem;
+}
+.nova-public .inventory-pager button:hover:not(:disabled),
+.nova-public .quantity-presets button:hover:not(:disabled) {
+  color: #fff;
+  border-color: var(--brand-text);
+}
+
+.nova-public .pick-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 24px;
+  margin-top: 12px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+}
+.nova-public .pick-way,
+.nova-public .pick-ways form {
+  min-width: 0;
+  margin: 0;
+}
+.nova-public .pick-ways label {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.nova-public .pick-ways .input-row {
+  gap: 0;
+}
+.nova-public .pick-ways .input-row input {
+  min-height: 48px;
+  padding: 0 14px;
+  border-right: 0;
+  appearance: textfield;
+}
+.nova-public .pick-ways input::-webkit-inner-spin-button,
+.nova-public .pick-ways input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+.nova-public .pick-ways .button {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding-inline: 16px;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+}
+.nova-public .pick-ways .search-result {
+  margin-top: 10px;
+  padding: 0 0 0 14px;
+}
+.nova-public .search-result button {
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--brand-text);
+  background: none;
+  font-weight: 700;
+}
+
+.nova-public .ticket-panel .selection-heading {
+  min-height: 44px;
+  margin-top: 16px;
+}
+.nova-public .ticket-panel .selected-react {
+  margin-block: 8px 16px;
+  color: var(--muted);
+}
+.nova-public .selected-react button {
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid #375847;
+}
+.nova-public .selected-react button:hover:not(:disabled) {
+  border-color: var(--brand-text);
+}
+.nova-public .selected-react button span {
+  margin-left: 4px;
+  color: var(--muted);
+}
+
+/* Once there is a selection, total and action stay on screen. */
+.nova-public .selection-bar.is-pinned {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+}
+.nova-public .selection-bar {
+  margin: 20px calc(var(--pad) * -1) 0;
+  padding: 14px var(--pad) max(14px, env(safe-area-inset-bottom));
+  background: #0e1913;
+  border-top: 1px solid #31473c;
+}
+.nova-public .selection-bar .search-feedback {
+  margin: 0 0 10px;
+  color: #dcebe3;
+}
+.nova-public .selection-bar .selection-summary {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nova-public .selection-bar .selection-summary span {
+  font-size: 0.875rem;
+}
+.nova-public .selection-bar .selection-summary strong {
+  line-height: 1.2;
+}
+.nova-public .ticket-panel :is(button, input, summary) {
+  scroll-margin-block: 100px 130px;
+}
+
+@media (min-width: 561px) and (max-width: 800px) {
+  .nova-public .product-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 24px;
+  }
+  .nova-public .detail-image:not(.detail-image-fallback) img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .nova-public .detail-extra {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .nova-public .ticket-panel {
+    --pad: 16px;
+  }
+  .nova-public .ticket-panel h3 {
+    font-size: 1.125rem;
+  }
+  .nova-public .ticket-panel .lucky-heading > * {
+    white-space: nowrap;
+  }
+  .nova-public .selection-bar .selection-summary strong {
+    font-size: 1.375rem;
+    white-space: nowrap;
+  }
+  .nova-public .selection-bar .selection-summary {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .nova-public .selection-bar .button {
+    flex-grow: 1;
+    max-width: 100%;
+    padding-inline: 16px;
+  }
+}

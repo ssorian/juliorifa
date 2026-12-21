@@ -8,39 +8,29 @@ type ProductSummaryProps = {
     PublicRaffleDTO,
     'title' | 'description' | 'priceCents' | 'drawAt' | 'salesDeadline'
   >
-  terminal: boolean
   children: ReactNode
 }
 
-export function ProductSummary({
-  raffle,
-  terminal,
-  children,
-}: ProductSummaryProps) {
+export function ProductSummary({ raffle, children }: ProductSummaryProps) {
   return (
     <div className="detail-info">
-      {!terminal && <p className="eyebrow">// TU PRÓXIMO UPGRADE</p>}
       <h1>{raffle.title.toLocaleUpperCase('es-MX')}</h1>
-      <p>{raffle.description}</p>
-      <div className="detail-stats">
-        <div>
-          <span>Precio por boleto</span>
-          <strong className="price">{money(raffle.priceCents)}</strong>
+      <p className="detail-description">{raffle.description}</p>
+      <dl className="detail-facts">
+        <div className="detail-price">
+          <dt>Precio por boleto</dt>
+          <dd>{money(raffle.priceCents)}</dd>
         </div>
         <div>
-          <span>Fecha programada</span>
-          <strong>{formatDate(raffle.drawAt)}</strong>
+          <dt>Cierre de venta</dt>
+          <dd>{formatDate(raffle.salesDeadline)}</dd>
         </div>
-      </div>
-      <p>Cierre de venta: {formatDate(raffle.salesDeadline)}</p>
-
+        <div>
+          <dt>Sorteo programado</dt>
+          <dd>{formatDate(raffle.drawAt)}</dd>
+        </div>
+      </dl>
       {children}
-      {!terminal && (
-        <p className="detail-bottom-note">
-          Apartado de 24 horas para enviar comprobante. Revisión manual; solo
-          pagos aprobados participan. <a href="#faq">Preguntas frecuentes</a>.
-        </p>
-      )}
     </div>
   )
 }

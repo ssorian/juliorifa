@@ -78,13 +78,16 @@ export function useTicketSelection(raffle: PublicRaffleDTO) {
       setBusy(false)
     }
   }
-  async function random(event: React.FormEvent) {
+  function random(event: React.FormEvent) {
     event.preventDefault()
+    return addRandom(quantity)
+  }
+  async function addRandom(count: number) {
     if (!open || busy) return
     if (
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity + selected.length > 1000
+      !Number.isInteger(count) ||
+      count < 1 ||
+      count + selected.length > 1000
     ) {
       cart.setMessage('Elige una cantidad entera; máximo 1,000 en total.')
       return
@@ -93,7 +96,7 @@ export function useTicketSelection(raffle: PublicRaffleDTO) {
     try {
       const page = await refreshAvailability(() =>
         suggestedTickets({
-          data: { id: raffle.id, exclude: selected, limit: quantity },
+          data: { id: raffle.id, exclude: selected, limit: count },
         }),
       )
       if (!page.salesOpen) {
@@ -101,14 +104,16 @@ export function useTicketSelection(raffle: PublicRaffleDTO) {
         return
       }
       const pool = page.suggestions
-      if (pool.length < quantity) {
+      if (pool.length < count) {
         cart.setMessage(
           `Hay ${page.eligible} disponibles sin seleccionar en toda la rifa. Elige una cantidad menor.`,
         )
         return
       }
-      setSelected([...selected, ...pool.slice(0, quantity)])
-      cart.setMessage('Sugerencias agregadas; se verificarán al apartar.')
+      setSelected([...selected, ...pool.slice(0, count)])
+      cart.setMessage(
+        `${count === 1 ? 'Agregamos 1 boleto' : `Agregamos ${count} boletos`} al azar; se verifican al apartar.`,
+      )
     } catch (e) {
       cart.setMessage(errorMessage(e))
     } finally {
@@ -185,6 +190,7 @@ export function useTicketSelection(raffle: PublicRaffleDTO) {
     toggle,
     find,
     random,
+    addRandom,
     review,
     confirm,
   }

@@ -554,7 +554,7 @@ try {
   stage = 'anonymous public ticket selection'
   await page.goto(base + `/#rifa/${raffle.id}`)
   await page.waitForLoadState('networkidle')
-  await page.getByText('Ver inventario paginado', { exact: true }).click()
+  await page.getByText('Ver todos los números', { exact: true }).click()
   await page.locator('.inventory-details .ticket-number').first().click()
   await page.getByRole('button', { name: 'CONTINUAR', exact: true }).click()
   await page.getByRole('heading', { name: 'Ingresa para continuar' }).waitFor()
@@ -1057,19 +1057,19 @@ try {
   await page.waitForLoadState('networkidle')
   await verifySuggestions() // A refresh may legitimately return the same set.
   await rpc(raffleModule, 'unblockTickets', { raffleId: raffle.id, tickets: [changedNumber] })
-  await page.getByText('Ver inventario paginado', { exact: true }).click()
+  await page.getByText('Ver todos los números', { exact: true }).click()
   const refreshedInventorySummary = summaryResponse()
   await page.getByRole('button', { name: 'Actualizar inventario', exact: true }).click()
   await refreshedInventorySummary
   await metrics.getByText(`${availableCount.toLocaleString('es-MX')} boletos disponibles`, { exact: true }).waitFor()
-  await page.getByText('Ver inventario paginado', { exact: true }).click()
-  await page.getByLabel('Busca tu número especial', { exact: true }).fill(String(changedNumber))
+  await page.getByText('Ver todos los números', { exact: true }).click()
+  await page.getByLabel('Busca tu número', { exact: true }).fill(String(changedNumber))
   await page.getByRole('button', { name: 'BUSCAR', exact: true }).click()
   await page.locator('.search-result button').click()
-  for (const quantity of [10, 50, 100]) {
-    await page.getByRole('button', { name: `${quantity} boletos`, exact: true }).click()
-    assert.equal(await page.locator('#quantity').inputValue(), String(quantity))
-  }
+  // This raffle holds ten tickets, so a quick amount of ten cannot be filled and must add nothing.
+  await page.getByRole('button', { name: 'Agregar 10 boletos al azar', exact: true }).click()
+  await page.getByText(/disponibles sin seleccionar en toda la rifa/).waitFor()
+  assert.equal(await page.locator('.selected-react button').count(), 1)
   await page.locator('#quantity').fill('2')
   await page.locator('.quantity-form').getByRole('button', { name: 'AGREGAR', exact: true }).click()
   await page.waitForFunction(() => document.querySelectorAll('.selected-react button').length === 3)
@@ -1559,7 +1559,7 @@ try {
   await cartPage.getByText(editedTitle, { exact: true }).first().waitFor()
   await cartPage.goto(base + `/#rifa/${uiId}`)
   await cartPage.waitForLoadState('networkidle')
-  await cartPage.getByText('Ver inventario paginado', { exact: true }).click()
+  await cartPage.getByText('Ver todos los números', { exact: true }).click()
   await cartPage.locator('.inventory-details .ticket-number').first().click()
   await cartPage.getByRole('button', { name: 'CONTINUAR', exact: true }).click()
   await cartPage
@@ -1817,7 +1817,7 @@ try {
   const beforeSignupReservation = await (await helper('counts')).json()
   await signupPage.goto(base + `/#rifa/${uiId}`)
   await signupPage.waitForLoadState('networkidle')
-  await signupPage.getByText('Ver inventario paginado', { exact: true }).click()
+  await signupPage.getByText('Ver todos los números', { exact: true }).click()
   await signupPage.locator('.inventory-details .ticket-number:not([disabled])').first().click()
   await signupPage
     .getByRole('button', { name: 'CONTINUAR', exact: true })
@@ -2262,6 +2262,32 @@ try {
     }
   }
   console.log('PASS desktop/mobile public/account/admin document overflow')
+  stage = 'mobile landing menu'
+  await page.goto(base + '/')
+  await page.waitForLoadState('networkidle')
+  const menuToggle = page.getByRole('button', { name: 'Menú', exact: true })
+  const faqLink = page.locator('#site-nav').locator('a[href="#faq"]')
+  assert.equal(await faqLink.isVisible(), false)
+  await menuToggle.click()
+  await faqLink.waitFor()
+  await page.keyboard.press('Escape')
+  await faqLink.waitFor({ state: 'hidden' })
+  assert.equal(await menuToggle.evaluate((node: Element) => node === document.activeElement), true)
+  await menuToggle.click()
+  await faqLink.click()
+  await faqLink.waitFor({ state: 'hidden' })
+  assert.equal(new URL(page.url()).hash, '#faq')
+  assert.equal(
+    await page.locator('.steps article').evaluateAll((steps: Element[]) =>
+      steps.length === 3 && steps.every((step) =>
+        step.querySelector('.step-number')!.getBoundingClientRect().right <=
+        step.querySelector('h3')!.getBoundingClientRect().left)),
+    true,
+    'step numbers do not overlap titles',
+  )
+  await page.goto(base + '/mis-compras')
+  await page.waitForLoadState('networkidle')
+  console.log('PASS mobile landing menu, Escape focus return and step layout')
   console.log(`CHECK image endpoint failures: ${imageFailures.length}`)
   assert.equal(imageFailures.length, 0)
   assert.equal(pageErrors, 0, 'browser page errors')
