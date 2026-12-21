@@ -60,4 +60,14 @@ test('fixture image URLs authenticate all parameters; proofs download bytes with
   await assert.rejects(
     storage.put('proofs/../../outside', bytes, 'application/pdf'),
   )
+  const raffleProofKey =
+    'proofs/0b6c5a8e-1d2f-4c3b-9a7e-5f4d3c2b1a09/12345678-1234-4123-8123-123456789abc'
+  await storage.put(raffleProofKey, bytes, 'image/webp')
+  assert.deepEqual(
+    (await storage.download(raffleProofKey, 'image/webp', bytes.length)).bytes,
+    bytes,
+  )
+  await assert.rejects(
+    storage.put('proofs/0b6c5a8e-1d2f-4c3b-9a7e-5f4d3c2b1a09/../x', bytes, 'image/webp'),
+  )
 })

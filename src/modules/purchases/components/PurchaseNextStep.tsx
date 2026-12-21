@@ -3,12 +3,15 @@ import { money } from '../../../lib/utils/money'
 import { formatDate } from '../../../lib/utils/date'
 import { statusLabel } from '../lib/presentation'
 
-export function PurchaseNextStep({ purchase: p, seconds }: {
+export function PurchaseNextStep({ purchase: p, seconds, uploadHref }: {
   purchase: PurchaseDTO
   seconds: number | null
+  /** Anchor of the upload form; shown only while a transfer is expected. */
+  uploadHref?: string
 }) {
   let title: string
   let message: string
+  let action: string | undefined
   if (p.status === 'awaiting_proof') {
     if (seconds === null) {
       title = 'Consultando plazo…'
@@ -21,7 +24,8 @@ export function PurchaseNextStep({ purchase: p, seconds }: {
       message = 'Este apartado no tiene instrucciones bancarias guardadas. Solicita indicaciones antes de transferir; el plazo del apartado sigue vigente.'
     } else {
       title = 'Transfiere y sube tu comprobante'
-      message = `Transfiere ${money(p.totalCents)} MXN usando las instrucciones guardadas y sube tu comprobante en el formulario de abajo antes del ${formatDate(p.expiresAt)}. Subirlo no confirma el pago: requiere revisión manual.`
+      message = `Transfiere ${money(p.totalCents)} MXN usando las instrucciones guardadas y sube tu comprobante antes del ${formatDate(p.expiresAt)}. Subirlo no confirma el pago: requiere revisión manual.`
+      action = uploadHref
     }
   } else if (p.status === 'reviewing') {
     title = 'Esperando revisión'
@@ -37,6 +41,11 @@ export function PurchaseNextStep({ purchase: p, seconds }: {
     <section className="purchase-next-step" aria-label="Siguiente paso">
       <h3>{title}</h3>
       <p>{message}</p>
+      {action && (
+        <a className="button primary purchase-next-step__action" href={action}>
+          Subir comprobante
+        </a>
+      )}
     </section>
   )
 }

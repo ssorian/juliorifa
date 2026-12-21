@@ -646,13 +646,29 @@ try {
   assert.equal(media.headers()['referrer-policy'], 'no-referrer')
   assert.equal(
     media.headers()['content-disposition'],
-    'attachment; filename="receipt.png"',
+    'attachment; filename="receipt.webp"',
   )
+  assert.equal(media.headers()['content-type'], 'image/webp')
   const normalizedProof = await media.body()
-  assert.deepEqual(
-    await sharp(normalizedProof).raw().toBuffer(),
-    await sharp(png).raw().toBuffer(),
-  )
+  assert.equal(normalizedProof.toString('ascii', 8, 12), 'WEBP')
+  {
+    // Stored proof is lossy grayscale WebP: same size, gray, close to the source.
+    const stored = await sharp(normalizedProof).raw().toBuffer({ resolveWithObject: true })
+    const expected = await sharp(png).grayscale().raw().toBuffer({ resolveWithObject: true })
+    assert.deepEqual(
+      [stored.info.width, stored.info.height],
+      [expected.info.width, expected.info.height],
+    )
+    const pixels = expected.info.width * expected.info.height
+    let diff = 0
+    for (let i = 0; i < pixels; i++) {
+      const at = i * stored.info.channels
+      const gray = stored.data[at]
+      assert.ok(Math.abs(gray - stored.data[at + 1]) <= 2 && Math.abs(gray - stored.data[at + 2]) <= 2)
+      diff += Math.abs(gray - expected.data[i * expected.info.channels])
+    }
+    assert.ok(diff / pixels <= 12, `grayscale proof drifted: ${diff / pixels}`)
+  }
   const reviewing = await rpc(purchaseModule, 'ownPurchase', {
     id: original.id,
   })
@@ -686,17 +702,23 @@ try {
     `${base}/api/uploads/proofs/${secondary.id}`,
     { headers: { Origin: base, 'Content-Type': 'application/pdf' }, data: pdf },
   )
-  assert.equal(pdfUpload.status(), 200)
-  const pdfDownload = await context.request.get(
+  assert.ok(pdfUpload.status() >= 400 && pdfUpload.status() < 500, 'new PDF proofs are refused')
+  assert.equal((await rpc(purchaseModule, 'ownPurchase', { id: secondary.id })).status, 'awaiting_proof')
+  const jpegUpload = await context.request.post(
+    `${base}/api/uploads/proofs/${secondary.id}`,
+    { headers: { Origin: base, 'Content-Type': 'image/jpeg' }, data: await sharp(png).jpeg().toBuffer() },
+  )
+  assert.equal(jpegUpload.status(), 200)
+  const jpegDownload = await context.request.get(
     `${base}/api/media/proofs/${secondary.id}`,
   )
-  assert.equal(pdfDownload.status(), 200)
+  assert.equal(jpegDownload.status(), 200)
   assert.equal(
-    pdfDownload.headers()['content-disposition'],
-    'attachment; filename="receipt.pdf"',
+    jpegDownload.headers()['content-disposition'],
+    'attachment; filename="receipt.webp"',
   )
-  assert.equal(pdfDownload.headers()['cache-control'], 'private, no-store')
-  assert.deepEqual(await pdfDownload.body(), pdf)
+  assert.equal(jpegDownload.headers()['cache-control'], 'private, no-store')
+  assert.equal((await jpegDownload.body()).toString('ascii', 8, 12), 'WEBP')
   let amountDenied = false
   try {
     await rpc(purchaseModule, 'createReservation', {
@@ -772,11 +794,12 @@ try {
     name: 'Detalle de compra',
     exact: true,
   })
-  await pdfDialog.getByLabel('Comprobante PDF').waitFor()
-  assert.match(
-    await pdfDialog.getByLabel('Comprobante PDF').getAttribute('data'),
-    /^blob:/,
+  const secondaryProof = pdfDialog.getByAltText(
+    'Comprobante de transferencia subido por el comprador',
   )
+  await secondaryProof.waitFor()
+  assert.match(await secondaryProof.getAttribute('src'), /^blob:/)
+  assert.ok(await secondaryProof.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
   await pdfDialog
     .getByLabel('Motivo obligatorio')
     .fill('Fixture rejected through purchase dialog')
@@ -1838,7 +1861,7 @@ try {
       proofPosts++
   })
   const proofInput = payment.getByLabel(
-    'Subir comprobante (PNG, JPEG, WebP o PDF; máximo 4 MiB)',
+    'Subir comprobante (PNG, JPEG o WebP; máximo 4 MiB)',
     { exact: true },
   )
   await proofInput.setInputFiles({
@@ -1849,15 +1872,22 @@ try {
   await payment.getByRole('alert').waitFor()
   assert.equal(proofPosts, 0)
   await proofInput.setInputFiles({
-    name: 'too-large.pdf',
+    name: 'proof.pdf',
     mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.4\n%%EOF\n'),
+  })
+  await payment.getByRole('alert').waitFor()
+  assert.equal(proofPosts, 0, 'PDF selection must never upload')
+  await proofInput.setInputFiles({
+    name: 'too-large.png',
+    mimeType: 'image/png',
     buffer: Buffer.alloc(4 * 1024 * 1024 + 1),
   })
   await payment.getByRole('alert').waitFor()
   assert.equal(proofPosts, 0, 'oversized selection must never upload')
   assert.equal((await rpc(purchaseModule, 'ownPurchase', { id: signupOrderId }, signupPage)).status, 'awaiting_proof')
   await payment
-    .getByLabel('Subir comprobante (PNG, JPEG, WebP o PDF; máximo 4 MiB)', {
+    .getByLabel('Subir comprobante (PNG, JPEG o WebP; máximo 4 MiB)', {
       exact: true,
     })
     .setInputFiles({ name: 'proof.png', mimeType: 'image/png', buffer: png })
@@ -1878,6 +1908,10 @@ try {
   const firstPreview = await payment
     .getByAltText('Vista previa del comprobante seleccionado')
     .getAttribute('src')
+  // Replacing goes through "Cambiar archivo", which shows the picker again.
+  await payment
+    .getByRole('button', { name: 'Cambiar archivo', exact: true })
+    .click()
   await proofInput.setInputFiles({
     name: 'replacement.png',
     mimeType: 'image/png',
@@ -2178,7 +2212,7 @@ try {
   await page.getByText(destinationA, { exact: true }).waitFor()
   await page.getByText(destinationB, { exact: true }).waitFor()
   assert.equal(await page.getByRole('button', { name: 'Copiar CLABE', exact: true }).count(), 2)
-  await page.getByLabel('Subir comprobante (PNG, JPEG, WebP o PDF; máximo 4 MiB)', { exact: true }).waitFor()
+  await page.getByLabel('Subir comprobante (PNG, JPEG o WebP; máximo 4 MiB)', { exact: true }).waitFor()
   await context.clearCookies()
   await context.addCookies(adminCookies)
   await page.goto(base + '/dashboard#configuración')

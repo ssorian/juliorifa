@@ -1,4 +1,5 @@
 import '@tanstack/react-start/server-only'
+import { isProofKeyFor } from '../../lib/storage/proof-key'
 import { createHash, randomUUID } from 'node:crypto'
 import { and, eq, ilike, or, sql, desc, inArray } from 'drizzle-orm'
 import { user } from '../auth/db/schema'
@@ -228,7 +229,7 @@ export async function detail(id: string, admin = false) {
         !!asset.verifiedAt &&
         asset.purchaseId === fresh.id &&
         asset.ownerId === fresh.userId &&
-        asset.key === `proofs/${asset.id}` &&
+        isProofKeyFor(asset.key, fresh.raffleId, asset.id) &&
         asset.key === fresh.proofKey &&
         asset.digest === fresh.proofDigest &&
         !!fresh.proofReceivedAt &&

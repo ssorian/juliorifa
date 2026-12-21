@@ -36,8 +36,9 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
   return (
     <section className="purchase-detail">
       <a href="/mis-compras">‹ Mis apartados</a>
-      <PurchaseSummary purchase={p} nextStep={<PurchaseNextStep purchase={p} seconds={seconds} />} />
+      <PurchaseSummary purchase={p} nextStep={<PurchaseNextStep purchase={p} seconds={seconds} uploadHref={flags?.upload ? '#comprobante' : undefined} />} />
       <Winner purchase={p} />
+      {flags?.upload && <ProofUpload key={id} busy={busy} onSend={upload} />}
       {p.status === 'awaiting_proof' && (
         seconds === null ? (
           <LoadingIndicator label="Consultando plazo…" inline />
@@ -78,7 +79,6 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
           Actualizar
         </button>
       </div>
-      {flags?.upload && <ProofUpload key={id} busy={busy} onSend={upload} />}
       {flags?.cancel && (
         <button
           disabled={busy}

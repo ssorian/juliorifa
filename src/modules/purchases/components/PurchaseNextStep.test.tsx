@@ -23,6 +23,13 @@ test('next step uses saved amount and deadline without claiming payment confirma
   assert.match(html, /no confirma el pago/)
   assert.doesNotMatch(html, /<button|<input/)
 })
+test('next step links straight to the upload form only when uploading is allowed', () => {
+  const link = renderToStaticMarkup(<PurchaseNextStep purchase={purchase} seconds={60} uploadHref="#comprobante" />)
+  assert.match(link, /<a[^>]*href="#comprobante"[^>]*>Subir comprobante<\/a>/)
+  assert.doesNotMatch(link, /formulario de abajo/)
+  assert.doesNotMatch(render(), /href="#comprobante"/)
+  assert.doesNotMatch(renderToStaticMarkup(<PurchaseNextStep purchase={purchase} seconds={0} uploadHref="#comprobante" />), /href="#comprobante"/)
+})
 test('unknown or elapsed deadline never invites a new transfer', () => {
   assert.match(render(purchase, null), /Consultando plazo/)
   assert.match(render(purchase, 0), /Plazo vencido/)

@@ -26,7 +26,49 @@ test('bounded stream rejects oversize before buffering full request and cancels'
   await assert.rejects(readBoundedBody(request, 6), /FILE_TOO_LARGE/)
   assert.equal(cancelled, true)
 })
-test('MIME/signatures, raster decoding, bytes limits and private PDF only', async () => {
+test('proofs are stored as grayscale WebP; new PDF proofs are rejected', async () => {
+  for (const [format, mime] of [
+    ['png', 'image/png'],
+    ['jpeg', 'image/jpeg'],
+    ['webp', 'image/webp'],
+  ] as const) {
+    const input = await sharp({
+      create: { width: 4, height: 3, channels: 3, background: { r: 220, g: 30, b: 40 } },
+    })
+      .toFormat(format)
+      .toBuffer()
+    const out = await validateFile(input, mime, 'proof')
+    assert.equal(out.mime, 'image/webp')
+    assert.equal(out.bytes.toString('ascii', 8, 12), 'WEBP')
+    assert.equal(out.sizeBytes, out.bytes.length)
+    assert.deepEqual([out.width, out.height], [4, 3])
+    const { data, info } = await sharp(out.bytes).raw().toBuffer({ resolveWithObject: true })
+    for (let i = 0; i < data.length; i += info.channels)
+      assert.ok(
+        Math.abs(data[i] - data[i + 1]) <= 1 && Math.abs(data[i] - data[i + 2]) <= 1,
+        `${format}: pixel must be gray`,
+      )
+  }
+  const large = await sharp({
+    create: { width: 4000, height: 1000, channels: 3, background: 'white' },
+  })
+    .png()
+    .toBuffer()
+  const shrunk = await validateFile(large, 'image/png', 'proof')
+  assert.ok(shrunk.width! <= 2560 && shrunk.height! <= 2560)
+  await assert.rejects(
+    validateFile(
+      Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF'),
+      'application/pdf',
+      'proof',
+    ),
+    /INVALID_FILE/,
+  )
+  const png = await sharp({ create: { width: 2, height: 2, channels: 3, background: 'red' } }).png().toBuffer()
+  const image = await validateFile(png, 'image/png', 'image')
+  assert.equal(image.mime, 'image/png', 'raffle images keep their format and color')
+})
+test('MIME/signatures, raster decoding and bytes limits', async () => {
   const png = await sharp({
     create: { width: 2, height: 2, channels: 3, background: 'red' },
   })
@@ -56,16 +98,6 @@ test('MIME/signatures, raster decoding, bytes limits and private PDF only', asyn
   await assert.rejects(
     validateFile(Buffer.from('%PDF-1.7\n%%EOF'), 'application/pdf', 'image'),
     /INVALID_FILE/,
-  )
-  assert.equal(
-    (
-      await validateFile(
-        Buffer.from('%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF'),
-        'application/pdf',
-        'proof',
-      )
-    ).mime,
-    'application/pdf',
   )
   await assert.rejects(
     validateFile(Buffer.from('%PDF-1.7'), 'application/pdf', 'proof'),

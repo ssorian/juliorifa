@@ -15,17 +15,19 @@ function pdf(size: number) {
   return bytes
 }
 
-test('new proofs accept exactly 4 MiB and reject one byte more on client and server', async () => {
+test('new proofs accept exactly 4 MiB and reject one byte more on client and server; new PDFs are refused', async () => {
   assert.equal(limits.proof, max)
-  for (const type of ['image/png', 'image/jpeg', 'image/webp', 'application/pdf']) {
+  const message = 'Selecciona una foto o captura PNG, JPEG o WebP, máximo 4 MiB.'
+  for (const type of ['image/png', 'image/jpeg', 'image/webp']) {
     assert.equal(proofSelectionError({ type, size: max }), null)
-    assert.equal(proofSelectionError({ type, size: max + 1 }), 'Selecciona PNG, JPEG, WebP o PDF, máximo 4 MiB.')
+    assert.equal(proofSelectionError({ type, size: max + 1 }), message)
   }
-  assert.equal(proofSelectionError({ type: 'text/html', size: 1 }), 'Selecciona PNG, JPEG, WebP o PDF, máximo 4 MiB.')
-  const accepted = await validateFile(pdf(max), 'application/pdf', 'proof')
-  assert.equal(accepted.sizeBytes, max)
-  assert.equal(accepted.mime, 'application/pdf')
-  await assert.rejects(validateFile(pdf(max + 1), 'application/pdf', 'proof'), /FILE_TOO_LARGE/)
+  for (const type of ['text/html', 'application/pdf'])
+    assert.equal(proofSelectionError({ type, size: 1 }), message)
+  const png = Buffer.alloc(max + 1)
+  Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(png)
+  await assert.rejects(validateFile(png, 'image/png', 'proof'), /FILE_TOO_LARGE/)
+  await assert.rejects(validateFile(pdf(max), 'application/pdf', 'proof'), /INVALID_FILE/)
   const body = new Request('https://fixture.invalid', { method: 'POST', body: pdf(max) })
   assert.equal((await readBoundedBody(body, limits.proof)).length, max)
   const oversized = new Request('https://fixture.invalid', { method: 'POST', body: pdf(max + 1) })

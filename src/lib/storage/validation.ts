@@ -8,6 +8,8 @@ export const limits = {
   image: 2 * 1024 * 1024,
   proof: 4 * 1024 * 1024,
 } as const
+/** Longest side kept for proofs: enough to read a receipt, keeps WebP small. */
+export const PROOF_MAX_SIDE = 2560
 export async function readBoundedBody(
   request: Request,
   max: number,
@@ -66,45 +68,56 @@ export async function validateFile(
   if (
     !mime ||
     declared.toLowerCase().trim() !== mime ||
-    (kind === 'image' && mime === 'application/pdf')
+    // New proofs are raster only (stored as grayscale WebP). Legacy PDF
+    // proofs stay downloadable; only new uploads are rejected here.
+    mime === 'application/pdf'
   )
     throw new DomainError('INVALID_FILE')
   let bytes = input
   let width: number | null = null,
     height: number | null = null
-  if (mime === 'application/pdf') {
-    // Structural check only. PDFs remain private attachments; this is not malware scanning.
-    if (!/%%EOF\s*$/.test(input.subarray(-1024).toString('ascii')))
-      throw new DomainError('INVALID_FILE')
-  } else {
-    try {
-      const decoder = sharp(input, {
-        limitInputPixels: 40000000,
-        failOn: 'warning',
-      })
-      decoder.timeout({ seconds: 30 })
-      const meta = await decoder.metadata()
-      if (
-        !meta.width ||
-        !meta.height ||
-        meta.width * meta.height > 40000000 ||
-        (meta.pages ?? 1) > 1
-      )
-        throw new Error('invalid raster')
-      const format =
-        mime === 'image/png' ? 'png' : mime === 'image/jpeg' ? 'jpeg' : 'webp'
-      const normalized = await decoder
-        .rotate()
-        .toFormat(format)
-        .toBuffer({ resolveWithObject: true })
-      bytes = normalized.data
-      width = normalized.info.width
-      height = normalized.info.height
-    } catch {
-      throw new DomainError('INVALID_FILE')
-    }
-    if (bytes.length > limits[kind]) throw new DomainError('FILE_TOO_LARGE')
+  try {
+    const decoder = sharp(input, {
+      limitInputPixels: 40000000,
+      failOn: 'warning',
+    })
+    decoder.timeout({ seconds: 30 })
+    const meta = await decoder.metadata()
+    if (
+      !meta.width ||
+      !meta.height ||
+      meta.width * meta.height > 40000000 ||
+      (meta.pages ?? 1) > 1
+    )
+      throw new Error('invalid raster')
+    const rotated = decoder.rotate()
+    const normalized = await (
+      kind === 'proof'
+        ? rotated
+            .resize({
+              width: PROOF_MAX_SIDE,
+              height: PROOF_MAX_SIDE,
+              fit: 'inside',
+              withoutEnlargement: true,
+            })
+            .grayscale()
+            .webp({ quality: 80 })
+        : rotated.toFormat(
+            mime === 'image/png'
+              ? 'png'
+              : mime === 'image/jpeg'
+                ? 'jpeg'
+                : 'webp',
+          )
+    ).toBuffer({ resolveWithObject: true })
+    if (kind === 'proof') mime = 'image/webp'
+    bytes = normalized.data
+    width = normalized.info.width
+    height = normalized.info.height
+  } catch {
+    throw new DomainError('INVALID_FILE')
   }
+  if (bytes.length > limits[kind]) throw new DomainError('FILE_TOO_LARGE')
   return {
     bytes,
     mime,

@@ -241,7 +241,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
         assert.equal(url, '/api/uploads/proofs/order')
         assert.equal(options.credentials, 'same-origin')
         assert.equal(options.method, 'POST')
-        assert.equal(options.headers['Content-Type'], 'application/pdf')
+        assert.equal(options.headers['Content-Type'], 'image/webp')
         return new Response('{}', { status: 200 })
       },
     )
@@ -253,7 +253,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
       assert.equal(posts, 0)
       assert.equal(
         await upload(
-          new File(['pdf'], 'proof.pdf', { type: 'application/pdf' }),
+          new File(['webp'], 'proof.webp', { type: 'image/webp' }),
         ),
         true,
       )
@@ -270,7 +270,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
       )
       assert.equal(
         await upload(
-          new File(['pdf'], 'proof.pdf', { type: 'application/pdf' }),
+          new File(['webp'], 'proof.webp', { type: 'image/webp' }),
         ),
         false,
       )
@@ -283,7 +283,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
       )
       assert.equal(
         await upload(
-          new File(['pdf'], 'proof.pdf', { type: 'application/pdf' }),
+          new File(['webp'], 'proof.webp', { type: 'image/webp' }),
         ),
         false,
       )
@@ -293,13 +293,13 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
       })
       assert.equal(
         await upload(
-          new File(['pdf'], 'proof.pdf', { type: 'application/pdf' }),
+          new File(['webp'], 'proof.webp', { type: 'image/webp' }),
         ),
         false,
       )
       assert.match(String(states[2]), /Actualiza antes/)
       refreshFails = true
-      await upload(new File(['pdf'], 'proof.pdf', { type: 'application/pdf' }))
+      await upload(new File(['webp'], 'proof.webp', { type: 'image/webp' }))
       assert.equal(states[1], false)
       assert.match(String(states[2]), /Consulta el apartado/)
       refreshFails = false

@@ -1,4 +1,5 @@
 import '@tanstack/react-start/server-only'
+import { isProofKeyFor } from '../../lib/storage/proof-key'
 import { randomUUID } from 'node:crypto'
 import { and, eq, gt } from 'drizzle-orm'
 import type { db } from '../../db'
@@ -69,7 +70,7 @@ export function createWorkflowRepository(
                 !!asset.verifiedAt &&
                 asset.purchaseId === row.id &&
                 asset.ownerId === row.userId &&
-                asset.key === `proofs/${asset.id}` &&
+                isProofKeyFor(asset.key, row.raffleId, asset.id) &&
                 asset.key === row.proofKey &&
                 asset.digest === row.proofDigest &&
                 !!row.proofReceivedAt &&
@@ -138,7 +139,7 @@ export function createWorkflowRepository(
               asset.status !== 'pending' ||
               asset.purchaseId !== locked.id ||
               asset.ownerId !== locked.userId ||
-              asset.key !== `proofs/${asset.id}`
+              !isProofKeyFor(asset.key, context.raffleId, asset.id)
             )
               throw new DomainError('INVALID_ASSET')
             await tx

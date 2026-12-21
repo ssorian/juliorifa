@@ -1,4 +1,5 @@
 import '@tanstack/react-start/server-only'
+import { isProofKeyFor, proofObjectKey } from '../../lib/storage/proof-key'
 import { randomUUID } from 'node:crypto'
 import { and, eq } from 'drizzle-orm'
 import { db } from '../../db'
@@ -81,7 +82,7 @@ export async function uploadProof(id: string, request: Request) {
       )
       await lease.assert()
       const assetId = randomUUID(),
-        key = `proofs/${assetId}`
+        key = proofObjectKey(order.raffleId, assetId)
       await uploadVerified(storage, key, file.bytes, file.mime, {
         assertLease: lease.assert,
         async persistPending() {
@@ -144,7 +145,7 @@ export async function proofDownload(id: string) {
     !asset.verifiedAt ||
     asset.purchaseId !== id ||
     asset.ownerId !== order.userId ||
-    asset.key !== `proofs/${asset.id}` ||
+    !isProofKeyFor(asset.key, order.raffleId, asset.id) ||
     asset.key !== order.proofKey ||
     asset.digest !== order.proofDigest ||
     !order.proofReceivedAt ||

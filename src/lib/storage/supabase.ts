@@ -5,13 +5,15 @@ import type { StorageConfig } from './configuration'
 
 export type AssetKind = 'proof' | 'image'
 const MAX_DOWNLOAD = 10 * 1024 * 1024
+const ASSET_UUID = '[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+const ANY_UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 export function assertObjectKey(key: string, kind: AssetKind) {
-  const prefix = kind === 'proof' ? 'proofs' : 'images'
-  if (
-    !new RegExp(
-      `^${prefix}/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`,
-    ).test(key)
-  )
+  // Proofs: legacy `proofs/<asset>` or per-raffle `proofs/<raffle>/<asset>`.
+  const pattern =
+    kind === 'proof'
+      ? `^proofs/(?:${ANY_UUID}/)?${ASSET_UUID}$`
+      : `^images/${ASSET_UUID}$`
+  if (!new RegExp(pattern).test(key))
     throw new DomainError('INVALID_ASSET')
 }
 // Injected only at the SDK transport boundary. Limit before SDK blob allocation.
