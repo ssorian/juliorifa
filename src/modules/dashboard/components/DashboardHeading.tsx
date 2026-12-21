@@ -11,7 +11,7 @@ export function DashboardHeading({
   return (
     <div className="page-heading">
       <div>
-        <p className="small-eyebrow">// NOVA ADMIN</p>
+        <p className="small-eyebrow">// CHUYX ADMIN</p>
         <h1>
           {
             {

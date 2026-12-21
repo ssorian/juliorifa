@@ -1,4 +1,4 @@
-# Guía de trabajo — JulioRifa / Rifas Nova
+# Guía de trabajo — Chuyx Rifas (repositorio JulioRifa)
 
 Aplicación de rifas con apartados, comprobantes privados y aprobación manual de pagos. Esta guía reúne las decisiones vigentes; los detalles y evidencias históricas están en `docs/`.
 
@@ -13,6 +13,7 @@ Aplicación de rifas con apartados, comprobantes privados y aprobación manual d
 ## Arquitectura y organización
 
 - React, TypeScript, TanStack Start/Router/Query, Vite y Nitro.
+- Marca visible: **Chuyx Rifas**. Verde (`--brand`, `--brand-text`) para acciones, selección y progreso; rojo (`--red`) para logo, acentos y errores. Los prefijos internos `nova-*`/`nova.*` (CSS, localStorage) se conservan.
 - PostgreSQL + Drizzle; Better Auth para sesiones/cookies y acceso por correo/contraseña.
 - Supabase se usa exclusivamente para Storage, **no para Auth**.
 - Código de una funcionalidad en `src/modules/<module>/`: `auth`, `purchases`, `raffles`, `dashboard`.

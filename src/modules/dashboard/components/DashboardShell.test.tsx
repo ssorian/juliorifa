@@ -94,11 +94,11 @@ for (const [index, tab] of tabs.entries()) {
     for (const label of tabs)
       assert.ok(html.includes(`href="#${label.toLowerCase()}"`))
     const baseline = [
-      '0b0855501c8d3c5801c6868cd171e61246fe3170e476de495c1dbb59f02f178b',
-      'da6078dda5d8889985c09957af9559321a6d79dc7974ef905cfd06c787c61dd6',
-      'b12a41dbb43a9e89639623f72ec357485ba230f5ecd1c1b4f7730cce0d78774b',
-      'bd88b4dbb74af405ae85283d8209f4a5d6625db28a0ec16203ec3412ed978047',
-      'dbc3bbac9140559f2a711f2a892298ba42b0bc3c1e8197d29dd7dd362556a5c2',
+      '378057619b0a71e631d479e64682a7c5bd3952a7375f7bdb6e63078e8eee39be',
+      '85016897411cb880cbd733aa80e6aca0874be6a9460504148f4c4d60a18d68af',
+      '4de0ca4dfb09b6b2beb8e665706a814ad925cf825b87b2e1d7b64e008ce327bf',
+      'bba4a639f8111a1e0355ca55e8546a84c640150134de4bc4564756e8e784c2a1',
+      '4f2886b5ad89ac1afcfe540ca2536c222b04900e5f0c2e8c0c6db109d8a2ab4f',
     ]
     assert.equal(
       createHash('sha256').update(html).digest('hex'),

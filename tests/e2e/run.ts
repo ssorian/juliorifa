@@ -1709,7 +1709,7 @@ try {
   assert.deepEqual(await cardButton.evaluate((button: HTMLElement) => {
     const style = getComputedStyle(button)
     return [style.backgroundColor, style.clipPath.startsWith('polygon(')]
-  }), ['rgb(255, 41, 63)', true])
+  }), ['rgb(20, 131, 63)', true])
   assert.ok(await productCard.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
   for (const width of [1440, 390, 320]) {
     await cartPage.setViewportSize({ width, height: 1000 })

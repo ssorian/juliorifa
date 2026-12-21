@@ -8,7 +8,7 @@ export function AdminImage({ url, alt }: { url?: string; alt: string }) {
       role="img"
       aria-label={`${alt}: imagen no disponible`}
     >
-      N
+      C
     </span>
   ) : (
     <img

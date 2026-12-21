@@ -15,9 +15,9 @@ export function DashboardSidebar({
   return (
     <aside className="sidebar">
       <a className="brand" href="/">
-        <span className="brand-mark">N</span>
+        <span className="brand-mark">C</span>
         <span>
-          NOVA<small>CONTROL CENTER</small>
+          CHUYX<small>CONTROL CENTER</small>
         </span>
       </a>
       <div className="workspace-label">
@@ -47,7 +47,7 @@ export function DashboardSidebar({
           <br />
           Ten el control de cada rifa.
         </p>
-        <span className="sidebar-decoration">NOVA</span>
+        <span className="sidebar-decoration">CHUYX</span>
       </div>
       <a className="store-link" href="/">
         <AdminIcon name="external" /> Ver sitio de rifas

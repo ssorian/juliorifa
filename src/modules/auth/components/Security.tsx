@@ -13,7 +13,7 @@ export function Security({ enrolled }: { enrolled: boolean }) {
     <h1>Seguridad administrativa</h1>
     <p>Para administrar rifas debes verificar un segundo factor. No se envían códigos por correo ni WhatsApp.</p>
     {enrolled ? <MfaVerification /> : setup ? <>
-      <p>Agrega una cuenta manual en tu aplicación autenticadora: Rifas Nova, clave de tiempo (TOTP), 6 dígitos, cada 30 segundos.</p>
+      <p>Agrega una cuenta manual en tu aplicación autenticadora: Chuyx Rifas, clave de tiempo (TOTP), 6 dígitos, cada 30 segundos.</p>
       <label>Clave de configuración<input aria-label="Clave de configuración" readOnly value={setup.key} autoComplete="off" /></label>
       <h2>Códigos de respaldo</h2>
       <p>Guárdalos en un lugar privado fuera de esta aplicación. Cada código se consume una sola vez. No los compartas.</p>

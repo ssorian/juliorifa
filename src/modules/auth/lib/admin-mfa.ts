@@ -199,5 +199,5 @@ export function adminMfaPlugins() {
       }],
     },
   } satisfies BetterAuthPlugin
-  return [twoFactor({ issuer: 'Rifas Nova' }), assurance] as const
+  return [twoFactor({ issuer: 'Chuyx Rifas' }), assurance] as const
 }

@@ -1,17 +1,18 @@
 .nova-admin {
-  --bg: #0a0b14;
-  --surface: #11121f;
-  --surface2: #171826;
-  --text: #f0eff6;
-  --muted: #9798af;
-  --line: #292a3d;
+  --bg: #0a110d;
+  --surface: #101a15;
+  --surface2: #16201a;
+  --text: #f0f5f2;
+  --muted: #99ada2;
+  --line: #26342c;
   --red: #ff334b;
-  --purple: #9e83ff;
-  --green: #60d7b2;
+  --brand: #14833f;
+  --brand-hover: #0f6b33;
+  --green: #4fd68a;
   --amber: #f0bb66;
   --sidebar: 238px;
   background:
-    radial-gradient(ellipse at 85% 0, #21173370, transparent 42%), var(--bg);
+    radial-gradient(ellipse at 85% 0, #172a2070, transparent 42%), var(--bg);
   color: var(--text);
   font-family: Arial, sans-serif;
   min-height: 100vh;
@@ -25,14 +26,14 @@ body:has(.nova-admin dialog[open]) {
   gap: 14px;
   padding: 13px 14px;
   text-align: left;
-  color: #a4a3b9;
+  color: #a5b7ad;
   background: transparent;
   border-radius: 5px;
 }
 .nova-admin .sidebar nav button.active {
   color: white;
-  background: #ff334b1a;
-  border: 1px solid #5b283e;
+  background: #2fc46b1a;
+  border: 1px solid #284c38;
 }
 .nova-admin .toolbar > input {
   max-width: 400px;
@@ -45,7 +46,7 @@ body:has(.nova-admin dialog[open]) {
   width: min(1150px, calc(100vw - 32px));
   max-width: 1150px;
   padding: 0;
-  background: #100f1b;
+  background: #0e1712;
 }
 .nova-admin .react-dialog.raffle-editor .dialog-header {
   padding: 24px 28px;
@@ -79,7 +80,7 @@ body:has(.nova-admin dialog[open]) {
   font:
     400 0.875rem Arial,
     sans-serif;
-  color: #c8b7d5;
+  color: #bad2c5;
   margin: 20px 0 9px;
 }
 .nova-admin .raffle-editor .field-row {
@@ -95,13 +96,13 @@ body:has(.nova-admin dialog[open]) {
   margin-top: 14px;
 }
 .nova-admin .react-dialog.raffle-editor .image-library button.selected {
-  border: 2px solid #d77caa;
+  border: 2px solid #85cea7;
 }
 .nova-admin .raffle-editor .dialog-footer {
   position: sticky;
   bottom: 0;
-  background: #171120;
-  border-top: 1px solid #37263f;
+  background: #101b15;
+  border-top: 1px solid #24352c;
   justify-content: flex-end;
 }
 .nova-admin .raffle-editor .dialog-footer .button {
@@ -112,7 +113,7 @@ body:has(.nova-admin dialog[open]) {
   display: grid;
   place-items: center;
   color: var(--muted);
-  background: #191323;
+  background: #121d17;
 }
 .nova-admin .raffle-editor .image-library {
   flex-wrap: wrap;
@@ -147,7 +148,7 @@ body:has(.nova-admin dialog[open]) {
 }
 .nova-admin .editor-preview {
   padding: 24px;
-  background: #191323;
+  background: #121d17;
   border: 1px solid var(--line);
   align-self: start;
 }
@@ -297,15 +298,15 @@ body:has(.nova-admin dialog[open]) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #5b3e68;
-  background: #9e83ff14;
-  color: #d4c5ff;
+  border: 1px solid #3a5848;
+  background: #8ff3be14;
+  color: #cbf9e0;
   border-radius: 6px;
   padding: 9px 12px;
   white-space: nowrap;
 }
 .nova-admin .draw-row-button:hover {
-  background: #9e83ff28;
+  background: #8ff3be28;
 }
 .nova-admin .retire-row-button {
   display: inline-flex;
@@ -335,7 +336,7 @@ body:has(.nova-admin dialog[open]) {
   overflow-wrap: anywhere;
 }
 .nova-admin .draw-dialog .small-eyebrow {
-  color: var(--purple);
+  color: var(--green);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
 }

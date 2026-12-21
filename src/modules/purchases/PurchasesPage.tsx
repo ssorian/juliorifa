@@ -22,7 +22,7 @@ export function PurchasesPage({
     <div className="nova-public purchases-page">
       <header className="site-header">
         <a className="logo" href="/">
-          NOVA RIFAS
+          CHUYX RIFAS
         </a>
         <nav>
           <a href="/">Rifas</a>

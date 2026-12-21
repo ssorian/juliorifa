@@ -74,10 +74,10 @@ export function RevenueChart({ chart }: { chart: RevenueDay[] }) {
             </text>
           </g>
         ))}
-        <path d={`${path} L595,155 L75,155 Z`} fill="#ff334b22" />
-        <path d={path} fill="none" stroke="#ff526b" strokeWidth="2.5" />
+        <path d={`${path} L595,155 L75,155 Z`} fill="#2fc46b22" />
+        <path d={path} fill="none" stroke="#35c873" strokeWidth="2.5" />
         {points.map((p, i) => (
-          <circle key={chart[i].date} cx={p[0]} cy={p[1]} r="3" fill="#ff6a7d">
+          <circle key={chart[i].date} cx={p[0]} cy={p[1]} r="3" fill="#6fe3a0">
             <title>{`${fullDate(chart[i].date)}: ${money(chart[i].paidCents)}`}</title>
           </circle>
         ))}

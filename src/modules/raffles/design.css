@@ -17,12 +17,15 @@
   font-display: swap;
 }
 .nova-public {
-  --bg: #080812;
-  --panel: #0b0b18;
-  --muted: #aaaab9;
-  --text: #f6f5fa;
+  --bg: #080f0b;
+  --panel: #0b140f;
+  --muted: #acb7b1;
+  --text: #f5faf7;
   --red: #ff293f;
-  --line: #2a293c;
+  --brand: #14833f;
+  --brand-text: #4fd68a;
+  --brand-hover: #0f6b33;
+  --line: #26332c;
   --heading: Condensed, 'Arial Narrow', sans-serif;
   --body: Condensed, Arial, sans-serif;
 }
@@ -37,8 +40,8 @@
   margin: 0;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 49% 25%, #2014439c 0, transparent 58%),
-    radial-gradient(ellipse at 90% 0, #13214a85, transparent 43%), var(--bg);
+    radial-gradient(ellipse at 49% 25%, #1637259c 0, transparent 58%),
+    radial-gradient(ellipse at 90% 0, #163c2885, transparent 43%), var(--bg);
   font-family: var(--body);
   font-size: 1.0625rem;
   line-height: 1.5;
@@ -71,7 +74,7 @@
 .nova-public button:focus-visible,
 .nova-public input:focus-visible,
 .nova-public summary:focus-visible {
-  outline: 2px solid #bbb0ff;
+  outline: 2px solid #b8f7d5;
   outline-offset: 5px;
 }
 .nova-public img {
@@ -109,14 +112,14 @@
 .nova-public input {
   min-width: 0;
   color: #fff;
-  background: #070710;
-  border: 1px solid #383747;
+  background: #070d0a;
+  border: 1px solid #323d37;
   border-radius: 0;
   height: 50px;
   padding: 0 15px;
 }
 .nova-public input::placeholder {
-  color: #868694;
+  color: #77817c;
 }
 .nova-public button {
   border: 0;
@@ -185,7 +188,7 @@
 }
 .nova-public .site-header nav a {
   font-size: 1rem;
-  color: #c6c5d2;
+  color: #c6d1cb;
   transition: color 0.2s;
 }
 .nova-public .site-header nav a:hover,
@@ -193,14 +196,14 @@
   color: white;
 }
 .nova-public .site-header nav a.active {
-  border-bottom: 2px solid var(--red);
+  border-bottom: 2px solid var(--brand);
   padding-block: 10px;
 }
 .nova-public .side-signal {
   position: absolute;
   left: 25px;
   top: 230px;
-  color: #686277;
+  color: #58675f;
   display: grid;
   justify-items: center;
   gap: 40px;
@@ -213,7 +216,7 @@
 }
 .nova-public .side-signal i {
   height: 100px;
-  border-left: 1px solid #49435a;
+  border-left: 1px solid #3d4d45;
 }
 .nova-public .side-signal small {
   writing-mode: vertical-rl;
@@ -228,7 +231,7 @@
   font-size: 2rem;
   letter-spacing: 0.12em;
   color: transparent;
-  -webkit-text-stroke: 1px #353047;
+  -webkit-text-stroke: 1px #2c3c34;
   opacity: 0.75;
 }
 .nova-public .catalog {
@@ -252,7 +255,7 @@
 .nova-public .section-index {
   font-size: 0.75rem;
   letter-spacing: 0.12em;
-  color: #8d87a2;
+  color: #798c82;
   white-space: nowrap;
 }
 .nova-public .product-grid {
@@ -262,8 +265,8 @@
 }
 .nova-public .product-card {
   position: relative;
-  border: 1px solid #343048;
-  background: #080810;
+  border: 1px solid #2c3d34;
+  background: #080d0a;
   transition:
     transform 0.2s,
     border-color 0.2s;
@@ -271,13 +274,13 @@
 }
 .nova-public .product-card:hover {
   transform: translateY(-5px);
-  border-color: #a63550;
+  border-color: #2f9a5c;
 }
 .nova-public .product-image-link {
   display: block;
   position: relative;
   overflow: hidden;
-  background: #080811;
+  background: #080e0b;
 }
 .nova-public .product-image-link img {
   aspect-ratio: 3/2;
@@ -291,7 +294,7 @@
   position: absolute;
   top: 15px;
   left: 15px;
-  background: #100d1deb;
+  background: #0d1812eb;
   backdrop-filter: blur(6px);
   border-left: 2px solid var(--red);
   font-size: 0.75rem;
@@ -304,7 +307,7 @@
   right: 13px;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: #b1a6cb;
+  color: #aac7b8;
 }
 .nova-public .product-card-body {
   padding: 24px;
@@ -391,7 +394,7 @@
   color: var(--muted);
 }
 .nova-public .raffle-date {
-  color: #bcb8ca;
+  color: #bac8c1;
   text-align: right;
   font-size: 0.8125rem;
 }
@@ -399,18 +402,18 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.8125rem;
-  color: #9f99b2;
+  color: #9bafa5;
   margin-top: 20px;
   margin-bottom: 6px;
 }
 .nova-public .progress {
   height: 3px;
-  background: #292539;
+  background: #223029;
 }
 .nova-public .progress span {
   display: block;
   height: 100%;
-  background: var(--red);
+  background: var(--brand);
 }
 .nova-public .button {
   display: inline-flex;
@@ -429,7 +432,7 @@
   line-height: 1.2;
 }
 .nova-public .primary {
-  background: var(--red);
+  background: var(--brand);
   color: #fff;
   clip-path: polygon(
     0 0,
@@ -440,19 +443,19 @@
   );
 }
 .nova-public .primary:hover:not(:disabled) {
-  background: #e31730;
+  background: var(--brand-hover);
 }
 .nova-public .product-card .button {
   margin-top: 22px;
   width: 100%;
 }
 .nova-public .secondary {
-  background: #211d33;
+  background: #1b2b23;
   color: #fff;
-  border: 1px solid #49415f;
+  border: 1px solid #3c5146;
 }
 .nova-public .secondary:hover {
-  background: #383046;
+  background: #2c3c33;
 }
 .nova-public .small {
   font-size: 0.875rem;
@@ -462,11 +465,11 @@
 .nova-public .catalog-note {
   text-align: center;
   font-size: 0.9375rem;
-  color: #a39bb6;
+  color: #9eb3a8;
   margin-top: 25px;
 }
 .nova-public .catalog-note span {
-  color: var(--red);
+  color: var(--brand-text);
   margin-right: 8px;
 }
 .nova-public .cta-section {
@@ -475,8 +478,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 30px;
   padding: 62px 60px;
-  background: linear-gradient(100deg, #130e25d9, #1511258a);
-  border-block: 1px solid #3c2c51;
+  background: linear-gradient(100deg, #0e1f16d9, #111f178a);
+  border-block: 1px solid #2a4436;
   margin-top: 38px;
 }
 .nova-public .cta-section h2 {
@@ -484,7 +487,7 @@
 }
 .nova-public .cta-section p:not(.eyebrow) {
   margin-top: 20px;
-  color: #bbb3ca;
+  color: #b5c8be;
 }
 .nova-public .cta-section .button {
   margin-top: 28px;
@@ -512,7 +515,7 @@
   top: 8%;
   font-family: ROG, Condensed, sans-serif;
   color: transparent;
-  -webkit-text-stroke: 1px #493958;
+  -webkit-text-stroke: 1px #354b3f;
   font-size: clamp(3rem, 7vw, 6.3rem);
   letter-spacing: 0.08em;
   transform: rotate(-8deg);
@@ -523,7 +526,7 @@
   font-weight: 700;
   line-height: 1;
   transform: skew(-8deg);
-  text-shadow: 8px 8px 0 #05050e;
+  text-shadow: 8px 8px 0 #050c08;
   z-index: 1;
 }
 .nova-public .big-number span {
@@ -533,9 +536,9 @@
   margin-top: 25px;
   letter-spacing: 0.2em;
   font-size: 0.75rem;
-  color: #9d8fae;
+  color: #92ab9e;
   z-index: 1;
-  border-top: 1px solid #635171;
+  border-top: 1px solid #4a6155;
   padding-top: 14px;
 }
 .nova-public .how-section {
@@ -543,7 +546,7 @@
 }
 .nova-public .section-intro {
   max-width: 650px;
-  color: #bbb6cc;
+  color: #b8cac0;
   font-size: 1.125rem;
   line-height: 1.65;
   margin-bottom: 38px;
@@ -566,13 +569,13 @@
   position: absolute;
   right: 26px;
   top: 25px;
-  color: #5e536f;
+  color: #4c5f55;
   font-size: 2.25rem;
   font-weight: 700;
 }
 .nova-public .step-icon {
   font-size: 2.3rem;
-  color: var(--red);
+  color: var(--brand-text);
   margin-bottom: 16px;
   line-height: 1.4;
 }
@@ -581,7 +584,7 @@
   margin-bottom: 13px;
 }
 .nova-public .steps p {
-  color: #aaa4be;
+  color: #a7bbb0;
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -595,7 +598,7 @@
   font-size: 3.25rem;
 }
 .nova-public .faq-heading > p:not(.eyebrow) {
-  color: #aba4bc;
+  color: #a6baaf;
   margin-top: 22px;
 }
 .nova-public .faq-heading .section-index {
@@ -635,7 +638,7 @@
 }
 .nova-public .faq-list details p {
   padding: 0 30px 23px 0;
-  color: #aaa4bc;
+  color: #a6baaf;
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -650,11 +653,11 @@
 .nova-public .site-footer > span {
   font-size: 0.75rem;
   letter-spacing: 0.16em;
-  color: #b1a7c3;
+  color: #aac0b4;
 }
 .nova-public .site-footer > small {
   font-size: 0.75rem;
-  color: #81788f;
+  color: #6c7c73;
 }
 .nova-public .site-footer .logo {
   font-size: 1.05rem;
@@ -687,8 +690,8 @@
   bottom: 28px;
   left: 50%;
   transform: translate(-50%, 30px);
-  background: #f4f0fa;
-  color: #171021;
+  background: #f1f9f5;
+  color: #101c15;
   padding: 14px 24px;
   z-index: 30;
   max-width: calc(100% - 32px);
@@ -712,7 +715,7 @@
 .nova-public .back-link {
   font-size: 0.8125rem;
   letter-spacing: 0.08em;
-  color: #bbb1ce;
+  color: #b4cbbf;
   display: inline-flex;
   min-height: 42px;
   align-items: center;
@@ -733,7 +736,7 @@
 .nova-public .detail-image {
   position: relative;
   border: 1px solid var(--line);
-  background: #090916;
+  background: #09120d;
 }
 .nova-public .detail-image img {
   aspect-ratio: 3/2;
@@ -747,7 +750,7 @@
   position: absolute;
   bottom: 8px;
   right: 12px;
-  color: #9b8bb7;
+  color: #8fb3a0;
   font-size: 0.75rem;
 }
 .nova-public .detail-info {
@@ -757,7 +760,7 @@
   font-size: 3.15rem;
 }
 .nova-public .detail-info > p:not(.eyebrow) {
-  color: #bcb4cc;
+  color: #b6cabf;
   margin-top: 12px;
 }
 .nova-public .detail-stats {
@@ -774,7 +777,7 @@
 .nova-public .detail-stats span {
   display: block;
   font-size: 0.8125rem;
-  color: #9b91ad;
+  color: #94aa9e;
   margin-bottom: 4px;
 }
 .nova-public .detail-stats strong {
@@ -787,7 +790,7 @@
 }
 .nova-public .detail-stats small {
   font-size: 0.8125rem;
-  color: #b9a8c8;
+  color: #abc5b7;
 }
 .nova-public .spec-title {
   font-size: 1.2rem;
@@ -801,12 +804,12 @@
   padding-bottom: 25px;
 }
 .nova-public .spec-grid div {
-  border-left: 2px solid #463854;
+  border-left: 2px solid #34473d;
   padding-left: 12px;
   min-width: 0;
 }
 .nova-public .spec-grid dt {
-  color: #91869f;
+  color: #788a80;
   font-size: 0.8125rem;
 }
 .nova-public .spec-grid dd {
@@ -814,7 +817,7 @@
   font-size: 1rem;
 }
 .nova-public .detail-bottom-note {
-  color: #9589a6;
+  color: #7b9085;
   font-size: 0.8125rem;
   border-top: 1px solid var(--line);
   padding-top: 18px;
@@ -829,11 +832,11 @@
 }
 .nova-public .ticket-panel {
   padding: 27px;
-  border: 1px solid #433554;
-  background: linear-gradient(140deg, #1b122aa6, #0b0a14f2);
+  border: 1px solid #31473c;
+  background: linear-gradient(140deg, #12231aa6, #0a110df2);
 }
 .nova-public .panel-heading {
-  border-bottom: 1px solid #3b3047;
+  border-bottom: 1px solid #2c3c34;
   padding-bottom: 23px;
   margin-bottom: 23px;
 }
@@ -844,7 +847,7 @@
   font-size: 2.35rem;
 }
 .nova-public .panel-heading > p:last-child {
-  color: #a99db9;
+  color: #a0b6aa;
   font-size: 0.9375rem;
   margin-top: 10px;
 }
@@ -872,7 +875,7 @@
 .nova-public .text-button {
   font-size: 0.875rem;
   background: transparent;
-  color: #c2aecf;
+  color: #b1ccbe;
   min-height: 44px;
   padding: 6px 0;
   line-height: 1.25;
@@ -886,7 +889,7 @@
   margin-right: 4px;
 }
 .nova-public .help-text {
-  color: #a699b5;
+  color: #9cb2a6;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -899,8 +902,8 @@
 .nova-public .ticket-number {
   min-height: 48px;
   color: white;
-  background: #141020;
-  border: 1px solid #4d395e;
+  background: #0f1b15;
+  border: 1px solid #354f42;
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -910,12 +913,12 @@
     background 0.15s;
 }
 .nova-public .ticket-number:hover {
-  border-color: var(--red);
+  border-color: var(--brand);
 }
 .nova-public .ticket-number.selected {
-  border-color: var(--red);
-  background: #ff293f;
-  box-shadow: 0 0 20px #ff294020;
+  border-color: var(--brand);
+  background: var(--brand);
+  box-shadow: 0 0 20px #2fc46b20;
 }
 .nova-public .ticket-number.selected:after {
   content: '✓';
@@ -928,7 +931,7 @@
   display: flex;
   gap: 14px;
   align-items: center;
-  color: #8e7e9d;
+  color: #72877c;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   margin: 24px 0;
@@ -937,14 +940,14 @@
 .nova-public .ticket-divider:after {
   content: '';
   height: 1px;
-  background: #382b43;
+  background: #283930;
   flex: 1;
 }
 .nova-public .search-form label,
 .nova-public .quantity-form label {
   display: block;
   font-size: 1rem;
-  color: #e5dced;
+  color: #deebe4;
   margin-bottom: 8px;
 }
 .nova-public .input-row {
@@ -960,7 +963,7 @@
   position: absolute;
   left: 14px;
   top: 10px;
-  color: #8b759c;
+  color: #6a8677;
   font-size: 1.3rem;
 }
 .nova-public .search-form input {
@@ -968,7 +971,7 @@
 }
 .nova-public .search-feedback {
   font-size: 0.875rem;
-  color: #c5b8d0;
+  color: #bacec3;
   margin-top: 9px;
   line-height: 1.5;
 }
@@ -984,8 +987,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  background: #0c0915;
-  border: 1px solid #42314f;
+  background: #09110d;
+  border: 1px solid #2e4338;
   padding: 10px 12px;
 }
 .nova-public .search-result strong {
@@ -994,7 +997,7 @@
   letter-spacing: 0.05em;
 }
 .nova-public .search-result .text-button {
-  color: #ff7b8b;
+  color: #6fe3a0;
   font-weight: 700;
   min-height: 35px;
   padding: 4px 5px;
@@ -1013,7 +1016,7 @@
   position: absolute;
   right: 116px;
   top: 13px;
-  color: #85748f;
+  color: #687b71;
   font-size: 0.875rem;
   pointer-events: none;
 }
@@ -1024,23 +1027,23 @@
 }
 .nova-public .quantity-presets button {
   flex: 1;
-  background: #21192b;
-  border: 1px solid #40304d;
-  color: #b5a3c1;
+  background: #18241d;
+  border: 1px solid #2d4136;
+  color: #a6beb1;
   min-height: 38px;
   font-size: 0.875rem;
   padding: 6px 7px;
 }
 .nova-public .quantity-presets button:hover {
   color: #fff;
-  border-color: #b6526e;
+  border-color: #2f9a5c;
 }
 .nova-public .quantity-form #quantity-feedback {
   margin-top: 9px;
   margin-bottom: 0;
 }
 .nova-public .selection-summary {
-  border-top: 1px solid #3a2a44;
+  border-top: 1px solid #273a30;
   margin-top: 23px;
   padding-top: 13px;
 }
@@ -1056,8 +1059,8 @@
 .nova-public .selection-heading h3 > span {
   margin-left: 7px;
   font-size: 0.875rem;
-  background: #ff293f26;
-  color: #ff8192;
+  background: #2fc46b26;
+  color: #6fe3a0;
   padding: 3px 8px;
 }
 .nova-public .selected-tickets {
@@ -1067,18 +1070,18 @@
   max-height: 125px;
   overflow-y: auto;
   padding: 5px 2px 3px;
-  scrollbar-color: #664177 transparent;
+  scrollbar-color: #3e6450 transparent;
   scrollbar-width: thin;
 }
 .nova-public .empty-selection {
-  color: #9b8aa9;
+  color: #8da699;
   font-size: 0.875rem;
   padding-block: 10px;
 }
 .nova-public .selected-chip {
-  background: #22172e;
-  border: 1px solid #593a69;
-  color: #eee3f6;
+  background: #16261e;
+  border: 1px solid #375847;
+  color: #e5f4ec;
   font-size: 0.8125rem;
   padding: 5px 8px;
   min-height: 34px;
@@ -1087,15 +1090,15 @@
   gap: 8px;
 }
 .nova-public .selected-chip:hover {
-  border-color: var(--red);
+  border-color: var(--brand);
 }
 .nova-public .selected-chip span {
-  color: #bb8fca;
+  color: #95c4ab;
   font-size: 1.1rem;
   line-height: 1;
 }
 .nova-public .panel-note {
-  color: #9985a9;
+  color: #789284;
   font-size: 0.75rem;
   line-height: 1.5;
   margin-top: 16px;
@@ -1106,14 +1109,14 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 21px;
-  border-top: 1px solid #3c2d48;
+  border-top: 1px solid #2a3d33;
   margin-top: 20px;
 }
 .nova-public .desktop-checkout > div > span {
   display: block;
   font-size: 0.75rem;
   letter-spacing: 0.07em;
-  color: #a18ab2;
+  color: #8eae9d;
 }
 .nova-public .desktop-checkout strong,
 .nova-public .mobile-checkout strong {
@@ -1125,7 +1128,7 @@
 .nova-public .desktop-checkout small,
 .nova-public .mobile-checkout small {
   font-size: 0.875rem;
-  color: #a793b6;
+  color: #96b2a4;
   font-weight: 400;
 }
 .nova-public .desktop-checkout .button {
@@ -1136,8 +1139,8 @@
 }
 .nova-public dialog {
   color: var(--text);
-  background: linear-gradient(140deg, #251631, #0a0b15);
-  border: 1px solid #5d3e71;
+  background: linear-gradient(140deg, #16291f, #0a120d);
+  border: 1px solid #3b5f4c;
   max-width: 480px;
   width: calc(100% - 32px);
   padding: 28px;
@@ -1145,7 +1148,7 @@
   overflow: auto;
 }
 .nova-public dialog::backdrop {
-  background: #02020bc4;
+  background: #030906c4;
   backdrop-filter: blur(7px);
 }
 .nova-public .dialog-top {
@@ -1161,7 +1164,7 @@
 }
 .nova-public .icon-button {
   background: transparent;
-  color: #c6b1d4;
+  color: #b4d0c2;
   font-size: 2rem;
   line-height: 1;
   width: 44px;
@@ -1172,20 +1175,20 @@
   font-size: 2.25rem;
 }
 .nova-public dialog p {
-  color: #b6a6c7;
+  color: #a9c4b6;
   margin-top: 15px;
 }
 .nova-public .review-rows {
   margin-top: 26px;
-  border-top: 1px solid #48314f;
+  border-top: 1px solid #2e4338;
 }
 .nova-public .review-rows > div {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   padding: 15px 0;
-  border-bottom: 1px solid #48314f;
-  color: #c2b3d0;
+  border-bottom: 1px solid #2e4338;
+  color: #b6cdc1;
 }
 .nova-public .review-rows strong {
   color: white;
@@ -1202,7 +1205,7 @@
 }
 .nova-public .review-numbers summary {
   padding-block: 7px;
-  color: #dfcce9;
+  color: #cfe6da;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1224,8 +1227,8 @@
   width: 62px;
   height: 62px;
   margin-bottom: 20px;
-  border: 1px solid var(--red);
-  color: var(--red);
+  border: 1px solid var(--brand);
+  color: var(--brand-text);
   font-size: 2rem;
 }
 .nova-public .product-error {
@@ -1452,8 +1455,8 @@
     left: 0;
     right: 0;
     z-index: 10;
-    background: #100d1ded;
-    border-top: 1px solid #5b355b;
+    background: #0d1812ed;
+    border-top: 1px solid #324d3e;
     backdrop-filter: blur(14px);
     padding: 14px 24px max(14px, env(safe-area-inset-bottom));
     align-items: center;
@@ -1462,7 +1465,7 @@
   }
   .nova-public .mobile-checkout > div > span {
     font-size: 0.8125rem;
-    color: #b6a5c7;
+    color: #a8c4b5;
   }
   .nova-public .mobile-checkout .button {
     min-width: 190px;
@@ -1489,7 +1492,7 @@
   .nova-public {
     font-size: 1rem;
     background:
-      radial-gradient(ellipse at 90% 9%, #241a49b3, transparent 55%), #080812;
+      radial-gradient(ellipse at 90% 9%, #1b3c2ab3, transparent 55%), #080f0b;
   }
   .nova-public .section-wrap {
     width: calc(100% - 32px);
@@ -1661,7 +1664,7 @@
     right: auto;
     top: 24px;
     font-size: 2.5rem;
-    color: #706082;
+    color: #576f63;
   }
   .nova-public .step-icon {
     display: none;

@@ -17,15 +17,17 @@
   font-display: swap;
 }
 .nova-admin {
-  --bg: #0a0b14;
-  --surface: #11121f;
-  --surface2: #171826;
-  --text: #f0eff6;
-  --muted: #9798af;
-  --line: #292a3d;
+  --bg: #0a110d;
+  --surface: #101a15;
+  --surface2: #16201a;
+  --text: #f0f5f2;
+  --muted: #99ada2;
+  --line: #26342c;
   --red: #ff334b;
-  --purple: #9e83ff;
-  --green: #60d7b2;
+  --brand: #14833f;
+  --brand-text: #4fd68a;
+  --brand-hover: #0f6b33;
+  --green: #4fd68a;
   --amber: #f0bb66;
   --sidebar: 238px;
 }
@@ -38,7 +40,7 @@
 .nova-admin {
   margin: 0;
   background:
-    radial-gradient(ellipse at 85% 0, #21173370, transparent 42%), var(--bg);
+    radial-gradient(ellipse at 85% 0, #172a2070, transparent 42%), var(--bg);
   color: var(--text);
   font-family: Arial, sans-serif;
   font-size: 1rem;
@@ -90,8 +92,8 @@
   display: block;
   width: 100%;
   min-width: 0;
-  border: 1px solid #3a3b51;
-  background: #0d0e18;
+  border: 1px solid #35453d;
+  background: #0c1410;
   color: var(--text);
   border-radius: 5px;
   padding: 11px 13px;
@@ -103,23 +105,23 @@
 }
 .nova-admin input::placeholder,
 .nova-admin textarea::placeholder {
-  color: #73748b;
+  color: #67786f;
 }
 .nova-admin input:focus,
 .nova-admin select:focus,
 .nova-admin textarea:focus {
   outline: 0;
-  border-color: #a88bf3;
-  box-shadow: 0 0 0 3px #9e83ff15;
+  border-color: #95e9bc;
+  box-shadow: 0 0 0 3px #8ff3be15;
 }
 .nova-admin input:disabled {
-  color: #8989a2;
-  background: #171825;
+  color: #7b8c83;
+  background: #151f1a;
 }
 .nova-admin button:focus-visible,
 .nova-admin a:focus-visible,
 .nova-admin summary:focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--green);
   outline-offset: 4px;
 }
 .nova-admin a:hover {
@@ -151,7 +153,7 @@
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar);
-  background: #0d0e18;
+  background: #0c1410;
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -176,14 +178,14 @@
   font:
     400 0.75rem Condensed,
     sans-serif;
-  color: #a9a5b8;
+  color: #a7b6ae;
   letter-spacing: 0.17em;
   margin-top: 10px;
 }
 .nova-admin .workspace-label {
   font-size: 0.75rem;
   letter-spacing: 0.09em;
-  color: #696b83;
+  color: #5f7167;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -193,8 +195,8 @@
 .nova-admin .tiny-pill {
   font-size: 0.75rem;
   padding: 2px 5px;
-  border: 1px solid #353548;
-  color: #a09bab;
+  border: 1px solid #303e37;
+  color: #9da9a3;
   letter-spacing: 0;
 }
 .nova-admin .sidebar nav {
@@ -206,39 +208,39 @@
   align-items: center;
   gap: 13px;
   padding: 13px 14px;
-  color: #a4a3b9;
+  color: #a5b7ad;
   font-size: 0.9375rem;
   position: relative;
   border-radius: 5px;
 }
 .nova-admin .sidebar nav > a:hover {
-  background: #1a1a2a;
+  background: #18241e;
   color: white;
 }
 .nova-admin .sidebar nav > a.active {
   color: #fff;
-  background: linear-gradient(90deg, #ff334b1a, #25172855);
-  border: 1px solid #5b283e;
+  background: linear-gradient(90deg, #2fc46b1a, #16221b55);
+  border: 1px solid #284c38;
   padding: 12px 13px;
 }
 .nova-admin .sidebar nav > a.active:before {
   content: '';
   height: 20px;
   width: 3px;
-  background: var(--red);
+  background: var(--brand);
   position: absolute;
   left: -21px;
 }
 .nova-admin .sidebar nav > a.active .icon {
-  color: var(--red);
+  color: var(--brand-text);
 }
 .nova-admin .nav-count {
   margin-left: auto;
   min-width: 23px;
   padding: 1px 5px;
   border-radius: 4px;
-  background: #252536;
-  color: #bfbace;
+  background: #222e28;
+  color: #bcccc3;
   font-size: 0.75rem;
   text-align: center;
 }
@@ -249,7 +251,7 @@
 .nova-admin .sidebar-note {
   margin-top: 50px;
   position: relative;
-  border-top: 1px solid #262636;
+  border-top: 1px solid #232e28;
   padding-top: 21px;
   overflow: hidden;
 }
@@ -264,14 +266,14 @@
 .nova-admin .sidebar-note p {
   font-family: Condensed, sans-serif;
   font-size: 1rem;
-  color: #8c889f;
+  color: #7a8a81;
   line-height: 1.6;
 }
 .nova-admin .sidebar-decoration {
   display: block;
   font-family: ROG, Condensed, sans-serif;
   color: transparent;
-  -webkit-text-stroke: 1px #292635;
+  -webkit-text-stroke: 1px #232d28;
   font-size: 2.25rem;
   margin-top: 27px;
   letter-spacing: 0.1em;
@@ -282,7 +284,7 @@
   align-items: center;
   margin-top: auto;
   padding: 15px 13px;
-  color: #a6a2ba;
+  color: #a4b8ad;
   font-size: 0.875rem;
 }
 .nova-admin .store-link .icon {
@@ -303,8 +305,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #30233d;
-  color: #c8b9e0;
+  background: #21332a;
+  color: #bddccb;
   font-weight: 700;
   font-size: 0.875rem;
   flex-shrink: 0;
@@ -315,14 +317,14 @@
 }
 .nova-admin .admin-user small {
   display: block;
-  color: #838099;
+  color: #73847b;
   font-size: 0.75rem;
   margin-top: 3px;
 }
 .nova-admin .role-pill {
   margin-left: auto;
   font-size: 0.75rem;
-  color: #ab8cc7;
+  color: #92c1a8;
   font-family: Condensed, sans-serif;
 }
 .nova-admin .admin-workspace {
@@ -339,26 +341,26 @@
   justify-content: space-between;
   gap: 20px;
   border-bottom: 1px solid var(--line);
-  background: #0d0e1699;
+  background: #0c130f99;
 }
 .nova-admin .breadcrumb {
   font-size: 0.875rem;
-  color: #8f8ba2;
+  color: #7c8d84;
 }
 .nova-admin .breadcrumb > span {
   padding-inline: 13px;
-  color: #4b465e;
+  color: #405148;
 }
 .nova-admin .breadcrumb strong {
   font-weight: 400;
-  color: #dfd9ed;
+  color: #dbebe2;
 }
 .nova-admin .topbar-right {
   display: flex;
   align-items: center;
   gap: 21px;
   font-size: 0.8125rem;
-  color: #9b95aa;
+  color: #97a89f;
 }
 .nova-admin #admin-main {
   padding: 32px 38px 38px;
@@ -405,49 +407,49 @@
   height: 18px;
 }
 .nova-admin .primary {
-  background: var(--red);
+  background: var(--brand);
   color: white;
-  box-shadow: 0 3px 12px #ff334b15;
+  box-shadow: 0 3px 12px #2fc46b15;
 }
 .nova-admin .primary:hover:not(:disabled) {
-  background: #ea2340;
+  background: var(--brand-hover);
 }
 .nova-admin .secondary {
-  background: #202030;
-  color: #cdc6dc;
-  border: 1px solid #3b374d;
+  background: #1e2923;
+  color: #c8dad0;
+  border: 1px solid #32423a;
 }
 .nova-admin .secondary:hover:not(:disabled) {
-  background: #2c283e;
+  background: #25352c;
 }
 .nova-admin .ghost {
-  border: 1px solid #3a3449;
+  border: 1px solid #303e37;
   background: transparent;
-  color: #b8adc8;
+  color: #b0c5ba;
 }
 .nova-admin .text-button {
   font-size: 0.8125rem;
   background: transparent;
-  color: #bba2dc;
+  color: #a8d6bd;
   padding: 6px 0;
   min-height: 32px;
   line-height: 1.4;
 }
 .nova-admin .text-button:hover {
-  color: #eee1ff;
+  color: #e4fcef;
 }
 .nova-admin .icon-button {
   width: 38px;
   height: 38px;
   border-radius: 5px;
   background: transparent;
-  color: #a7a0b9;
+  color: #a3b6ac;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .nova-admin .icon-button:hover {
-  background: #302638;
+  background: #233029;
   color: #fff;
 }
 .nova-admin .metric-grid {
@@ -457,8 +459,8 @@
   margin-bottom: 25px;
 }
 .nova-admin .metric-card {
-  background: linear-gradient(120deg, #151525, #10111c);
-  border: 1px solid #313045;
+  background: linear-gradient(120deg, #141f19, #0f1813);
+  border: 1px solid #2c3b33;
   border-radius: 6px;
   padding: 20px 21px;
   position: relative;
@@ -471,14 +473,14 @@
   align-items: center;
   gap: 12px;
   font-size: 0.8125rem;
-  color: #aba4bd;
+  color: #a6bab0;
 }
 .nova-admin .metric-icon {
   padding: 7px;
-  background: #242032;
+  background: #1e2a24;
   border-radius: 5px;
   display: flex;
-  color: #aa96c4;
+  color: #9bbfac;
 }
 .nova-admin .metric-icon .icon {
   width: 17px;
@@ -493,14 +495,14 @@
   letter-spacing: 0.015em;
 }
 .nova-admin .metric-card p {
-  color: #898398;
+  color: #75847c;
   font-size: 0.75rem;
   margin-top: 9px;
   line-height: 1.5;
 }
 .nova-admin .metric-card.emphasis {
-  border-color: #744450;
-  background: linear-gradient(130deg, #321c2a, #16111d);
+  border-color: #2f6b49;
+  background: linear-gradient(130deg, #12301f, #101814);
 }
 .nova-admin .metric-card.emphasis:before {
   content: '';
@@ -509,11 +511,11 @@
   top: 0;
   height: 2px;
   width: 50px;
-  background: var(--red);
+  background: var(--brand);
 }
 .nova-admin .metric-card.emphasis .metric-icon {
-  color: #ff91a0;
-  background: #ff334b14;
+  color: #6fe3a0;
+  background: #2fc46b14;
 }
 .nova-admin .metric-card.positive strong {
   color: #98e5cb;
@@ -529,7 +531,7 @@
 }
 .nova-admin .panel {
   border: 1px solid var(--line);
-  background: #11111dc9;
+  background: #101814c9;
   border-radius: 6px;
   min-width: 0;
   overflow: hidden;
@@ -540,13 +542,13 @@
   align-items: center;
   gap: 20px;
   padding: 22px 24px;
-  border-bottom: 1px solid #272333;
+  border-bottom: 1px solid #202b25;
 }
 .nova-admin .panel-header h2 {
   font-size: 1.35rem;
 }
 .nova-admin .panel-header p {
-  color: #898298;
+  color: #74847c;
   font-size: 0.8125rem;
   margin-top: 5px;
 }
@@ -574,7 +576,7 @@
 }
 .nova-admin .chart-title-row span {
   font-size: 0.75rem;
-  color: #8f869e;
+  color: #788980;
 }
 .nova-admin .chart-legend {
   display: flex;
@@ -582,11 +584,11 @@
   align-items: center;
   margin-top: 7px;
   font-size: 0.75rem;
-  color: #a395b4;
+  color: #98b1a4;
 }
 .nova-admin .chart-legend i {
   display: block;
-  background: var(--red);
+  background: var(--brand);
   width: 8px;
   height: 8px;
   border-radius: 2px;
@@ -601,10 +603,10 @@
 .nova-admin .chart-axis {
   font-family: Arial, sans-serif;
   font-size: 16px;
-  fill: #91889e;
+  fill: #7a8981;
 }
 .nova-admin .chart-grid {
-  stroke: #2c2535;
+  stroke: #222d27;
   stroke-dasharray: 3 4;
 }
 .nova-admin .chart-bottom {
@@ -612,8 +614,8 @@
   justify-content: space-between;
   gap: 20px;
   font-size: 0.75rem;
-  color: #90849f;
-  border-top: 1px solid #2a2333;
+  color: #778a7f;
+  border-top: 1px solid #202b25;
   padding-top: 14px;
   margin-top: 2px;
 }
@@ -622,7 +624,7 @@
   gap: 13px;
   align-items: center;
   padding: 18px 21px;
-  border-bottom: 1px solid #292431;
+  border-bottom: 1px solid #212a25;
 }
 .nova-admin .mini-raffle:last-child {
   border-bottom: 0;
@@ -631,7 +633,7 @@
   width: 72px;
   height: 58px;
   object-fit: cover;
-  border: 1px solid #3d324b;
+  border: 1px solid #2e4036;
   border-radius: 4px;
 }
 .nova-admin .mini-raffle-info {
@@ -645,12 +647,12 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #8f859e;
+  color: #77897f;
   font-size: 0.75rem;
   margin-top: 7px;
 }
 .nova-admin .mini-progress {
-  background: #302635;
+  background: #232d28;
   height: 4px;
   border-radius: 4px;
   margin-top: 7px;
@@ -658,7 +660,7 @@
 }
 .nova-admin .mini-progress > span {
   height: 100%;
-  background: var(--red);
+  background: var(--brand);
   display: block;
 }
 .nova-admin .mini-raffle .icon-button {
@@ -677,24 +679,24 @@
 }
 .nova-admin th {
   font-size: 0.75rem;
-  color: #8d859b;
+  color: #77867e;
   font-weight: 400;
   letter-spacing: 0.035em;
   padding: 14px 22px;
-  background: #17131f66;
-  border-bottom: 1px solid #2e2637;
+  background: #121a1666;
+  border-bottom: 1px solid #232f29;
 }
 .nova-admin td {
   padding: 16px 22px;
-  border-bottom: 1px solid #2a2333;
-  color: #bbb0ca;
+  border-bottom: 1px solid #202b25;
+  color: #b3c7bc;
   vertical-align: middle;
 }
 .nova-admin tbody tr:last-child td {
   border-bottom: 0;
 }
 .nova-admin tbody tr:hover {
-  background: #21182b66;
+  background: #17241d66;
 }
 .nova-admin .buyer-cell {
   display: flex;
@@ -705,22 +707,22 @@
   width: 32px;
   height: 32px;
   font-size: 0.75rem;
-  background: #252137;
-  color: #a996cc;
+  background: #1f2e26;
+  color: #9bc7b0;
 }
 .nova-admin .buyer-cell strong {
-  color: #e6dff0;
+  color: #e1eee7;
   display: block;
   font-size: 0.8125rem;
   font-weight: 400;
 }
 .nova-admin .buyer-cell small {
-  color: #80758f;
+  color: #697c72;
   font-size: 0.75rem;
 }
 .nova-admin .table-product {
   font-family: Condensed, sans-serif;
-  color: #e6dfef;
+  color: #e1ede7;
   font-size: 1rem;
 }
 .nova-admin .table-product small {
@@ -728,15 +730,15 @@
   font:
     400 0.75rem Arial,
     sans-serif;
-  color: #8e819d;
+  color: #74887d;
   margin-top: 3px;
 }
 .nova-admin .money-cell {
   font-weight: 700;
-  color: #eae0f6;
+  color: #e2f4ea;
 }
 .nova-admin .order-id {
-  color: #b39bbf;
+  color: #9fbbac;
   font-family: Condensed, sans-serif;
   font-size: 1rem;
 }
@@ -758,9 +760,9 @@
   border-color: #31544966;
 }
 .nova-admin .status-pill.scheduled {
-  background: #352b542e;
-  color: #bfa1ff;
-  border-color: #59467666;
+  background: #1f3a552e;
+  color: #8fc1ff;
+  border-color: #35557666;
 }
 .nova-admin .status-pill.pending {
   background: #49352330;
@@ -770,9 +772,9 @@
 .nova-admin .status-pill.paused,
 .nova-admin .status-pill.draft,
 .nova-admin .status-pill.cancelled {
-  background: #2c283935;
-  color: #a99aaf;
-  border-color: #4d3e5266;
+  background: #2b302d35;
+  color: #a5aaa7;
+  border-color: #454b4766;
 }
 .nova-admin .status-pill.paused {
   color: #ed9aae;
@@ -792,12 +794,12 @@
 .nova-admin .table-empty {
   text-align: center;
   padding: 55px 20px;
-  color: #ac96bd;
+  color: #9ab9a8;
   white-space: normal;
 }
 .nova-admin .table-empty strong {
   display: block;
-  color: #ddd0ea;
+  color: #d3e7dc;
   font:
     700 1.6rem Condensed,
     sans-serif;
@@ -812,9 +814,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 17px 23px;
-  border-top: 1px solid #2c2236;
+  border-top: 1px solid #202e26;
   font-size: 0.8125rem;
-  color: #8f809e;
+  color: #73887d;
 }
 .nova-admin .pagination {
   display: flex;
@@ -822,9 +824,9 @@
   align-items: center;
 }
 .nova-admin .pagination button {
-  background: #21172d;
-  color: #b2a3c1;
-  border: 1px solid #42314f;
+  background: #16261d;
+  color: #a6beb1;
+  border: 1px solid #2e4338;
   padding: 6px 10px;
   border-radius: 4px;
   font-size: 0.8125rem;
@@ -852,7 +854,7 @@
   top: 13px;
   width: 18px;
   height: 18px;
-  color: #8b7d99;
+  color: #70847a;
 }
 .nova-admin .search-control input {
   padding-left: 39px;
@@ -866,7 +868,7 @@
 }
 .nova-admin .toolbar-note {
   margin-left: auto;
-  color: #9585a6;
+  color: #788f83;
   font-size: 0.8125rem;
 }
 .nova-admin .raffle-table td {
@@ -882,28 +884,28 @@
   height: 66px;
   object-fit: cover;
   border-radius: 4px;
-  border: 1px solid #40314d;
+  border: 1px solid #2e4137;
 }
 .nova-admin .raffle-product strong {
   display: block;
   font:
     700 1.25rem Condensed,
     sans-serif;
-  color: #ede4f5;
+  color: #e6f3ec;
 }
 .nova-admin .raffle-product small {
-  color: #9c88ad;
+  color: #8ca99a;
   font-size: 0.75rem;
   display: block;
   margin-top: 5px;
 }
 .nova-admin .ticket-breakdown strong {
-  color: #e6dced;
+  color: #deebe4;
   font-weight: 400;
 }
 .nova-admin .ticket-breakdown small {
   display: block;
-  color: #8d7b9b;
+  color: #6f867a;
   font-size: 0.75rem;
   margin-top: 4px;
 }
@@ -913,10 +915,10 @@
 }
 .nova-admin .section-note {
   padding: 15px 19px;
-  border: 1px solid #382944;
+  border: 1px solid #26392f;
   border-radius: 5px;
-  background: #1a132329;
-  color: #a18caf;
+  background: #121d1729;
+  color: #90ab9d;
   font-size: 0.8125rem;
   line-height: 1.65;
   margin-top: 20px;
@@ -937,14 +939,14 @@
   align-items: center;
   font-size: 0.9375rem;
   padding: 15px 0;
-  border-bottom: 1px solid #302239;
-  color: #b9a6c8;
+  border-bottom: 1px solid #203028;
+  color: #a9c5b6;
 }
 .nova-admin .finance-line strong {
-  color: #eee0f9;
+  color: #e3f6ec;
 }
 .nova-admin .finance-line small {
-  color: #967ca8;
+  color: #71907f;
   font-size: 0.75rem;
 }
 .nova-admin .finance-line.total {
@@ -962,7 +964,7 @@
 }
 .nova-admin .finance-note {
   font-size: 0.8125rem;
-  color: #9b85ac;
+  color: #789485;
   line-height: 1.65;
   margin-top: 16px;
 }
@@ -971,7 +973,7 @@
 }
 .nova-admin .income-stat-list > div {
   padding: 18px 0;
-  border-bottom: 1px solid #30223a;
+  border-bottom: 1px solid #203128;
   display: flex;
   align-items: center;
   gap: 13px;
@@ -980,7 +982,7 @@
   border-bottom: 0;
 }
 .nova-admin .income-stat-list .icon {
-  color: #ae92c9;
+  color: #98c4ac;
   width: 23px;
   height: 23px;
 }
@@ -992,7 +994,7 @@
 }
 .nova-admin .income-stat-list small {
   font-size: 0.8125rem;
-  color: #9681aa;
+  color: #759283;
 }
 .nova-admin .negative-text {
   color: #f18ea2 !important;
@@ -1001,13 +1003,13 @@
   color: #92dfbc !important;
 }
 .nova-admin .admin-footer {
-  border-top: 1px solid #2c2336;
+  border-top: 1px solid #202e27;
   display: flex;
   justify-content: space-between;
   gap: 20px;
   padding: 20px 38px;
   font-size: 0.75rem;
-  color: #7e6e8d;
+  color: #64796e;
 }
 .nova-admin .admin-footer > span:first-child {
   font-family: Condensed, sans-serif;
@@ -1024,8 +1026,8 @@
   transform: translate(-50%, 20px);
   max-width: calc(100% - 40px);
   z-index: 100;
-  background: #e9def2;
-  color: #24162d;
+  background: #e0f0e7;
+  color: #15261d;
   padding: 13px 20px;
   border-radius: 5px;
   box-shadow: 0 7px 28px #0007;
@@ -1056,9 +1058,9 @@
 .nova-admin /* Editing and inventory */
 dialog {
   padding: 0;
-  border: 1px solid #55405f;
+  border: 1px solid #3b5145;
   border-radius: 8px;
-  background: #10101b;
+  background: #0f1713;
   color: var(--text);
   width: calc(100% - 60px);
   max-height: calc(100dvh - 55px);
@@ -1066,7 +1068,7 @@ dialog {
   box-shadow: 0 30px 90px #0007;
 }
 .nova-admin dialog::backdrop {
-  background: #05060dcc;
+  background: #050b08cc;
   backdrop-filter: blur(5px);
 }
 .nova-admin .editor-dialog {
@@ -1078,8 +1080,8 @@ dialog {
   align-items: start;
   justify-content: space-between;
   padding: 24px 28px;
-  border-bottom: 1px solid #37263f;
-  background: #171120;
+  border-bottom: 1px solid #24352c;
+  background: #101b15;
 }
 .nova-admin .dialog-header .small-eyebrow {
   margin-bottom: 5px;
@@ -1088,7 +1090,7 @@ dialog {
   font-size: 1.9rem;
 }
 .nova-admin .dialog-header .muted {
-  color: #a08bb3;
+  color: #8faf9e;
   font-size: 0.875rem;
   margin-top: 5px;
 }
@@ -1104,7 +1106,7 @@ dialog {
 .nova-admin .form-section {
   padding-bottom: 24px;
   margin-bottom: 24px;
-  border-bottom: 1px solid #2e2237;
+  border-bottom: 1px solid #202f27;
 }
 .nova-admin .form-section:last-child {
   margin-bottom: 0;
@@ -1121,8 +1123,8 @@ dialog {
   font:
     400 0.75rem Arial,
     sans-serif;
-  color: #b06d82;
-  border: 1px solid #5a3244;
+  color: #66957c;
+  border: 1px solid #304c3d;
   border-radius: 4px;
   padding: 4px 6px;
 }
@@ -1137,7 +1139,7 @@ dialog {
 .nova-admin .form-grid > label {
   display: block;
   font-size: 0.875rem;
-  color: #c8b7d5;
+  color: #bad2c5;
 }
 .nova-admin .form-grid > label > input,
 .nova-admin .form-grid > label > textarea,
@@ -1146,19 +1148,19 @@ dialog {
 }
 .nova-admin .form-grid > label > span {
   float: right;
-  color: #8e759f;
+  color: #6b8878;
   font-size: 0.75rem;
 }
 .nova-admin .field-label {
   display: block;
   font-size: 0.875rem;
-  color: #cbb7d9;
+  color: #bad6c7;
   margin-bottom: 9px;
 }
 .nova-admin .field-help {
   font-size: 0.8125rem;
   line-height: 1.6;
-  color: #9781a9;
+  color: #759182;
   margin-top: 10px;
 }
 .nova-admin .field-help.error {
@@ -1182,19 +1184,19 @@ dialog {
   gap: 15px;
   align-items: center;
   padding: 21px 17px;
-  border: 1px dashed #695174;
-  background: #21152944;
+  border: 1px dashed #4a6356;
+  background: #14221b44;
   border-radius: 5px;
   cursor: pointer;
   position: relative;
 }
 .nova-admin .upload-zone:hover,
 .nova-admin .upload-zone.dragover {
-  border-color: #d09aed;
-  background: #42234a55;
+  border-color: #a2e5c1;
+  background: #223e2f55;
 }
 .nova-admin .upload-zone > .icon {
-  color: #be93d3;
+  color: #99cdb1;
   width: 27px;
   height: 27px;
 }
@@ -1206,7 +1208,7 @@ dialog {
 .nova-admin .upload-zone span {
   display: block;
   font-size: 0.75rem;
-  color: #9f84b0;
+  color: #88ac99;
   margin-top: 5px;
 }
 .nova-admin .file-input {
@@ -1220,7 +1222,7 @@ dialog {
   left: 0;
 }
 .nova-admin .upload-zone:focus-within {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--green);
   outline-offset: 3px;
 }
 .nova-admin .image-library {
@@ -1230,15 +1232,15 @@ dialog {
 }
 .nova-admin .image-library button {
   padding: 0;
-  border: 2px solid #34203e;
+  border: 2px solid #1f3429;
   border-radius: 4px;
   overflow: hidden;
-  background: #1b1027;
+  background: #102018;
   width: 66px;
   height: 47px;
 }
 .nova-admin .image-library button.selected {
-  border-color: #d77caa;
+  border-color: #85cea7;
 }
 .nova-admin .image-library img {
   width: 100%;
@@ -1267,14 +1269,14 @@ dialog {
 }
 .nova-admin .numbering-preview {
   padding: 9px 12px;
-  border: 1px solid #38263f;
+  border: 1px solid #24352c;
   border-radius: 5px;
-  background: #1d1326;
+  background: #122019;
 }
 .nova-admin .numbering-preview span {
   display: block;
   font-size: 0.75rem;
-  color: #a086b4;
+  color: #8baf9c;
 }
 .nova-admin .numbering-preview strong {
   font-family: Condensed, sans-serif;
@@ -1288,13 +1290,13 @@ dialog {
   top: 20px;
 }
 .nova-admin .editor-preview > .small-eyebrow {
-  color: #9c7caf;
+  color: #729682;
   font-size: 0.75rem;
   margin-bottom: 12px;
 }
 .nova-admin .preview-card {
-  border: 1px solid #493250;
-  background: #100c18;
+  border: 1px solid #2f4438;
+  background: #0c1410;
   border-radius: 5px;
   overflow: hidden;
 }
@@ -1314,7 +1316,7 @@ dialog {
 }
 .nova-admin .preview-card p {
   font-size: 0.875rem;
-  color: #9f88ae;
+  color: #8caa9a;
   line-height: 1.6;
   margin-top: 9px;
   overflow-wrap: anywhere;
@@ -1327,16 +1329,16 @@ dialog {
 }
 .nova-admin .preview-card dt {
   font-size: 0.75rem;
-  color: #8e6d9f;
+  color: #648875;
 }
 .nova-admin .preview-card dd {
   font-size: 0.8125rem;
   margin: 3px 0 0;
-  color: #c1a9d0;
+  color: #adccbb;
   overflow-wrap: anywhere;
 }
 .nova-admin .preview-price {
-  border-top: 1px solid #40294b;
+  border-top: 1px solid #273f32;
   margin-top: 19px;
   padding-top: 15px;
   display: flex;
@@ -1346,7 +1348,7 @@ dialog {
 }
 .nova-admin .preview-price > span {
   font-size: 0.75rem;
-  color: #a283b0;
+  color: #88ab98;
 }
 .nova-admin .preview-price strong {
   font-family: Condensed, sans-serif;
@@ -1357,14 +1359,14 @@ dialog {
   font:
     400 0.75rem Arial,
     sans-serif;
-  color: #b58ec3;
+  color: #93bea7;
 }
 .nova-admin .preview-facts {
-  border: 1px solid #3b2549;
+  border: 1px solid #243d30;
   border-radius: 5px;
   padding: 9px 16px;
   margin-top: 15px;
-  background: #1b102633;
+  background: #10201733;
 }
 .nova-admin .preview-facts > div {
   display: flex;
@@ -1372,10 +1374,10 @@ dialog {
   gap: 16px;
   padding: 10px 0;
   font-size: 0.8125rem;
-  color: #a485b5;
+  color: #8ab09c;
 }
 .nova-admin .preview-facts strong {
-  color: #d7bde6;
+  color: #c1e2d0;
   font-weight: 400;
 }
 .nova-admin .dialog-footer {
@@ -1384,8 +1386,8 @@ dialog {
   align-items: center;
   gap: 24px;
   padding: 18px 28px;
-  border-top: 1px solid #432847;
-  background: #17101f;
+  border-top: 1px solid #263c30;
+  background: #0f1a14;
   position: sticky;
   bottom: 0;
   z-index: 2;
@@ -1414,8 +1416,8 @@ dialog {
 }
 .nova-admin .inventory-stats > div {
   padding: 13px;
-  background: #191321;
-  border: 1px solid #38253e;
+  background: #121c17;
+  border: 1px solid #23342b;
   border-radius: 5px;
 }
 .nova-admin .inventory-stats strong {
@@ -1427,7 +1429,7 @@ dialog {
 }
 .nova-admin .inventory-stats span {
   font-size: 0.75rem;
-  color: #ac8ebd;
+  color: #93b8a4;
 }
 .nova-admin .control-row {
   display: flex;
@@ -1447,7 +1449,7 @@ dialog {
   margin-top: 23px;
   margin-bottom: 15px;
   font-size: 0.75rem;
-  color: #b998c7;
+  color: #9dc2ae;
 }
 .nova-admin .inventory-legend > span {
   display: flex;
@@ -1469,7 +1471,7 @@ dialog {
   background: #e6b55f;
 }
 .nova-admin .inventory-legend .blocked {
-  background: #7b617f;
+  background: #586d62;
 }
 .nova-admin .inventory-grid {
   display: grid;
@@ -1482,7 +1484,7 @@ dialog {
   text-align: center;
   min-height: 40px;
   padding: 10px 5px;
-  border: 1px solid #3e2b49;
+  border: 1px solid #283e32;
   border-radius: 3px;
   font:
     700 0.9375rem Condensed,
@@ -1495,8 +1497,8 @@ dialog {
 }
 .nova-admin .inventory-number.sold {
   color: #e79bac;
-  background: #63223b22;
-  border-color: #793b5866;
+  background: #24513922;
+  border-color: #39654e66;
 }
 .nova-admin .inventory-number.reserved {
   color: #efbf7a;
@@ -1504,8 +1506,8 @@ dialog {
   border-color: #7c5c3066;
 }
 .nova-admin .inventory-number.blocked {
-  color: #9d81a6;
-  background: #3e264822;
+  color: #758f81;
+  background: #243c3022;
   text-decoration: line-through;
 }
 .nova-admin .inventory-actions {
@@ -1513,7 +1515,7 @@ dialog {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 23px;
-  border-top: 1px solid #3a2344;
+  border-top: 1px solid #22392d;
   padding-top: 20px;
 }
 .nova-admin .purchase-dialog {
@@ -1524,12 +1526,12 @@ dialog {
   align-items: center;
   gap: 15px;
   padding-bottom: 21px;
-  border-bottom: 1px solid #402649;
+  border-bottom: 1px solid #253d30;
 }
 .nova-admin .purchase-intro .avatar {
   width: 48px;
   height: 48px;
-  background: #382244;
+  background: #21392c;
   font-size: 1rem;
 }
 .nova-admin .purchase-intro strong {
@@ -1539,7 +1541,7 @@ dialog {
 }
 .nova-admin .purchase-intro small {
   display: block;
-  color: #a07fad;
+  color: #749483;
   font-size: 0.8125rem;
   margin-top: 4px;
 }
@@ -1554,15 +1556,15 @@ dialog {
 }
 .nova-admin .purchase-summary dt {
   font-size: 0.75rem;
-  color: #ad86bd;
+  color: #8bb8a0;
 }
 .nova-admin .purchase-summary dd {
   font-size: 0.9375rem;
-  color: #e2ccee;
+  color: #cfebdc;
   margin: 6px 0 0;
 }
 .nova-admin .purchase-numbers {
-  border-top: 1px solid #412548;
+  border-top: 1px solid #243c2f;
   padding-top: 20px;
 }
 .nova-admin .purchase-numbers h3 {
@@ -1571,7 +1573,7 @@ dialog {
 }
 .nova-admin .purchase-numbers > p {
   line-height: 2;
-  color: #b08ac1;
+  color: #90bba4;
   max-height: 160px;
   overflow: auto;
   font-size: 0.8125rem;
@@ -1582,12 +1584,12 @@ dialog {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 21px;
-  border-top: 1px solid #412548;
+  border-top: 1px solid #243c2f;
   padding-top: 20px;
 }
 .nova-admin .purchase-notice {
   font-size: 0.8125rem;
-  color: #9870a7;
+  color: #678e79;
   margin-top: 18px;
   line-height: 1.65;
 }

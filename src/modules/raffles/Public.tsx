@@ -34,9 +34,9 @@ export function Public() {
       </span>
       <header className="site-header">
         <a className="logo" href="/#productos">
-          <span className="logo-mark">N</span>
+          <span className="logo-mark">C</span>
           <span>
-            NOVA<small>RIFAS</small>
+            CHUYX<small>RIFAS</small>
           </span>
         </a>
         <nav>
@@ -94,14 +94,14 @@ export function Public() {
       </main>
       <footer className="site-footer section-wrap">
         <a className="logo" href="#productos">
-          <span className="logo-mark">N</span>
+          <span className="logo-mark">C</span>
           <span>
-            NOVA<small>RIFAS</small>
+            CHUYX<small>RIFAS</small>
           </span>
         </a>
         <PublicBusinessContact />
         <span>HECHO PARA TU PRÓXIMO NIVEL.</span>
-        <small>© 2026 Nova · Transferencia y revisión manual</small>
+        <small>© 2026 Chuyx Rifas · Transferencia y revisión manual</small>
       </footer>
     </div>
   )

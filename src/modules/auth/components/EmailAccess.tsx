@@ -31,13 +31,13 @@ export function EmailAccess({
           <a
             className="nova-auth-brand"
             href="/"
-            aria-label="NOVA Rifas · Catálogo público"
+            aria-label="Chuyx Rifas · Catálogo público"
           >
             <span className="nova-auth-symbol" aria-hidden="true">
-              N
+              C
             </span>
             <span>
-              NOVA<small>RIFAS</small>
+              CHUYX<small>RIFAS</small>
             </span>
           </a>
           <a className="nova-auth-back" href="/">
@@ -190,7 +190,7 @@ export function EmailAccess({
             disponibles.
           </p>
         </section>
-        <footer className="nova-auth-footer">NOVA / ACCESO CLIENTE</footer>
+        <footer className="nova-auth-footer">CHUYX RIFAS / ACCESO CLIENTE</footer>
       </div>
     </main>
   )

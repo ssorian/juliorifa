@@ -14,13 +14,16 @@
 
 .nova-public {
   min-height: 100vh;
-  color: #f6f5fa;
+  color: #f5faf7;
   background:
-    radial-gradient(ellipse at 49% 25%, #2014439c, transparent 58%), #080812;
+    radial-gradient(ellipse at 49% 25%, #1637259c, transparent 58%), #080f0b;
   font-family: Condensed, Arial, sans-serif;
   --red: #ff293f;
-  --line: #2a293c;
-  --muted: #aaaab9;
+  --brand: #14833f;
+  --brand-text: #4fd68a;
+  --brand-hover: #0f6b33;
+  --line: #26332c;
+  --muted: #acb7b1;
   --heading: Condensed, Arial, sans-serif;
   --body: Condensed, Arial, sans-serif;
 }
@@ -39,7 +42,7 @@
 }
 .purchase-progress,
 .nova-public .draw-status {
-  border: 1px solid #55405f;
+  border: 1px solid #3b5145;
   border-radius: 8px;
   padding: 1rem;
   margin: 1rem 0;
@@ -57,7 +60,7 @@
   padding-top: 0.75rem;
 }
 .purchase-progress li[data-complete='true'] {
-  border-color: #ad80ff;
+  border-color: #8df2bc;
 }
 .purchase-progress li[aria-current='step'] {
   font-weight: bold;
@@ -82,34 +85,34 @@
   overflow: auto;
 }
 .nova-public .selected-react button {
-  background: #291b36;
+  background: #1a2d23;
   color: white;
   padding: 6px;
 }
 .nova-public .react-dialog {
-  background: linear-gradient(140deg, #251631, #0a0b15);
+  background: linear-gradient(140deg, #16291f, #0a120d);
   color: white;
   padding: 28px;
-  border: 1px solid #55405f;
+  border: 1px solid #3b5145;
   max-width: 600px;
   width: calc(100% - 32px);
 }
 .nova-public .react-dialog::backdrop {
-  background: #05060dcc;
+  background: #050b08cc;
 }
 .nova-public .react-dialog p {
   margin: 20px 0;
 }
 .nova-public .checkout-summary {
   margin-top: 26px;
-  border-top: 1px solid #48314f;
+  border-top: 1px solid #2e4338;
 }
 .nova-public .checkout-summary > div {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   padding: 15px 0;
-  border-bottom: 1px solid #48314f;
+  border-bottom: 1px solid #2e4338;
 }
 .nova-public .checkout-summary dd {
   margin: 0;
@@ -192,11 +195,11 @@ body:has(.nova-public dialog[open]) {
   margin-block: 8px;
   border: 0;
   background: var(--line);
-  accent-color: var(--red);
+  accent-color: var(--brand);
 }
 .nova-public .product-availability progress::-webkit-progress-bar { background: var(--line); }
-.nova-public .product-availability progress::-webkit-progress-value { background: var(--red); }
-.nova-public .product-availability progress::-moz-progress-bar { background: var(--red); }
+.nova-public .product-availability progress::-webkit-progress-value { background: var(--brand); }
+.nova-public .product-availability progress::-moz-progress-bar { background: var(--brand); }
 .nova-public .inventory-details {
   margin-top: 18px;
   color: var(--muted);

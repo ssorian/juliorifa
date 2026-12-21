@@ -102,7 +102,7 @@ function Workspace() {
           )}
         </main>
         <footer className="admin-footer">
-          <span>NOVA ADMIN /// CONTROL CENTER</span>
+          <span>CHUYX ADMIN /// CONTROL CENTER</span>
           <span>Servidor como única autoridad</span>
         </footer>
       </div>
