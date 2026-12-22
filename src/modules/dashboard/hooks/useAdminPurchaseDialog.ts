@@ -6,6 +6,7 @@ import {
 } from '../../purchases/server'
 import { useAdminQuery, useAdminAction } from './useAdmin'
 import { canReview } from '../lib/admin'
+import { purchaseBanks } from '../lib/purchase-presentation'
 import { money } from '../../../lib/utils/money'
 
 export function useAdminPurchaseDialog(id: string) {
@@ -28,7 +29,7 @@ export function useAdminPurchaseDialog(id: string) {
       return
     if (
       !window.confirm(
-        `${target === 'approve' ? 'APROBAR' : 'RECHAZAR'} compra ${id}. Importe snapshot ${money(order.totalCents)}, banco ${order.paymentInstructions?.bank ?? 'No disponible'}. ${target === 'reject' ? 'Se liberarán los boletos.' : 'Solo confirmo tras verificar la transferencia y el comprobante.'}`,
+        `${target === 'approve' ? 'APROBAR' : 'RECHAZAR'} compra ${id}. Importe snapshot ${money(order.totalCents)}, banco ${purchaseBanks(order)}. ${target === 'reject' ? 'Se liberarán los boletos.' : 'Solo confirmo tras verificar la transferencia y el comprobante.'}`,
       )
     )
       return

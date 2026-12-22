@@ -98,6 +98,7 @@ try {
   console.log('PASS isolated PGlite readiness and private helper key gate')
   browser = await chromium.launch({
     executablePath:
+      process.env.JULIORIFA_CHROME ||
       '/home/onix/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome',
     headless: true,
   })

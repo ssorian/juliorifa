@@ -17,11 +17,33 @@ export function auditLabel(type: string) {
     reserved: 'Apartado creado',
     reviewing: 'Comprobante recibido',
     paid: 'Pago confirmado',
+    approved: 'Pago confirmado',
+    winner: 'Boleto ganador',
     cancelled: 'Apartado cancelado',
     rejected: 'Pago rechazado',
     expired: 'Apartado vencido',
   }
   return Object.hasOwn(labels, type) ? labels[type] : type
+}
+/** Bank data stays as history, but only an unpaid live reservation may ask for money. */
+export function paymentClosedNotice(status: PurchaseStatus) {
+  if (status === 'awaiting_proof') return null
+  return status === 'reviewing' || status === 'paid'
+    ? 'Solo consulta: ya recibimos tu comprobante. No vuelvas a transferir por este apartado.'
+    : 'Solo consulta: este apartado ya no está vigente y sus boletos se liberaron. No transfieras por él.'
+}
+/** Only text written by a person is a reason; internal markers are hidden. */
+export function auditReason(reason: string | null) {
+  return reason &&
+    ![
+      'Proof received',
+      'proof_received',
+      'cancelled',
+      'crypto-randomInt-v1',
+      'automatic:crypto-randomInt-v1',
+    ].includes(reason)
+    ? reason
+    : null
 }
 export function purchaseFlags(
   status: PurchaseStatus,

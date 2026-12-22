@@ -20,7 +20,7 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
   mock.module('@tanstack/react-start/server-only', { namedExports: {} })
   mock.module('../../../db/index.ts', { namedExports: { db: f.database } })
   mock.module('../../auth/services/authorization.ts', { namedExports: { requireAdmin: async () => ({ id: 'a' }) } })
-  const { detail, list, archive } = await import('./backend')
+  const { detail, list, archive, update } = await import('./backend')
   test('SQL correlates results, purchases and occupancy only to the target raffle', async (t) => {
     try {
       const future = new Date(Date.now() + 86400000)
@@ -54,6 +54,29 @@ if (!process.execArgv.includes('--experimental-test-module-mocks')) {
           await assert.rejects(archive(r.id), /DRAW_REQUIRED_BEFORE_ARCHIVE/)
           assert.equal((await detail(r.id, true)).status, 'active')
         }
+      })
+      await t.test('newest raffles come first for buyers and administrators', async () => {
+        const open = { salesDeadline: future, drawAt: future }
+        const old = await f.raffle({ ...open, createdAt: new Date(Date.now() + 1000) })
+        const recent = await f.raffle({ ...open, createdAt: new Date(Date.now() + 2000) })
+        for (const admin of [false, true])
+          assert.deepEqual((await list(0, 2, admin)).map((r) => r.id), [recent.id, old.id])
+        const finished = await f.raffle({ createdAt: new Date(Date.now() + 3000) })
+        assert.equal((await list(0, 1))[0].id, recent.id, 'open sales precede newer finished raffles')
+        assert.equal((await list(0, 1, true))[0].id, finished.id)
+      })
+      await t.test('edits keep finished raffles editable and sold raffles public', async () => {
+        const sold = await f.raffle()
+        await f.order(sold.id, 'paid', [0])
+        const input = { id: sold.id, title: 'Corregida', description: '', status: 'active' as const,
+          startNumber: 0, ticketCount: 10, priceCents: 100, feeBps: 500, prizeCostCents: 200, expensesCents: 100,
+          salesDeadline: sold.salesDeadline.toISOString(), drawAt: sold.salesDeadline.toISOString(), features: [], images: [] }
+        assert.equal((await update(input)).title, 'Corregida')
+        await assert.rejects(update({ ...input, title: 'No', status: 'draft' }), /RAFFLE_HAS_PURCHASES/)
+        await assert.rejects(update({ ...input, title: 'No', salesDeadline: new Date(50).toISOString() }), /DEADLINE_PASSED/)
+        const kept = await detail(sold.id, true)
+        assert.equal(kept.status, 'active')
+        assert.equal(kept.title, 'Corregida')
       })
       const empty = await f.raffle()
       const other = await f.raffle({ status: 'drawn' })

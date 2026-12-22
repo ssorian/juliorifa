@@ -3,11 +3,12 @@ import { PaymentDestinations } from '../../settings/PaymentDestinations'
 import { PurchaseProgress } from './PurchaseProgress'
 import { money } from '../../../lib/utils/money'
 import { formatDate } from '../../../lib/utils/date'
-import { statusLabel } from '../lib/presentation'
+import { paymentClosedNotice, statusLabel } from '../lib/presentation'
 import type { PurchaseDTO } from '../types'
 
 export function PurchaseSummary({ purchase, nextStep }: { purchase: PurchaseDTO; nextStep?: ReactNode }) {
   const p = purchase
+  const closedNotice = paymentClosedNotice(p.status)
   return (
     <>
       <header className="purchase-heading">
@@ -50,7 +51,7 @@ export function PurchaseSummary({ purchase, nextStep }: { purchase: PurchaseDTO;
         </p>
       )}
       {p.paymentMethods != null ? (
-        <PaymentDestinations methods={p.paymentMethods} reference={p.id} />
+        <PaymentDestinations methods={p.paymentMethods} reference={p.id} closedNotice={closedNotice} />
       ) : p.paymentInstructions ? (
         <div className="payment-snapshot">
           <h3>Instrucciones guardadas en tu apartado</h3>
@@ -67,8 +68,8 @@ export function PurchaseSummary({ purchase, nextStep }: { purchase: PurchaseDTO;
             <dd>{p.id}</dd>
           </dl>
           <p>
-            Usa el concepto indicado en las instrucciones. Conserva el ID del
-            apartado como referencia.
+            {closedNotice ??
+              'Usa el concepto indicado en las instrucciones. Conserva el ID del apartado como referencia.'}
           </p>
         </div>
       ) : (

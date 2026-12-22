@@ -1,6 +1,7 @@
 import '@tanstack/react-start/server-only'
 import { z } from 'zod'
 import { DomainError } from '../../modules/purchases/domain'
+import { reportUnexpected } from '../operations/report'
 
 const privateHeaders = {
   'Cache-Control': 'private, no-store',
@@ -15,6 +16,7 @@ export function requireSameOrigin(request: Request) {
   if (site && site !== 'same-origin') throw new DomainError('FORBIDDEN')
 }
 export function errorResponse(error: unknown) {
+  if (!(error instanceof DomainError)) reportUnexpected('http', error)
   const code = error instanceof DomainError ? error.code : 'BACKEND_UNAVAILABLE'
   const status =
     code === 'UNAUTHORIZED'

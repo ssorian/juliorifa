@@ -1,10 +1,10 @@
 import '@tanstack/react-start/server-only'
 import { randomUUID } from 'node:crypto'
-import { and, eq, inArray, ilike, or, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, ilike, or, sql } from 'drizzle-orm'
 import { db } from '../../../db'
 import { requireAdmin } from '../../auth/services/authorization'
 import { raffles } from '../db/schema'
-import { raffleLifecycle, assertArchivable } from '../lib/raffle-lifecycle'
+import { raffleLifecycle, assertArchivable, assertEditable } from '../lib/raffle-lifecycle'
 import { occupancy, purchases } from '../../purchases/db/schema'
 import { DomainError, validateTickets } from '../../purchases/domain'
 import {
@@ -102,7 +102,6 @@ export async function update(data: z.infer<typeof updateInput>) {
   const actor = await requireAdmin()
   // Archival is a narrow status-only operation, including through update.
   if (data.status === 'archived') return archive(data.id)
-  validateSale(data)
   return db.transaction(async (tx) => {
     const current = await lockRaffle(tx, data.id)
     if (current.status === 'drawn' || current.status === 'archived')
@@ -121,6 +120,7 @@ export async function update(data: z.infer<typeof updateInput>) {
       .from(purchases)
       .where(eq(purchases.raffleId, data.id))
       .limit(1)
+    assertEditable(current, data, history.length > 0, Date.now())
     const occupied = await tx
       .select({ number: occupancy.ticketNumber })
       .from(occupancy)
@@ -196,7 +196,16 @@ export async function list(
           )
         : inArray(raffles.status, [...publicStates]),
     )
-    .orderBy(raffles.createdAt, raffles.id)
+    .orderBy(
+      // Buyers see raffles they can still enter before finished ones.
+      ...(admin
+        ? []
+        : [
+            sql`case when ${raffles.status} = 'active' and ${raffles.salesDeadline} > now() then 0 else 1 end`,
+          ]),
+      desc(raffles.createdAt),
+      desc(raffles.id),
+    )
     .offset(offset)
     .limit(limit)
   const now = new Date()

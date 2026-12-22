@@ -58,3 +58,10 @@ test('SSR alternate access link discards unsafe callback and gives generic sessi
   assert.doesNotMatch(html, /evil\.test|ha caducado/)
   assert.match(html, /No pudimos completar el acceso/)
 })
+
+test('server HTML keeps early typing and blocks submission until hydration', () => {
+  const html = renderToStaticMarkup(<EmailAccess signup />)
+  assert.doesNotMatch(html, /<input[^>]* value=/)
+  assert.match(html, /<form method="post"/)
+  assert.match(html, /<button type="submit" disabled="">/)
+})

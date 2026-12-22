@@ -235,3 +235,11 @@ Evidencia proporcionada por el parent: writer 99/99 unit y 19/19 HTTP/browser PA
 Outbox/auditoría permanecen atómicos. El guard de destinatario verificado no cambió: incluso con Resend configurado, claims no verificados causan retry y eventualmente deadletter si se agotan intentos; no entrega ni promesa de cola eterna. Habilitar verificación legítima requiere trabajo/autorización separados. Delta Supabase preservado; cifras 99/19 anteriores son históricas, no tests del Auth actual. RED/incidente y corrección de aislamiento documentados en [tasks/auth.md](tasks/auth.md).
 
 Límites: no prueba PG multiconexión, workers distribuidos, Supabase Storage/Resend reales, privacidad efectiva del bucket, abort temporal contra proveedor real, antivirus, despliegue ni cron. Firma/TTL del fixture no verifica JWT nativo ni attachment inmutable de URLs del proveedor. Archivo/TTL vencido y todas las combinaciones de filtros continúan cubiertos por tests de reglas/repositorio, no por nuevos recorridos browser. Migraciones 0000–0004 generadas offline históricamente y ya aplicadas en desarrollo; DDL de producción, configuración bancaria, bucket/objetos históricos y ejecución de jobs requieren autorización separada.
+
+## Endurecimiento tras el recorrido local de punta a punta
+
+- `updateRaffle`: `DEADLINE_PASSED` solo al activar una rifa o mover su cierre al pasado; una rifa activa ya terminada admite correcciones. `RAFFLE_HAS_PURCHASES` impide volver a borrador con compras (quedaría oculta, sin sorteo ni archivo).
+- `publicRaffles` entrega primero las rifas con venta abierta y después las más recientes; `adminRaffles`, las más recientes.
+- `src/db/pool.ts` escucha errores de cada conexión, inactiva o en transacción, y limita la espera de conexión a 10 s.
+- Los errores inesperados siguen respondiendo `BACKEND_UNAVAILABLE`, pero dejan en stderr un JSON `UNEXPECTED_ERROR` (ámbito, clase, código y ubicación). Nunca incluye el mensaje, porque puede contener parámetros SQL.
+- Los datos bancarios guardados solo piden transferir mientras el apartado está `awaiting_proof`; en los demás estados son de consulta.

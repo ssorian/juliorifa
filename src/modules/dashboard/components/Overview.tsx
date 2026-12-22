@@ -30,7 +30,12 @@ export function Overview() {
     }),
   )
   const data = query.data
-  const list = raffles.data?.filter((r) => !raffleId || r.id === raffleId) ?? []
+  const list =
+    raffles.data?.filter((r) =>
+      raffleId
+        ? r.id === raffleId
+        : ['active', 'scheduled', 'paused', 'closed'].includes(r.status),
+    ) ?? []
   return (
     <>
       <div className="toolbar">

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { PurchaseCard } from '../components/PurchaseCard'
 import { PurchaseSummary } from '../components/PurchaseSummary'
-import { auditLabel, purchaseFlags, safePurchaseId, statusLabel } from './presentation'
+import { auditLabel, auditReason, paymentClosedNotice, purchaseFlags, safePurchaseId, statusLabel } from './presentation'
 import type { PurchaseDTO } from '../types'
 
 const id = '11111111-1111-4111-8111-111111111111'
@@ -30,7 +30,7 @@ const fixture: PurchaseDTO = {
 }
 test('new destinations suppress legacy display and preserve empty versus null', () => {
   const methods = [{ id, type: 'clabe' as const, bank: 'Nuevo banco', beneficiary: 'Titular', number: '012345678901234567', instructions: '' }]
-  const html = renderToStaticMarkup(<PurchaseSummary purchase={{ ...fixture, paymentMethods: methods }} />)
+  const html = renderToStaticMarkup(<PurchaseSummary purchase={{ ...fixture, status: 'awaiting_proof', paymentMethods: methods }} />)
   assert.match(html, /Nuevo banco/)
   assert.match(html, /Copiar CLABE/)
   assert.doesNotMatch(html, /Cuenta fixture/)
@@ -167,4 +167,26 @@ test('all terminal statuses do not allow upload/cancel and UUID route rejects ar
   assert.equal(safePurchaseId(id), true)
   for (const value of ['../other', 'demo-1', 'https://bad.test', null])
     assert.equal(safePurchaseId(value), false)
+})
+
+test('buyer history translates stored events and hides internal markers', () => {
+  assert.equal(auditLabel('approved'), 'Pago confirmado')
+  assert.equal(auditLabel('winner'), 'Boleto ganador')
+  for (const marker of ['proof_received', 'cancelled', 'crypto-randomInt-v1', null])
+    assert.equal(auditReason(marker), null)
+  assert.equal(auditReason('Importe incorrecto'), 'Importe incorrecto')
+})
+
+test('only a live unpaid reservation asks for a transfer', () => {
+  const methods = [{ id, type: 'clabe' as const, bank: 'Nuevo banco', beneficiary: 'Titular', number: '012345678901234567', instructions: '' }]
+  for (const paymentMethods of [methods, null]) {
+    const render = (status: PurchaseDTO['status']) =>
+      renderToStaticMarkup(<PurchaseSummary purchase={{ ...fixture, status, paymentMethods }} />)
+    assert.match(render('awaiting_proof'), /para transferir el importe total|Usa el concepto indicado/)
+    for (const status of ['reviewing', 'paid', 'rejected', 'expired', 'cancelled'] as const) {
+      const html = render(status)
+      assert.ok(html.includes(paymentClosedNotice(status)!), status)
+      assert.doesNotMatch(html, /para transferir el importe total|Usa el concepto indicado|Copiar CLABE/)
+    }
+  }
 })

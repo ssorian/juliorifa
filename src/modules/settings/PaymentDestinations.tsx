@@ -5,9 +5,12 @@ import type { PaymentMethod } from './domain'
 export function PaymentDestinations({
   methods,
   reference,
+  closedNotice,
 }: {
   methods: PaymentMethod[]
   reference: string
+  /** Set when nothing is owed: replaces the transfer prompt and account copy. */
+  closedNotice?: string | null
 }) {
   const [notice, setNotice] = useState('')
   async function copy(value: string) {
@@ -21,10 +24,14 @@ export function PaymentDestinations({
   return (
     <section className="payment-snapshot" aria-label="Destinos guardados">
       <h3>Destinos guardados en tu apartado</h3>
-      <p>
-        Elige uno de estos destinos para transferir el importe total. Subir el
-        comprobante no confirma el pago.
-      </p>
+      {closedNotice ? (
+        <p>{closedNotice}</p>
+      ) : (
+        <p>
+          Elige uno de estos destinos para transferir el importe total. Subir el
+          comprobante no confirma el pago.
+        </p>
+      )}
       {!methods.length && (
         <p>No hay destinos bancarios guardados para este apartado.</p>
       )}
@@ -47,9 +54,11 @@ export function PaymentDestinations({
               </>
             )}
           </dl>
-          <button type="button" onClick={() => void copy(method.number)}>
-            Copiar {methodLabels[method.type]}
-          </button>
+          {!closedNotice && (
+            <button type="button" onClick={() => void copy(method.number)}>
+              Copiar {methodLabels[method.type]}
+            </button>
+          )}
         </article>
       ))}
       <p>

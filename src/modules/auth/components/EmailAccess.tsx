@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { authClient } from '../../../lib/auth-client'
 import { completionPath, safeCheckoutId } from '../lib/policy'
 import { normalizePhone } from '../lib/phone'
@@ -13,11 +13,10 @@ export function EmailAccess({
   checkout?: string
   error?: string
 }) {
-  const [email, setEmail] = useState('')
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmation, setConfirmation] = useState('')
+  // Fields are uncontrolled so text typed or autofilled before hydration survives;
+  // the button waits for it so an early submit cannot reload and lose the checkout.
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   const [busy, setBusy] = useState(false)
   const [challenge, setChallenge] = useState(false)
   const [message, setMessage] = useState(
@@ -55,14 +54,18 @@ export function EmailAccess({
               : 'Accede con tu correo y contraseña actual.'}
           </p>
           {challenge ? <MfaVerification checkout={checkout} /> : <form
+            method="post"
             onSubmit={async (event) => {
               event.preventDefault()
               if (busy) return
-              if (signup && password !== confirmation) {
+              const form = new FormData(event.currentTarget)
+              const value = (field: string) => String(form.get(field) ?? '')
+              const password = value('password')
+              if (signup && password !== value('confirmation')) {
                 setMessage('Las contraseñas deben coincidir.')
                 return
               }
-              const normalizedPhone = normalizePhone(phone)
+              const normalizedPhone = normalizePhone(value('phone'))
               if (signup && !normalizedPhone) {
                 setMessage(
                   'Escribe tu teléfono internacional con + y código de país.',
@@ -72,14 +75,14 @@ export function EmailAccess({
               setBusy(true)
               try {
                 const credentials = {
-                  email: email.trim(),
+                  email: value('email').trim(),
                   password,
                   callbackURL: completionPath(checkout),
                 }
                 const result = signup
                   ? await authClient.signUp.email({
                       ...credentials,
-                      name: name.trim(),
+                      name: value('name').trim(),
                       phone: normalizedPhone!,
                     })
                   : await authClient.signIn.email(credentials)
@@ -88,7 +91,6 @@ export function EmailAccess({
                     'No pudimos completar el acceso. Revisa los datos o intenta más tarde.',
                   )
                 } else if (result.data && 'twoFactorRedirect' in result.data && result.data.twoFactorRedirect) {
-                  setPassword('')
                   setChallenge(true)
                   setMessage('Introduce el código de tu aplicación o un respaldo de un solo uso.')
                 } else {
@@ -106,8 +108,7 @@ export function EmailAccess({
                 Nombre
                 <input
                   required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  name="name"
                   maxLength={100}
                   autoComplete="name"
                 />
@@ -122,12 +123,11 @@ export function EmailAccess({
                   maxLength={40}
                   autoComplete="tel"
                   placeholder="+52 55 1234 5678"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  name="phone"
                 />
                 <small>
-                  Solo contacto manual si ganas; no enviamos mensajes
-                  automáticos.
+                  Solo para contacto manual sobre tus apartados o si ganas; no
+                  enviamos mensajes automáticos.
                 </small>
               </label>
             )}
@@ -136,8 +136,7 @@ export function EmailAccess({
               <input
                 type="email"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                name="email"
                 maxLength={254}
                 autoComplete="email"
               />
@@ -150,8 +149,7 @@ export function EmailAccess({
                 minLength={signup ? 12 : 1}
                 maxLength={128}
                 autoComplete={signup ? 'new-password' : 'current-password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                name="password"
               />
             </label>
             {signup && (
@@ -163,12 +161,11 @@ export function EmailAccess({
                   minLength={12}
                   maxLength={128}
                   autoComplete="new-password"
-                  value={confirmation}
-                  onChange={(e) => setConfirmation(e.target.value)}
+                  name="confirmation"
                 />
               </label>
             )}
-            <button type="submit" disabled={busy}>
+            <button type="submit" disabled={busy || !ready}>
               {busy
                 ? 'Accediendo…'
                 : signup

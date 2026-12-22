@@ -46,8 +46,12 @@ export function errorMessage(error: unknown) {
       'El plazo venció. No se recibió el comprobante; actualiza el apartado.',
     CANNOT_UPLOAD_PROOF:
       'El estado actual no permite subir comprobante. Actualiza el apartado.',
-    FILE_TOO_LARGE: 'El comprobante supera el máximo de 10 MB.',
+    FILE_TOO_LARGE: 'El comprobante supera el máximo de 4 MB.',
     INVALID_FILE: 'El formato del comprobante no es válido.',
+    UPLOAD_TIMEOUT:
+      'La conexión tardó demasiado y no se recibió el comprobante. Intenta de nuevo.',
+    UPLOAD_LEASE_LOST:
+      'El envío se interrumpió. Actualiza el apartado antes de reintentar.',
     NOT_FOUND:
       'No encontramos este recurso o no está disponible para tu sesión.',
     SALES_CLOSED: 'La venta está cerrada. Actualiza la rifa.',

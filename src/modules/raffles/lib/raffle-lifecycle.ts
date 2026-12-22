@@ -7,6 +7,24 @@ export function raffleLifecycle(status: string, deadline: Date, now: Date) {
   }
 }
 
+/** Rules for editing an existing raffle; creation is validated separately. */
+export function assertEditable(
+  current: { status: string; salesDeadline: Date },
+  next: { status: string; salesDeadline: string },
+  hasPurchases: boolean,
+  now: number,
+) {
+  const deadline = Date.parse(next.salesDeadline)
+  // Re-saving an already finished active raffle (a typo, a photo) opens no sales.
+  const unchanged =
+    current.status === 'active' && deadline === current.salesDeadline.getTime()
+  if (next.status === 'active' && deadline <= now && !unchanged)
+    throw new DomainError('DEADLINE_PASSED')
+  // A draft is hidden from buyers and cannot be drawn or archived.
+  if (next.status === 'draft' && current.status !== 'draft' && hasPurchases)
+    throw new DomainError('RAFFLE_HAS_PURCHASES')
+}
+
 export type ArchiveEvidence = { drawAt: Date; paid: boolean; pending: boolean; occupied: boolean; hasPurchases?: boolean; hasOccupancy?: boolean }
 
 export function assertArchivable(status: string, deadline: Date, now: Date, hasResult: boolean, empty?: ArchiveEvidence) {

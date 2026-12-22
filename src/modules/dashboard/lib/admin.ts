@@ -88,6 +88,15 @@ export function adminError(error: unknown) {
     STORAGE_NOT_CONFIGURED:
       'Almacenamiento sin configurar. El borrador permanece disponible.',
     DEADLINE_PASSED: 'La fecha de venta ya pasó.',
+    RAFFLE_HAS_PURCHASES:
+      'Una rifa con compras no puede volver a borrador. Usa Pausada para detener la venta.',
+    DRAW_REQUIRED_BEFORE_ARCHIVE:
+      'Esta rifa tiene boletos o ventas vigentes. Realiza el sorteo antes de archivarla.',
+    INVALID_DRAW_STATE:
+      'El estado actual de la rifa no permite sortear. Revisa su estado en el editor.',
+    VERIFIED_PROOF_REQUIRED:
+      'La compra no tiene un comprobante verificado en revisión. Actualiza el detalle.',
+    CANNOT_CANCEL: 'La compra ya cambió de estado. Actualiza el detalle.',
     INVALID_RANGE: 'Rango fuera del inventario.',
     DRAWN_IMMUTABLE: 'El resultado y su historia son inmutables.',
     RAFFLE_IMMUTABLE: 'Esta rifa ya no admite cambios de inventario.',

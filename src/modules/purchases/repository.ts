@@ -5,6 +5,7 @@ import type { db } from '../../db'
 import { raffles } from '../raffles/db/schema'
 import { purchases, occupancy, purchaseEvents, orderTickets } from './db/schema'
 import { DomainError } from './domain'
+import { reportUnexpected } from '../../lib/operations/report'
 import type { PurchaseDTO } from './types'
 
 export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0]
@@ -111,6 +112,7 @@ export async function safe<T>(operation: () => Promise<T>): Promise<T> {
     return await operation()
   } catch (error) {
     if (error instanceof DomainError) throw new Error(error.code)
+    reportUnexpected('server-fn', error)
     throw new Error('BACKEND_UNAVAILABLE')
   }
 }

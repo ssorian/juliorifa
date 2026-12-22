@@ -1,5 +1,5 @@
 import { LoadingIndicator } from '../../../components/LoadingIndicator'
-import { auditLabel } from '../lib/presentation'
+import { auditLabel, auditReason } from '../lib/presentation'
 import {
   usePurchaseDetail,
   usePurchaseWinner,
@@ -57,7 +57,7 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
         >
           Copiar referencia
         </button>
-        {p.paymentMethods == null && p.paymentInstructions && (
+        {p.status === 'awaiting_proof' && p.paymentMethods == null && p.paymentInstructions && (
           <button
             className="button secondary"
             onClick={() => void copy(p.paymentInstructions!.account, 'Cuenta')}
@@ -65,12 +65,16 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
             Copiar cuenta
           </button>
         )}
-        <button
-          className="button secondary"
-          onClick={() => void copy((p.totalCents / 100).toFixed(2), 'Importe')}
-        >
-          Copiar importe
-        </button>
+        {p.status === 'awaiting_proof' && (
+          <button
+            className="button secondary"
+            onClick={() =>
+              void copy((p.totalCents / 100).toFixed(2), 'Importe')
+            }
+          >
+            Copiar importe
+          </button>
+        )}
         <button
           disabled={busy}
           className="button secondary"
@@ -116,13 +120,8 @@ export function PurchaseDetail({ userId, id }: { userId: string; id: string }) {
             <time dateTime={event.createdAt}>
               {formatDate(event.createdAt)}
             </time>
-            {event.reason && (
-              <p>
-                Motivo:{' '}
-                {event.reason === 'Proof received'
-                  ? 'Comprobante recibido'
-                  : event.reason}
-              </p>
+            {auditReason(event.reason) && (
+              <p>Motivo: {auditReason(event.reason)}</p>
             )}
           </li>
         ))}
